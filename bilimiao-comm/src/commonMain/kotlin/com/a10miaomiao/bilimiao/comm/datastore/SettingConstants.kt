@@ -9,6 +9,11 @@ object SettingConstants {
     const val THEME_TYPE_DEFAULT = 0
     const val THEME_TYPE_DYNAMIC_COLOR = 1
 
+    // Player engine selection: Default Bilibili gRPC/App player vs yt-dlp 1080p/720p stream extractor
+    const val PLAYER_ENGINE_DEFAULT = 0
+    const val PLAYER_ENGINE_YTDLP = 1
+    const val PLAYER_ENGINE_DEFAULT_VALUE = PLAYER_ENGINE_YTDLP
+
     // 视频解码器（编码流）选择：决定请求 / 播放 AVC、HEVC、AV1 中的哪条流。
     // 老旧设备对 HEVC / AV1 硬解支持不佳容易绿屏，故默认强制 AVC(H.264)。
     const val PLAYER_DECODER_AUTO = 0   // 不强制，跟随服务端 / 播放器默认

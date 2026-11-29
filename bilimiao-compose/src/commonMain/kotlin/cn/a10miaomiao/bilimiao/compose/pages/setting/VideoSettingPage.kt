@@ -67,6 +67,16 @@ private class VideoSettingPageViewModel(
 
     private val pageNavigation by instance<PageNavigator>()
 
+    private val playerEngineSelection = mapOf(
+        SettingConstants.PLAYER_ENGINE_YTDLP to AnnotatedString("yt-dlp Player (1080p / 720p Streaming)"),
+        SettingConstants.PLAYER_ENGINE_DEFAULT to AnnotatedString("Default Bilibili Player (App gRPC)"),
+    )
+
+    fun playerEngineSelectionName(value: Int) =
+        playerEngineSelection[value] ?: AnnotatedString(value.toString())
+
+    val playerEngineSelectionList = playerEngineSelection.keys.toList()
+
     private val fnvalSelection = mapOf(
         SettingConstants.PLAYER_FNVAL_DASH to AnnotatedString("DASH (4K supported)"),
         SettingConstants.PLAYER_FNVAL_MP4 to AnnotatedString("MP4 (up to 1080p)"),
@@ -213,6 +223,18 @@ private fun VideoSettingPageContent(
                 title = {
                     Text("Player")
                 }
+            )
+            listPreference(
+                key = SettingPreferences.PlayerEngine.name,
+                title = {
+                    Text("Video player engine")
+                },
+                summary = {
+                    Text("Switch between yt-dlp player (supports 1080p and 720p streaming without login) and Default Bilibili gRPC player")
+                },
+                defaultValue = SettingConstants.PLAYER_ENGINE_DEFAULT_VALUE,
+                values = viewModel.playerEngineSelectionList,
+                valueToText = viewModel::playerEngineSelectionName
             )
             switchPreference(
                 key = SettingPreferences.PlayerBackground.name,

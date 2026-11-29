@@ -108,11 +108,13 @@ class PlayerSession {
     var subtitleRequestId = 0
 
     // 播放参数（清晰度切换需要跨界面保留）
-    var quality = 64 // 默认 720P
+    var quality = 80 // 默认 1080P (yt-dlp 模式支持免登录 1080P / 720P)
         private set
     var fnval = 4048 // DASH 格式
         private set
     var decoder = SettingConstants.PLAYER_DECODER_DEFAULT // 视频解码器（编码流）选择
+        private set
+    var playerEngine = SettingConstants.PLAYER_ENGINE_DEFAULT_VALUE // 播放引擎选择（默认 yt-dlp 1080p/720p）
         private set
 
     /** 清晰度是否已确定（已从磁盘恢复或被手动切换，见 [ensurePlayerConfigLoaded]） */
@@ -128,8 +130,10 @@ class PlayerSession {
      * 否则用户每次重启应用都要重新选清晰度（对齐旧版 `PlayerDelegate2.openPlayer`）。
      */
     suspend fun ensurePlayerConfigLoaded() {
+        var savedEngine: Int? = null
         val (savedQuality, savedFnval, savedDecoder) = try {
             SettingPreferences.mapPreferences<Triple<Int?, Int?, Int?>> {
+                savedEngine = it[SettingPreferences.PlayerEngine]
                 Triple(
                     it[SettingPreferences.PlayerQuality],
                     it[SettingPreferences.PlayerFnval],
@@ -140,14 +144,44 @@ class PlayerSession {
             e.printStackTrace()
             return // 读盘失败：保留当前值，下次打开播放器再试
         }
+        playerEngine = savedEngine ?: SettingConstants.PLAYER_ENGINE_DEFAULT_VALUE
         // 读取期间用户可能已经手动切过清晰度（[setQuality] 会置位 qualityResolved），
         // 此时不能被磁盘里的旧值覆盖
         if (!qualityResolved) {
-            savedQuality?.let { quality = it }
+            savedQuality?.let { savedQn ->
+                quality = if (playerEngine == SettingConstants.PLAYER_ENGINE_YTDLP && savedQn < 64) {
+                    80
+                } else {
+                    savedQn
+                }
+            }
             qualityResolved = true
         }
         savedFnval?.let { fnval = it }
         decoder = savedDecoder ?: SettingConstants.PLAYER_DECODER_DEFAULT
+    }
+
+    /**
+     * 切换播放引擎（yt-dlp 1080p/720p 或 Default Bilibili gRPC）并持久化
+     */
+    fun setPlayerEngine(newEngine: Int) {
+        playerEngine = newEngine
+        if (newEngine == SettingConstants.PLAYER_ENGINE_YTDLP && quality < 64) {
+            quality = 80
+            qualityResolved = true
+        }
+        coroutineScope.launch {
+            try {
+                SettingPreferences.editPreferences {
+                    it[SettingPreferences.PlayerEngine] = newEngine
+                    if (newEngine == SettingConstants.PLAYER_ENGINE_YTDLP && quality >= 64) {
+                        it[SettingPreferences.PlayerQuality] = quality
+                    }
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
     }
 
     /**
@@ -240,6 +274,11 @@ class PlayerSession {
     var onPlaybackCompleted: (() -> Unit)? = null
 
     /**
+     * 当设置页中切换了播放引擎时的回调，供存活的 [PlayerDelegateImpl] 自动刷新当前播放源
+     */
+    var onPlayerEngineChanged: ((Int) -> Unit)? = null
+
+    /**
      * 「后台播放」开关（设置缓存，见 [SettingPreferences.PlayerBackground]）
      *
      * [PlayerDelegateImpl.onStart]/[PlayerDelegateImpl.onStop] 是同步回调，无法直接读取
@@ -278,6 +317,16 @@ class PlayerSession {
         settingsJob = coroutineScope.launch {
             appDataStore.data.collect { preferences ->
                 backgroundPlayEnabled = preferences[SettingPreferences.PlayerBackground] ?: true
+                val newEngine = preferences[SettingPreferences.PlayerEngine]
+                    ?: SettingConstants.PLAYER_ENGINE_DEFAULT_VALUE
+                if (newEngine != playerEngine) {
+                    playerEngine = newEngine
+                    if (newEngine == SettingConstants.PLAYER_ENGINE_YTDLP && quality < 64) {
+                        quality = 80
+                        qualityResolved = true
+                    }
+                    onPlayerEngineChanged?.invoke(newEngine)
+                }
                 val audioFocus = preferences[SettingPreferences.PlayerAudioFocus] ?: true
                 if (audioFocus != audioFocusEnabled) {
                     audioFocusEnabled = audioFocus

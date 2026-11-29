@@ -33,6 +33,8 @@ abstract class BasePlayerSource() : DanmakuProvider {
     var uposHost: String = ""
     // 视频解码器（编码流）选择，在线播放前由 PlayerDelegateImpl 写入；本地播放不使用
     var decoder: Int = SettingConstants.PLAYER_DECODER_DEFAULT
+    // 播放器流解析引擎：默认 gRPC 或 yt-dlp (1080p / 720p)
+    var playerEngine: Int = SettingConstants.PLAYER_ENGINE_DEFAULT_VALUE
     var isLoop: Boolean = false // 循环播放
 
     /**

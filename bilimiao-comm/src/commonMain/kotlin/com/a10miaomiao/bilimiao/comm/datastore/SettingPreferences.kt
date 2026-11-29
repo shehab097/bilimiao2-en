@@ -80,6 +80,8 @@ object SettingPreferences {
     /**
      * Player
      */
+    // Player engine selection: 0 = Default Bilibili Player, 1 = yt-dlp Player (1080p / 720p)
+    val PlayerEngine = intPreferencesKey("player_engine")
     // 视频解码器（编码流）选择：自动 / AVC / HEVC / AV1，取值见 SettingConstants
     val PlayerDecoder = intPreferencesKey("player_decoder")
     val PlayerQuality = intPreferencesKey("player_quality")

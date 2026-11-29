@@ -28,8 +28,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.PlaylistPlay
 import androidx.compose.material.icons.automirrored.rounded.Send
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.PictureInPicture
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
@@ -246,9 +248,16 @@ fun BiliVideoScaffold(
         }
     }
 
-    // 清晰度可用性：1080P 以上需要大会员，480P 以上需要登录
+    val currentPlayerEngine by remember {
+        appDataStore.data.map {
+            it[SettingPreferences.PlayerEngine] ?: SettingConstants.PLAYER_ENGINE_DEFAULT_VALUE
+        }
+    }.collectAsState(initial = playerDelegate.playerEngine)
+
+    // 清晰度可用性：yt-dlp 模式支持免登录 1080P/720P；默认模式下 1080P 以上需要大会员，480P 以上需要登录
     fun isQualityEnabled(accept: PlayerSourceInfo.AcceptInfo): Boolean = when {
         accept.quality > MAX_QUALITY_NOT_VIP -> userStore.isVip()
+        currentPlayerEngine == SettingConstants.PLAYER_ENGINE_YTDLP -> true
         accept.quality > MAX_QUALITY_NOT_LOGIN -> userStore.isLogin()
         else -> true
     }
@@ -268,6 +277,36 @@ fun BiliVideoScaffold(
     // 小屏（非全屏）底栏空间有限，清晰度 / 倍速 / 字幕收进「更多」菜单的二级菜单：
     // 一级菜单只显示当前值，点进去再选具体选项；无可用项时不生成对应入口
     val moreMenuSubMenus = buildList {
+        val playerEngineOptions = listOf(
+            SettingConstants.PLAYER_ENGINE_YTDLP to "yt-dlp (1080p/720p)",
+            SettingConstants.PLAYER_ENGINE_DEFAULT to "Default (Bilibili)",
+        )
+        add(
+            PlayerMenuSubMenu(
+                title = "Player",
+                value = if (currentPlayerEngine == SettingConstants.PLAYER_ENGINE_YTDLP) {
+                    "yt-dlp"
+                } else {
+                    "Default"
+                },
+            ) { dismiss ->
+                playerEngineOptions.forEach { (engineValue, engineLabel) ->
+                    val selected = currentPlayerEngine == engineValue
+                    DropdownMenuItem(
+                        text = { Text(engineLabel) },
+                        trailingIcon = if (selected) {
+                            { Icon(Icons.Rounded.Check, contentDescription = null) }
+                        } else null,
+                        onClick = {
+                            dismiss()
+                            if (currentPlayerEngine != engineValue) {
+                                playerDelegate.changePlayerEngine(engineValue)
+                            }
+                        },
+                    )
+                }
+            }
+        )
         val qualityOptions = playbackInfo?.acceptList ?: emptyList()
         if (qualityOptions.isNotEmpty()) {
             add(

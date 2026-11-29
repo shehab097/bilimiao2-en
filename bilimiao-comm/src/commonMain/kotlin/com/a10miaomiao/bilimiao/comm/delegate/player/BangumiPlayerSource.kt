@@ -7,6 +7,7 @@ import bilibili.pgc.gateway.player.v2.PlayURLGRPC
 import bilibili.pgc.gateway.player.v2.PlayViewReq
 import bilibili.pgc.gateway.player.v2.CodeType
 import bilibili.pgc.gateway.player.v2.Stream
+import com.a10miaomiao.bilimiao.comm.apis.YtDlpBiliExtractor
 import com.a10miaomiao.bilimiao.comm.datastore.SettingConstants
 import com.a10miaomiao.bilimiao.comm.delegate.player.entity.DashSource
 import com.a10miaomiao.bilimiao.comm.delegate.player.entity.PlayerSourceIds
@@ -44,6 +45,52 @@ open class BangumiPlayerSource(
         val proxy = proxyServer
         if (proxy != null) {
             return getProxyPlayerUrl(proxy, quality, fnval, codecId)
+        }
+        if (playerEngine == SettingConstants.PLAYER_ENGINE_YTDLP) {
+            try {
+                val targetQn = if (quality < 64 && quality != 32 && quality != 16) 80 else quality
+                val res = YtDlpBiliExtractor.getBangumiPlayUrl(epid, id, targetQn, fnval)
+                val dash = res.dash
+                if (dash != null && dash.video.isNotEmpty()) {
+                    return defaultPlayerSource.also {
+                        it.lastPlayCid = res.last_play_cid ?: ""
+                        it.lastPlayTime = res.last_play_time ?: 0
+                        it.header = YtDlpBiliExtractor.bangumiHeaders(epid)
+                        it.duration = dash.duration * 1000L
+                        val availableQualities = dash.video.map { v -> v.id }.distinct().sortedDescending()
+                        val descriptionMap = res.accept_quality.mapIndexed { index, q ->
+                            q to (res.accept_description.getOrNull(index) ?: YtDlpBiliExtractor.qualityLabel(q))
+                        }.toMap()
+                        it.acceptList = availableQualities.map { q ->
+                            PlayerSourceInfo.AcceptInfo(q, descriptionMap[q] ?: YtDlpBiliExtractor.qualityLabel(q))
+                        }
+                        val chosenQn = when {
+                            targetQn in availableQualities -> targetQn
+                            res.quality in availableQualities -> res.quality
+                            else -> availableQualities.firstOrNull { q -> q <= targetQn }
+                                ?: availableQualities.first()
+                        }
+                        val dashVideo = selectDashVideo(dash.video, chosenQn, codecId)
+                            ?: throw Exception("No playable DASH video found")
+                        it.quality = dashVideo.id
+                        it.height = dashVideo.height
+                        it.width = dashVideo.width
+                        val audioDash = dash.audio?.maxByOrNull { a -> a.bandwidth } ?: dash.audio?.firstOrNull()
+                        val resolved = resolveSourceUrls(
+                            video = SourceUrlSet(dashVideo.base_url, dashVideo.backup_url ?: emptyList()),
+                            audio = audioDash?.let { a -> SourceUrlSet(a.base_url, a.backup_url ?: emptyList()) },
+                            headers = it.header,
+                        )
+                        it.url = if (resolved.audioUrl == null) {
+                            resolved.videoUrl
+                        } else {
+                            "[merging]\n${resolved.videoUrl}\n${resolved.audioUrl}"
+                        }
+                    }
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
         }
         // grpc
         getGrpcPlayerUrl(quality, fnval, codecId)?.let {

@@ -118,6 +118,11 @@ interface BasePlayerDelegate : com.a10miaomiao.bilimiao.comm.delegate.BaseDelega
     fun changeQuality(newQuality: Int)
 
     /**
+     * 切换播放引擎（yt-dlp 1080p/720p 或 Default Bilibili gRPC）
+     */
+    fun changePlayerEngine(newEngine: Int)
+
+    /**
      * 切换字幕（null 表示关闭字幕）
      */
     fun setSubtitle(subtitle: com.a10miaomiao.bilimiao.comm.delegate.player.entity.SubtitleSourceInfo?)

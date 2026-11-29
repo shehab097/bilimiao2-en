@@ -6,6 +6,8 @@ import bilibili.app.playurl.v1.PlayViewReq
 import bilibili.app.playurl.v1.Stream
 import bilibili.community.service.dm.v1.DMGRPC
 import bilibili.community.service.dm.v1.DmViewReq
+import com.a10miaomiao.bilimiao.comm.apis.PlayerAPI
+import com.a10miaomiao.bilimiao.comm.apis.YtDlpBiliExtractor
 import com.a10miaomiao.bilimiao.comm.datastore.SettingConstants
 import com.a10miaomiao.bilimiao.comm.delegate.player.entity.DashSource
 import com.a10miaomiao.bilimiao.comm.delegate.player.entity.PlayerSourceIds
@@ -17,6 +19,7 @@ import com.a10miaomiao.bilimiao.comm.network.ApiHelper
 import com.a10miaomiao.bilimiao.comm.network.BiliApiService
 import com.a10miaomiao.bilimiao.comm.network.BiliGRPCHttp
 import com.a10miaomiao.bilimiao.comm.network.MiaoHttp
+import com.a10miaomiao.bilimiao.comm.utils.UrlUtil
 import com.a10miaomiao.bilimiao.comm.utils.miaoLogger
 
 open class VideoPlayerSource(
@@ -33,61 +36,134 @@ open class VideoPlayerSource(
 
     override suspend fun getPlayerUrl(quality: Int, fnval: Int): PlayerSourceInfo {
         val codecId = SettingConstants.playerDecoderToCodecId(decoder)
+        if (playerEngine == SettingConstants.PLAYER_ENGINE_YTDLP) {
+            getYtDlpPlayerUrl(quality, fnval, codecId)?.let {
+                return it
+            }
+        }
         getGrpcPlayerUrl(quality, fnval, codecId)?.let {
             return it
         }
         val res = BiliApiService.playerAPI
             .getVideoPalyUrl(aid, id, quality, fnval)
 
+        return buildPlayurlSourceInfo(
+            res = res,
+            requestedQuality = quality,
+            codecId = codecId,
+            headers = mapOf(
+                "Referer" to BiliApiService.playerAPI.DEFAULT_REFERER,
+                "User-Agent" to BiliApiService.playerAPI.DEFAULT_USER_AGENT,
+            ),
+        )
+    }
+
+    private suspend fun getYtDlpPlayerUrl(
+        quality: Int,
+        fnval: Int,
+        codecId: Int?,
+    ): PlayerSourceInfo? {
+        return try {
+            val targetQn = if (quality < 64 && quality != 32 && quality != 16) 80 else quality
+            val res = YtDlpBiliExtractor.getVideoPlayUrl(
+                avid = aid,
+                cid = id,
+                quality = targetQn,
+                fnval = fnval,
+            )
+            buildPlayurlSourceInfo(
+                res = res,
+                requestedQuality = targetQn,
+                codecId = codecId,
+                headers = YtDlpBiliExtractor.videoHeaders(aid),
+            )
+        } catch (e: Exception) {
+            e.printStackTrace()
+            null
+        }
+    }
+
+    private suspend fun buildPlayurlSourceInfo(
+        res: PlayerAPI.PlayurlData,
+        requestedQuality: Int,
+        codecId: Int?,
+        headers: Map<String, String>,
+    ): PlayerSourceInfo {
         return defaultPlayerSource.also {
             it.lastPlayCid = res.last_play_cid ?: ""
             it.lastPlayTime = res.last_play_time ?: 0
-            it.quality = res.quality
-            it.acceptList = res.accept_quality.mapIndexed { index, i ->
-                PlayerSourceInfo.AcceptInfo(i, res.accept_description[index])
-            }
             val dash = res.dash
-            it.header = mapOf(
-                "Referer" to BiliApiService.playerAPI.DEFAULT_REFERER,
-                "User-Agent" to BiliApiService.playerAPI.DEFAULT_USER_AGENT,
-            )
-            if (dash != null) {
+            it.header = headers
+            if (dash != null && dash.video.isNotEmpty()) {
                 it.duration = dash.duration * 1000L
-                // 选取规则与 DashSource.getMDPUrl 内部保持一致：换源要给「实际会播的那条流」
-                // 测速，否则会把另一条 rep 的地址塞进按本条 rep 生成的 MPD
-                val dashVideo = selectDashVideo(dash.video, res.quality, codecId)
+                val availableQualities = dash.video.map { v -> v.id }.distinct().sortedDescending()
+                val descriptionMap = res.accept_quality.mapIndexed { index, q ->
+                    q to (res.accept_description.getOrNull(index) ?: YtDlpBiliExtractor.qualityLabel(q))
+                }.toMap()
+                it.acceptList = if (availableQualities.isNotEmpty()) {
+                    availableQualities.map { q ->
+                        PlayerSourceInfo.AcceptInfo(q, descriptionMap[q] ?: YtDlpBiliExtractor.qualityLabel(q))
+                    }
+                } else {
+                    res.accept_quality.mapIndexed { index, q ->
+                        PlayerSourceInfo.AcceptInfo(
+                            q,
+                            res.accept_description.getOrNull(index) ?: YtDlpBiliExtractor.qualityLabel(q)
+                        )
+                    }
+                }
+                val targetQuality = when {
+                    requestedQuality in availableQualities -> requestedQuality
+                    res.quality in availableQualities -> res.quality
+                    else -> availableQualities.firstOrNull { q -> q <= requestedQuality }
+                        ?: availableQualities.firstOrNull()
+                        ?: res.quality
+                }
+                val dashVideo = selectDashVideo(dash.video, targetQuality, codecId)
                     ?: throw Exception("No playable DASH video found")
+                it.quality = dashVideo.id
                 it.height = dashVideo.height
                 it.width = dashVideo.width
-                val audioDash = dash.audio?.firstOrNull()
+                val audioDash = dash.audio?.maxByOrNull { a -> a.bandwidth } ?: dash.audio?.firstOrNull()
                 val resolved = resolveSourceUrls(
                     video = SourceUrlSet(dashVideo.base_url, dashVideo.backup_url ?: emptyList()),
-                    audio = audioDash?.let { SourceUrlSet(it.base_url, it.backup_url ?: emptyList()) },
+                    audio = audioDash?.let { a -> SourceUrlSet(a.base_url, a.backup_url ?: emptyList()) },
                     headers = it.header,
                 )
-                val dashSource = DashSource(
-                    selectedVideoUrl = resolved.videoUrl,
-                    selectedAudioUrl = resolved.audioUrl,
-                )
-                it.url = dashSource.getMDPUrl(
-                    dashData = dash,
-                    quality = res.quality,
-                    codecId = codecId,
-                )
+                it.url = if (resolved.audioUrl == null) {
+                    resolved.videoUrl
+                } else {
+                    "[merging]\n${resolved.videoUrl}\n${resolved.audioUrl}"
+                }
             } else {
-                val durl = res.durl!!
+                it.quality = res.quality
+                it.acceptList = res.accept_quality.mapIndexed { index, i ->
+                    PlayerSourceInfo.AcceptInfo(
+                        i,
+                        res.accept_description.getOrNull(index) ?: YtDlpBiliExtractor.qualityLabel(i)
+                    )
+                }
+                val durl = res.durl?.takeIf { list -> list.isNotEmpty() }
+                    ?: throw Exception("No playable video stream found")
                 if (durl.size == 1) {
                     it.duration = durl[0].length
-                    it.url = durl[0].url
+                    it.url = if (uposHost.isNotBlank()) {
+                        UrlUtil.replaceHost(durl[0].url, uposHost)
+                    } else {
+                        durl[0].url
+                    }
                 } else {
                     var duration = 0L
                     it.url = "[concatenating]\n" + durl.joinToString("\n") { d ->
                         duration += d.length
-                        d.url
+                        if (uposHost.isNotBlank()) {
+                            UrlUtil.replaceHost(d.url, uposHost)
+                        } else {
+                            d.url
+                        }
                     }
                     it.duration = duration
                 }
-
             }
         }
     }

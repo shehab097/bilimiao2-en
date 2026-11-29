@@ -1,8 +1,8 @@
 # AGENTS.md - Agent Guidelines for Bilimiao
 
-本文件为在此代码仓库中工作的 AI 代理（agent）提供指导。
+This document provides guidelines for AI agents working in this repository.
 
-**重要：请全程使用中文回答用户问题。**
+**Important: Always respond to the user in English (or Bangla if requested).**
 
 ## 项目概述
 

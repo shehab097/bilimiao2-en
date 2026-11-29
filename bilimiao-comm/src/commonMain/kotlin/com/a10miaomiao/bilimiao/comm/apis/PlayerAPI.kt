@@ -222,7 +222,7 @@ class PlayerAPI {
         val accept_quality: List<Int> = emptyList(),
         val format: String = "",
         val from: String = "",
-        val message: String,
+        val message: String = "",
         val quality: Int = 0,
         val result: String = "",
         val seek_param: String = "",
@@ -240,51 +240,51 @@ class PlayerAPI {
 
     @Serializable
     data class Durl(
-        val ahead: String,
-        val length: Long,
-        val order: Int,
-        val size: Long,
-        val url: String,
-        val vhead: String
+        val ahead: String = "",
+        val length: Long = 0L,
+        val order: Int = 1,
+        val size: Long = 0L,
+        val url: String = "",
+        val vhead: String = "",
     )
 
     @Serializable
     data class SupportFormats(
-        val quality: Int,
-        val format: String,
-        val new_description: String,
-        val display_desc: String,
-        val superscript: String
+        val quality: Int = 0,
+        val format: String = "",
+        val new_description: String = "",
+        val display_desc: String = "",
+        val superscript: String = "",
     )
 
     @Serializable
     data class Dash(
         // 时长，秒
-        val duration: Long,
-        val min_buffer_time: Double,
-        val video: List<DashItem>,
-        val audio: List<DashItem>?,
+        val duration: Long = 0L,
+        val min_buffer_time: Double = 1.5,
+        val video: List<DashItem> = emptyList(),
+        val audio: List<DashItem>? = null,
     )
 
     @Serializable
     data class DashItem(
-        val id: Int,
-        val bandwidth: Int,
-        val base_url: String,
-        val backup_url: List<String>?,
-        val mime_type: String,
-        val codecid: Int,
-        val codecs: String,
-        val width: Int,
-        val height: Int,
-        val frame_rate: String,
-        val segment_base: SegmentBase,
+        val id: Int = 0,
+        val bandwidth: Int = 0,
+        val base_url: String = "",
+        val backup_url: List<String>? = null,
+        val mime_type: String = "video/mp4",
+        val codecid: Int = 7,
+        val codecs: String = "",
+        val width: Int = 0,
+        val height: Int = 0,
+        val frame_rate: String = "",
+        val segment_base: SegmentBase = SegmentBase(),
     )
 
     @Serializable
     data class SegmentBase(
-        val initialization: String,
-        val index_range: String,
+        val initialization: String = "",
+        val index_range: String = "",
     )
 
 }

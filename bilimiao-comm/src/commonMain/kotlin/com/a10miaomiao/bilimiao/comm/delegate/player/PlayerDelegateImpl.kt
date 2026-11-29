@@ -114,6 +114,7 @@ class PlayerDelegateImpl(
     private val quality: Int get() = session.quality
     private val fnval: Int get() = session.fnval
     private val decoder: Int get() = session.decoder
+    val playerEngine: Int get() = session.playerEngine
 
     // 播放状态（低频稳定状态，见 PlaybackState）
     private val _playbackState get() = session.playbackStateFlow
@@ -170,6 +171,17 @@ class PlayerDelegateImpl(
         // 播放完成后的自动连播需要播放列表 Store，由当前存活的 delegate 提供；
         // onDestroy 时注销，避免会话长期持有界面作用域的对象
         session.onPlaybackCompleted = { onAutoCompletion() }
+        session.onPlayerEngineChanged = { _ ->
+            val source = _sourceState.value.currentSource
+            if (source != null) {
+                val savedPosition = _currentPosition.value
+                loadAndPlay(source, reloadSubtitle = false)
+                coroutineScope.launch {
+                    delay(500)
+                    seekTo(savedPosition)
+                }
+            }
+        }
     }
 
 
@@ -297,6 +309,7 @@ class PlayerDelegateImpl(
                 source.proxyServer = session.proxyServer
                 source.uposHost = session.uposHost
                 source.decoder = decoder
+                source.playerEngine = playerEngine
                 val sourceInfo = source.getPlayerUrl(quality, fnval)
                 fullscreenController.playbackInfo = sourceInfo
                 _sourceState.update {
@@ -610,6 +623,28 @@ class PlayerDelegateImpl(
         }
     }
 
+    override fun changePlayerEngine(newEngine: Int) {
+        val source = _sourceState.value.currentSource
+        session.setPlayerEngine(newEngine)
+        val engineLabel = if (newEngine == SettingConstants.PLAYER_ENGINE_YTDLP) {
+            "yt-dlp Player (1080p/720p)"
+        } else {
+            "Default Bilibili Player"
+        }
+        GlobalToaster.show(
+            "Switched to $engineLabel",
+            position = ToastPosition.Top,
+        )
+        if (source != null) {
+            val savedPosition = _currentPosition.value
+            loadAndPlay(source, reloadSubtitle = false)
+            coroutineScope.launch {
+                delay(500)
+                seekTo(savedPosition)
+            }
+        }
+    }
+
     override fun toggleDanmaku() {
         _playbackState.update { it.copy(danmakuVisible = !it.danmakuVisible) }
     }
@@ -805,6 +840,7 @@ class PlayerDelegateImpl(
         // 播放会话（播放器、状态、协程）归 PlayerSession 所有，跨界面重建存活，
         // 因此这里不取消协程；只注销需要 Store 的回调，避免会话持有已销毁界面的对象
         session.onPlaybackCompleted = null
+        session.onPlayerEngineChanged = null
         onShowPlayerChanged = null
         // 界面销毁：取消设置订阅，避免旧实例继续持有已销毁窗口的方向回调
         fullscreenController.release()

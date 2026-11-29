@@ -40,7 +40,7 @@ class MiaoHttp(var url: String? = null) {
             requestBuilder.addHeader("Cookie", cookie)
         }
         for (key in headers.keys) {
-            requestBuilder.addHeader(key, headers[key]!!)
+            requestBuilder.header(key, headers[key]!!)
         }
 
         if (body == null && formBody != null) {
