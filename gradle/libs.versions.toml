@@ -30,6 +30,7 @@ ksp = "2.3.11"
 accompanist = "0.37.3"
 materialKolor = "2.1.1"
 microgSafeParcel = "1.7.1"
+mlkitTranslate = "17.0.3"
 
 # compose additional
 activityCompose = "1.13.0"
@@ -109,6 +110,7 @@ androidx-sqlite-bundled = { group = "androidx.sqlite", name = "sqlite-bundled", 
 # third party
 materialkolor = { group = "com.materialkolor", name = "material-kolor", version.ref = "materialKolor" }
 microg-safeparcel = { group = "org.microg", name = "safe-parcel", version.ref = "microgSafeParcel" }
+mlkit-translate = { group = "com.google.mlkit", name = "translate", version.ref = "mlkitTranslate" }
 baidu-mobstat-sdk = { group = "com.baidu.mobstat", name = "mtj-sdk", version = "latest.integration" }
 geetest-sensebot = { group = "com.geetest.sensebot", name = "sensebot", version = "4.3.8.1" }
 # compose additional

@@ -15,7 +15,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import cn.a10miaomiao.bilimiao.compose.common.translate.rememberTranslatedText
 import com.a10miaomiao.bilimiao.comm.utils.UrlUtil
 import coil3.compose.AsyncImage
 
@@ -29,6 +31,7 @@ fun VideoEpisodeBox(
     isCurrent: Boolean,
     onClick: () -> Unit,
 ) {
+    val translatedTitle = rememberTranslatedText(title)
     Row(
         modifier = modifier
             .clickable(onClick = onClick)
@@ -40,25 +43,37 @@ fun VideoEpisodeBox(
             contentScale = ContentScale.Crop,
             contentDescription = null,
             modifier = Modifier
-                .size(width = 60.dp, height = 40.dp)
+                .size(width = 72.dp, height = 48.dp)
                 .clip(RoundedCornerShape(5.dp)),
         )
         Column(
             modifier = Modifier.weight(1f)
-                .padding(start = 5.dp),
+                .padding(start = 6.dp),
         ) {
             Text(
-                text = title,
+                text = translatedTitle ?: title,
                 maxLines = 1,
-                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                overflow = TextOverflow.Ellipsis,
                 style = MaterialTheme.typography.titleSmall,
                 color = if (isCurrent) {
                     MaterialTheme.colorScheme.primary
                 } else {
                     MaterialTheme.colorScheme.onSurface
                 },
-                modifier = Modifier,
             )
+            if (translatedTitle != null) {
+                Text(
+                    text = title,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = if (isCurrent) {
+                        MaterialTheme.colorScheme.primary.copy(alpha = 0.8f)
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
+                )
+            }
             if (isPlaying) {
                 Text(
                     text = "Playing",

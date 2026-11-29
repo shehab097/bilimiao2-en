@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -38,6 +39,7 @@ import cn.a10miaomiao.bilimiao.compose.assets.bilimiaoicons.common.Danmukunum
 import cn.a10miaomiao.bilimiao.compose.assets.bilimiaoicons.common.Playnum
 import cn.a10miaomiao.bilimiao.compose.assets.bilimiaoicons.common.Upper
 import cn.a10miaomiao.bilimiao.compose.common.foundation.htmlText
+import cn.a10miaomiao.bilimiao.compose.common.translate.rememberTranslatedText
 import com.a10miaomiao.bilimiao.comm.utils.NumberUtil
 import com.a10miaomiao.bilimiao.comm.utils.UrlUtil
 import coil3.compose.AsyncImage
@@ -69,7 +71,7 @@ fun VideoItemBox(
         if (pic != null) {
             Box(
                 modifier = Modifier
-                    .size(width = 140.dp, height = 85.dp)
+                    .size(width = 148.dp, height = 96.dp)
                     .clip(RoundedCornerShape(5.dp)),
             ) {
                 AsyncImage(
@@ -116,18 +118,49 @@ fun VideoItemBox(
         Column(
             modifier = Modifier
                 .weight(1f)
-                .height(85.dp)
-                .padding(start = 5.dp)
+                .heightIn(min = 96.dp)
+                .padding(start = 6.dp)
                 .zIndex(-1f),
         ) {
             if (title != null) {
-                if (isHtml) {
+                val translatedTitle = rememberTranslatedText(title, stripHtml = isHtml)
+                if (translatedTitle != null) {
+                    Text(
+                        text = translatedTitle,
+                        maxLines = 2,
+                        modifier = Modifier.fillMaxWidth(),
+                        overflow = TextOverflow.Ellipsis,
+                        color = MaterialTheme.colorScheme.onBackground,
+                        style = MaterialTheme.typography.titleSmall,
+                    )
+                    if (isHtml) {
+                        Text(
+                            text = htmlText(title),
+                            maxLines = 1,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 2.dp),
+                            overflow = TextOverflow.Ellipsis,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    } else {
+                        Text(
+                            text = title,
+                            maxLines = 1,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 2.dp),
+                            overflow = TextOverflow.Ellipsis,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    }
+                } else if (isHtml) {
                     Text(
                         text = htmlText(title),
                         maxLines = 2,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .weight(1f),
+                        modifier = Modifier.fillMaxWidth(),
                         overflow = TextOverflow.Ellipsis,
                         color = MaterialTheme.colorScheme.onBackground,
                         style = MaterialTheme.typography.titleSmall,
@@ -136,14 +169,14 @@ fun VideoItemBox(
                     Text(
                         text = title,
                         maxLines = 2,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .weight(1f),
+                        modifier = Modifier.fillMaxWidth(),
                         overflow = TextOverflow.Ellipsis,
                         color = MaterialTheme.colorScheme.onBackground,
                         style = MaterialTheme.typography.titleSmall,
                     )
                 }
+                Spacer(modifier = Modifier.weight(1f))
+                Spacer(modifier = Modifier.height(4.dp))
             }
 
             if (upperName != null) {

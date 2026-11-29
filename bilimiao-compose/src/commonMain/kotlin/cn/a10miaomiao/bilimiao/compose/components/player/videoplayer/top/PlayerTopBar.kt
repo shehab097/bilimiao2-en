@@ -2,6 +2,7 @@
 
 package cn.a10miaomiao.bilimiao.compose.components.player.videoplayer.top
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
@@ -25,6 +26,7 @@ import androidx.compose.ui.Alignment.Companion
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
+import cn.a10miaomiao.bilimiao.compose.common.translate.rememberTranslatedText
 import cn.a10miaomiao.bilimiao.compose.components.layout.PlayerDisplayMode
 
 /**
@@ -69,14 +71,27 @@ fun PlayerTopBar(
                 )
             }
         }
-        Text(
-            text = title,
-            color = contentColor,
-            style = MaterialTheme.typography.titleMedium,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+        val translatedTitle = rememberTranslatedText(title)
+        Column(
             modifier = Modifier.weight(1f),
-        )
+        ) {
+            Text(
+                text = translatedTitle ?: title,
+                color = contentColor,
+                style = MaterialTheme.typography.titleMedium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (translatedTitle != null) {
+                Text(
+                    text = title,
+                    color = contentColor.copy(alpha = 0.75f),
+                    style = MaterialTheme.typography.labelSmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
         actions()
     }
 }

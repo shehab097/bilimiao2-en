@@ -20,7 +20,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import cn.a10miaomiao.bilimiao.compose.common.translate.rememberTranslatedText
 import com.a10miaomiao.bilimiao.comm.utils.UrlUtil
 import coil3.compose.AsyncImage
 
@@ -54,11 +56,23 @@ fun MiniBangumiItemBox(
                 .padding(5.dp)
                 .align(Alignment.BottomStart)
         ) {
+            val translatedTitle = rememberTranslatedText(title)
             Text(
-                text = title,
+                text = translatedTitle ?: title,
                 color = Color.White,
                 style = MaterialTheme.typography.titleSmall,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
             )
+            if (translatedTitle != null) {
+                Text(
+                    text = title,
+                    color = Color.White.copy(alpha = 0.8f),
+                    style = MaterialTheme.typography.labelSmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
             if (desc != null) {
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(

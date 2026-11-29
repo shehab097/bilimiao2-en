@@ -20,6 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import cn.a10miaomiao.bilimiao.compose.common.translate.rememberTranslatedText
 import com.a10miaomiao.bilimiao.comm.utils.NumberUtil
 import com.a10miaomiao.bilimiao.comm.utils.UrlUtil
 import coil3.compose.AsyncImage
@@ -74,15 +75,30 @@ internal fun MessageItemBox(
                 )
             }
             if (sourceContent.isNotBlank()) {
-                Text(
-                    modifier = Modifier.clickable(onClick = onMessageClick)
+                val translatedSourceContent = rememberTranslatedText(sourceContent)
+                Column(
+                    modifier = Modifier
+                        .clickable(onClick = onMessageClick)
                         .padding(bottom = 5.dp),
-                    text = sourceContent,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    color = MaterialTheme.colorScheme.onBackground,
-                    style = MaterialTheme.typography.bodyMedium,
-                )
+                ) {
+                    Text(
+                        text = translatedSourceContent ?: sourceContent,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        color = MaterialTheme.colorScheme.onBackground,
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    if (translatedSourceContent != null) {
+                        Text(
+                            text = sourceContent,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            style = MaterialTheme.typography.bodySmall,
+                            modifier = Modifier.padding(top = 2.dp),
+                        )
+                    }
+                }
             }
             Row {
                 Text(
@@ -92,14 +108,29 @@ internal fun MessageItemBox(
                 )
             }
         }
-        Text(
-            modifier = Modifier.width(60.dp)
+        val translatedTitle = rememberTranslatedText(title)
+        Column(
+            modifier = Modifier
+                .width(88.dp)
                 .clickable(onClick = onDetailClick),
-            text = title,
-            maxLines = 3,
-            overflow = TextOverflow.Ellipsis,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            style = MaterialTheme.typography.bodyMedium,
-        )
+        ) {
+            Text(
+                text = translatedTitle ?: title,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            if (translatedTitle != null) {
+                Text(
+                    text = title,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    color = MaterialTheme.colorScheme.outline,
+                    style = MaterialTheme.typography.labelSmall,
+                    modifier = Modifier.padding(top = 2.dp),
+                )
+            }
+        }
     }
 }

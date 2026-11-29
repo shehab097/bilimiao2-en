@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.sp
 import cn.a10miaomiao.bilimiao.compose.assets.BilimiaoIcons
 import cn.a10miaomiao.bilimiao.compose.assets.bilimiaoicons.Common
 import cn.a10miaomiao.bilimiao.compose.assets.bilimiaoicons.common.Upper
+import cn.a10miaomiao.bilimiao.compose.common.translate.rememberTranslatedText
 import cn.a10miaomiao.bilimiao.compose.components.miao.MiaoCard
 import com.a10miaomiao.bilimiao.comm.entity.player.PlayListItemInfo
 import com.a10miaomiao.bilimiao.comm.utils.UrlUtil
@@ -52,7 +53,7 @@ internal fun PlayListItemCard(
         ) {
             Box(
                 modifier = Modifier
-                    .size(100.dp, 60.dp)
+                    .size(112.dp, 72.dp)
                     .clip(RoundedCornerShape(10.dp)),
             ) {
                 AsyncImage(
@@ -83,16 +84,27 @@ internal fun PlayListItemCard(
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .padding(horizontal = 5.dp),
+                    .padding(horizontal = 6.dp),
             ) {
+                val translatedTitle = rememberTranslatedText(item.title)
                 Text(
-                    text = item.title,
+                    text = translatedTitle ?: item.title,
                     maxLines = 2,
-                    modifier = Modifier.padding(bottom = 5.dp),
+                    modifier = Modifier.padding(bottom = if (translatedTitle != null) 2.dp else 5.dp),
                     overflow = TextOverflow.Ellipsis,
                     color = MaterialTheme.colorScheme.onBackground,
                     style = MaterialTheme.typography.titleSmall,
                 )
+                if (translatedTitle != null) {
+                    Text(
+                        text = item.title,
+                        maxLines = 1,
+                        modifier = Modifier.padding(bottom = 4.dp),
+                        overflow = TextOverflow.Ellipsis,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
                 Row {
                     Icon(
                         modifier = Modifier.size(16.dp),

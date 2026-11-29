@@ -39,6 +39,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import cn.a10miaomiao.bilimiao.compose.common.foundation.horizontalWheelScroll
+import cn.a10miaomiao.bilimiao.compose.common.translate.rememberTranslatedText
 import com.a10miaomiao.bilimiao.comm.store.PlayerStore
 import com.a10miaomiao.bilimiao.comm.utils.NumberUtil
 import org.kodein.di.compose.rememberInstance
@@ -57,7 +58,7 @@ fun VideoPagesBox(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(60.dp)
+            .height(74.dp)
     ) {
         LazyRow(
             modifier = Modifier.horizontalWheelScroll(pagesListState),
@@ -74,13 +75,14 @@ fun VideoPagesBox(
             items(pages.size, { pages[it].cid }) { index ->
                 val page = pages[index]
                 val isCurrentPlay = currentPlay.cid == page.cid.toString()
+                val translatedPart = rememberTranslatedText(page.part)
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(60.dp)
+                        .height(74.dp)
                         .widthIn(
-                            min = 60.dp,
-                            max = 100.dp,
+                            min = 80.dp,
+                            max = 150.dp,
                         ),
                     shape = RoundedCornerShape(10.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant,
@@ -98,7 +100,7 @@ fun VideoPagesBox(
                         verticalArrangement = Arrangement.Center,
                     ) {
                         Text(
-                            text = page.part,
+                            text = translatedPart ?: page.part,
                             style = MaterialTheme.typography.bodyMedium,
                             color = if (isCurrentPlay) {
                                 MaterialTheme.colorScheme.primary
@@ -108,6 +110,19 @@ fun VideoPagesBox(
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
+                        if (translatedPart != null) {
+                            Text(
+                                text = page.part,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = if (isCurrentPlay) {
+                                    MaterialTheme.colorScheme.primary.copy(alpha = 0.8f)
+                                } else {
+                                    MaterialTheme.colorScheme.outline
+                                },
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
                         Row(
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {

@@ -36,11 +36,13 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import bilimiao.bilimiao_compose.generated.resources.Res
 import bilimiao.bilimiao_compose.generated.resources.ic_bili_tv_play
 import bilimiao.bilimiao_compose.generated.resources.bili_fail_placeholder_img_tv
 import bilimiao.bilimiao_compose.generated.resources.bili_default_placeholder_img_tv
+import cn.a10miaomiao.bilimiao.compose.common.translate.rememberTranslatedText
 import com.a10miaomiao.bilimiao.comm.store.PlayerStore
 import com.a10miaomiao.bilimiao.comm.utils.NumberUtil
 import com.a10miaomiao.bilimiao.comm.utils.UrlUtil
@@ -91,19 +93,53 @@ fun VideoCoverBox(
             verticalAlignment = Alignment.Bottom,
         ) {
             if (progress != 0L && progressTitle.isNotBlank()) {
-                Text(
-                    modifier = Modifier.weight(1f),
-                    text = "Last watched: ${progressTitle}",
-                    color = Color.White,
-                    style = MaterialTheme.typography.bodyMedium,
-                )
+                val translatedProgressTitle = rememberTranslatedText(progressTitle)
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(end = 6.dp),
+                ) {
+                    Text(
+                        text = "Last watched: ${translatedProgressTitle ?: progressTitle}",
+                        color = Color.White,
+                        style = MaterialTheme.typography.bodyMedium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    if (translatedProgressTitle != null) {
+                        Text(
+                            text = progressTitle,
+                            color = Color.White.copy(alpha = 0.8f),
+                            style = MaterialTheme.typography.labelSmall,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
             } else {
-                Text(
-                    modifier = Modifier.weight(1f),
-                    text = title,
-                    color = Color.White,
-                    style = MaterialTheme.typography.bodyMedium,
-                )
+                val translatedTitle = rememberTranslatedText(title)
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(end = 6.dp),
+                ) {
+                    Text(
+                        text = translatedTitle ?: title,
+                        color = Color.White,
+                        style = MaterialTheme.typography.bodyMedium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    if (translatedTitle != null) {
+                        Text(
+                            text = title,
+                            color = Color.White.copy(alpha = 0.8f),
+                            style = MaterialTheme.typography.labelSmall,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
             }
             if (progress == 0L) {
                 val durationText = NumberUtil.converDuration(duration)

@@ -49,6 +49,7 @@ import cn.a10miaomiao.bilimiao.compose.common.localContentInsets
 import cn.a10miaomiao.bilimiao.compose.common.mypage.PageConfig
 import cn.a10miaomiao.bilimiao.compose.common.navigation.PageNavigator
 import cn.a10miaomiao.bilimiao.compose.common.toPaddingValues
+import cn.a10miaomiao.bilimiao.compose.common.translate.rememberTranslatedText
 import cn.a10miaomiao.bilimiao.compose.components.status.BiliFailBox
 import cn.a10miaomiao.bilimiao.compose.components.status.BiliLoadingBox
 import com.a10miaomiao.bilimiao.comm.delegate.player.BasePlayerDelegate
@@ -203,10 +204,11 @@ private fun VideoPagesPageContent(
             items(pages.size, { pages[it].cid }) { index ->
                 val page = pages[index]
                 val isCurrentPlay = currentPlay.cid == page.cid.toString()
+                val translatedPart = rememberTranslatedText(page.part)
                 Box(Modifier.padding(vertical = 5.dp, horizontal = 10.dp)) {
                     Surface(
                         modifier = Modifier.fillMaxWidth()
-                            .heightIn(min = 50.dp),
+                            .heightIn(min = 56.dp),
                         shape = RoundedCornerShape(10.dp),
                         color = MaterialTheme.colorScheme.surfaceVariant,
                         border = if (isCurrentPlay) BorderStroke(
@@ -222,11 +224,22 @@ private fun VideoPagesPageContent(
                                 .padding(10.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Text(
-                                text = "P${index + 1} " + page.part,
-                                fontSize = 18.sp,
-                                modifier = Modifier.weight(1f)
-                            )
+                            Column(
+                                modifier = Modifier.weight(1f),
+                            ) {
+                                Text(
+                                    text = "P${index + 1} " + (translatedPart ?: page.part),
+                                    fontSize = 16.sp,
+                                )
+                                if (translatedPart != null) {
+                                    Text(
+                                        text = page.part,
+                                        fontSize = 13.sp,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.padding(top = 2.dp),
+                                    )
+                                }
+                            }
                             if (isCurrentPlay) {
                                 Text(
                                     text = "Playing",

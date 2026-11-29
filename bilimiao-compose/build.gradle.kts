@@ -94,6 +94,8 @@ kotlin {
                 implementation(libs.androidx.media3.ui)
                 // 弹幕引擎 (KMP，与桌面端共用)
                 implementation(project(":danmaku-engine"))
+                // Google ML Kit On-Device Translation (Chinese -> English)
+                implementation(libs.mlkit.translate)
             }
         }
         val desktopMain by getting {

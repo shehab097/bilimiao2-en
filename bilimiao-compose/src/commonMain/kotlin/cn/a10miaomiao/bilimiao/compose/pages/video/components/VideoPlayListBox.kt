@@ -113,7 +113,7 @@ fun VideoPlayListBox(
                     LazyHorizontalGrid(
                         rows = GridCells.Fixed(4),
                         modifier = Modifier
-                            .height(200.dp),
+                            .height(260.dp),
                         state = listState,
                     ) {
                         val currentAid = arc.aid.toString()
@@ -124,7 +124,7 @@ fun VideoPlayListBox(
                         ) { index ->
                             val item = playListState.items[index]
                             VideoEpisodeBox(
-                                modifier = Modifier.width(240.dp),
+                                modifier = Modifier.width(260.dp),
                                 title = item.title,
                                 cover = item.cover,
                                 desc = item.ownerName,

@@ -41,6 +41,7 @@ import cn.a10miaomiao.bilimiao.compose.common.foundation.annotatedText
 import cn.a10miaomiao.bilimiao.compose.common.foundation.AnnotatedTextNode
 import cn.a10miaomiao.bilimiao.compose.common.foundation.ScaleIndication
 import cn.a10miaomiao.bilimiao.compose.common.foundation.inlineAnnotatedContent
+import cn.a10miaomiao.bilimiao.compose.common.translate.rememberTranslatedText
 import cn.a10miaomiao.bilimiao.compose.components.image.ImagesGrid
 import cn.a10miaomiao.bilimiao.compose.components.image.MiaoAsyncImage
 import cn.a10miaomiao.bilimiao.compose.components.image.provider.PreviewImageModel
@@ -340,14 +341,32 @@ fun ReplyItemBox(
                 }
             }
             if (content != null) {
+                val translatedMessage = rememberTranslatedText(content.message)
                 SelectionContainer {
                     val nodes = content.toAnnotatedTextNode()
                     val emoteMap = inlineAnnotatedContent(nodes)
-                    Text(
-                        annotatedText(nodes),
-                        inlineContent = emoteMap,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
+                    Column {
+                        if (translatedMessage != null) {
+                            Text(
+                                text = translatedMessage,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                            Text(
+                                annotatedText(nodes),
+                                inlineContent = emoteMap,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                style = MaterialTheme.typography.bodySmall,
+                                modifier = Modifier.padding(top = 4.dp),
+                            )
+                        } else {
+                            Text(
+                                annotatedText(nodes),
+                                inlineContent = emoteMap,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
+                    }
                 }
             }
             if (picturesList.isNotEmpty()) {

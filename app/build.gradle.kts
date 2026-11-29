@@ -161,6 +161,7 @@ dependencies {
     implementation(libs.okhttp3)
     implementation(libs.pbandk.runtime)
     implementation(libs.microg.safeparcel)
+    implementation(libs.mlkit.translate)
 
     implementation(project(":bilimiao-comm"))
     implementation(project(":bilimiao-download"))

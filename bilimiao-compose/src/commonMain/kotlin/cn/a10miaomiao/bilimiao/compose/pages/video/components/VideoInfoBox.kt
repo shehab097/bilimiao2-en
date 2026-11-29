@@ -37,6 +37,7 @@ import cn.a10miaomiao.bilimiao.compose.assets.BilimiaoIcons
 import cn.a10miaomiao.bilimiao.compose.assets.bilimiaoicons.Common
 import cn.a10miaomiao.bilimiao.compose.assets.bilimiaoicons.common.Danmukunum
 import cn.a10miaomiao.bilimiao.compose.assets.bilimiaoicons.common.Playnum
+import cn.a10miaomiao.bilimiao.compose.common.translate.rememberTranslatedText
 import cn.a10miaomiao.bilimiao.compose.pages.video.VideoDetailViewModel
 import com.a10miaomiao.bilimiao.comm.utils.NumberUtil
 
@@ -102,20 +103,39 @@ fun VideoInfoBox(
 ) {
     var isExpanded by remember { mutableStateOf(false) }
     var hasOverflow by remember { mutableStateOf(false) }
+    val translatedTitle = rememberTranslatedText(arc.title)
+    val translatedDesc = rememberTranslatedText(arc.desc)
 
     Column(
         modifier = Modifier
             .fillMaxWidth()
     ){
         SelectionContainer {
-            Text(
+            Column(
                 modifier = Modifier
                     .padding(horizontal = 10.dp)
                     .animateContentSize(),
-                text = arc.title,
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
+            ) {
+                if (translatedTitle != null) {
+                    Text(
+                        text = translatedTitle,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    Text(
+                        modifier = Modifier.padding(top = 2.dp),
+                        text = arc.title,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                } else {
+                    Text(
+                        text = arc.title,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                }
+            }
         }
         Row(
             modifier = Modifier.padding(
@@ -171,15 +191,20 @@ fun VideoInfoBox(
             )
         }
         if (arc.desc.isNotBlank()) {
+            val displayDesc = if (translatedDesc != null) {
+                "$translatedDesc\n${arc.desc}"
+            } else {
+                arc.desc
+            }
             SelectionContainer {
                 Text(
                     modifier = Modifier
                         .padding(horizontal = 10.dp)
                         .animateContentSize(),
-                    text = parseText(arc.desc),
+                    text = parseText(displayDesc),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.outline,
-                    maxLines = if (isExpanded) Int.MAX_VALUE else 1,
+                    maxLines = if (isExpanded) Int.MAX_VALUE else 2,
                     overflow = TextOverflow.Ellipsis,
                     onTextLayout = { layoutResult ->
                         // 检测文本是否溢出

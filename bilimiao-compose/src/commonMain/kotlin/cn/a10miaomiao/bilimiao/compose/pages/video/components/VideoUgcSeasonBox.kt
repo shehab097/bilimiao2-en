@@ -30,6 +30,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import cn.a10miaomiao.bilimiao.compose.common.translate.rememberTranslatedText
 import cn.a10miaomiao.bilimiao.compose.pages.video.VideoDetailViewModel
 import com.a10miaomiao.bilimiao.comm.store.PlayListStore
 import com.a10miaomiao.bilimiao.comm.store.PlayerStore
@@ -74,11 +75,19 @@ fun VideoUgcSeasonBox(
                         }
                         .padding(5.dp),
                 ) {
+                    val translatedSeasonTitle = rememberTranslatedText(ugcSeason.title)
                     Text(
-                        text = ugcSeason.title,
+                        text = translatedSeasonTitle ?: ugcSeason.title,
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
+                    if (translatedSeasonTitle != null) {
+                        Text(
+                            text = ugcSeason.title,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                     Text(
                         text = "${ugcSeason.epCount} videos >",
                         style = MaterialTheme.typography.labelMedium,
@@ -103,7 +112,7 @@ fun VideoUgcSeasonBox(
                     LazyHorizontalGrid(
                         rows = GridCells.Fixed(4),
                         modifier = Modifier
-                            .height(200.dp),
+                            .height(260.dp),
                         state = listState,
                     ) {
                         val currentAid = arc.aid
@@ -139,7 +148,7 @@ fun VideoUgcSeasonBox(
                                 ) { index ->
                                     val episode = s.episodes[index]
                                     VideoEpisodeBox(
-                                        modifier = Modifier.width(240.dp),
+                                        modifier = Modifier.width(260.dp),
                                         title = episode.title,
                                         cover = episode.cover,
                                         desc = episode.coverRightText,
@@ -159,7 +168,7 @@ fun VideoUgcSeasonBox(
                             ) { index ->
                                 val episode = s.episodes[index]
                                 VideoEpisodeBox(
-                                    modifier = Modifier.width(240.dp),
+                                    modifier = Modifier.width(260.dp),
                                     title = episode.title,
                                     cover = episode.cover,
                                     desc = episode.coverRightText,
