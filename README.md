@@ -4,58 +4,100 @@
 
 <div align="center">
 
-# bilimiao（哔哩喵~）
-[![GitHub release (latest by date)](https://img.shields.io/github/v/release/10miaomiao/bilimiao2)](https://github.com/10miaomiao/bilimiao2/releases)  ![GitHub All Releases](https://img.shields.io/github/downloads/10miaomiao/bilimiao2/total) ![GitHub stars](https://img.shields.io/github/stars/10miaomiao/bilimiao2?style=flat) ![GitHub forks](https://img.shields.io/github/forks/10miaomiao/bilimiao2)
+# bilimiao2-en (Bilimiao English Edition)
 
-</div>
+[![GitHub Repo](https://img.shields.io/badge/GitHub-shehab097%2Fbilimiao2--en-blue?logo=github)](https://github.com/shehab097/bilimiao2-en)
+[![Upstream Release](https://img.shields.io/github/v/release/10miaomiao/bilimiao2?label=upstream)](https://github.com/10miaomiao/bilimiao2/releases)
 
-<div align="center">
+An English-localized fork of **[bilimiao](https://github.com/10miaomiao/bilimiao2)** — a third-party [Bilibili](https://www.bilibili.com/) client built with **Kotlin Multiplatform (KMP)** and **Compose Multiplatform (Jetpack Compose)**, enhanced with **on-device Google ML Kit Chinese-to-English translation**.
 
-[更新日志](CHANGELOG.md)
+[Changelog](CHANGELOG.md)
 &bull;
-[QQ频道交流](https://pd.qq.com/s/hn9hmg)
+[Upstream Project](https://github.com/10miaomiao/bilimiao2)
 
 </div>
 
-### 关于本项目
-bilimiao原为哔哩哔哩时光机，原始功能主要为查看各个分区在每个时间段的热门视频列表，具体用法详见 [bilimiao时光机使用方法](doc/时光机.md)，后经不断改进，功能不断完善，形成了一款安卓上的[哔哩哔哩](https://www.bilibili.com/)的第三方APP。
+---
 
-本项目已完成 Kotlin 多平台（KMP）改造，界面使用 Compose Multiplatform（Jetpack Compose）编写。
+## What's New in `bilimiao2-en`
 
-### 下载及使用
-#### 下载
-1. 从[10miaomiao.cn](https://10miaomiao.cn/project/1)下载
-2. 从[GithubRelease](https://github.com/10miaomiao/bilimiao2/releases)下载
-3. 从[GiteeRelease](https://gitee.com/10miaomiao/bilimiao2/releases)下载
+### 1. Full English UI Localization
+- **Complete Android APK English Interface**: All pages, navigation bars, player controls, dialogs, settings, filter management, download notifications, cover viewer, and toast messages have been translated into idiomatic English.
+- **English Number & Relative Time Formatting**: View counts, danmaku counts, likes, and followers use standard `K` / `M` / `B` formatting, and timestamps use English relative time (`mins ago`, `hours ago`, `days ago`).
 
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on-zh-hans.png"
-    alt="下载应用请到 F-Droid"
-    height="80">](https://f-droid.org/packages/com.a10miaomiao.bilimiao)
+### 2. On-Device Google ML Kit Translation (Chinese → English)
+- **Bilingual Video Titles & Cards**: Video cards, thumbnails, episode lists, playlists, and anime/bangumi headers automatically translate Chinese titles into English using Google ML Kit On-Device Translation, displaying the **translated English title first** followed by the **original Chinese title** below.
+- **Bilingual Comments & Replies**: Comments, sub-replies, and message notifications are translated on-device, showing the **English translation on top** while preserving the **original Chinese comment** (including Bilibili emotes, `@user` mentions, and clickable `AV` / `BV` / URL links) underneath.
+- **Bilingual Video & Anime Descriptions**: Video descriptions and anime synopses show the translated English summary above the original Chinese text.
+- **Offline Model & Smart Caching**: The Chinese-to-English ML Kit translation model (~30 MB) downloads automatically on first use and runs 100% on-device with an in-memory LRU cache (up to 2,000 entries) and request deduplication for smooth scrolling.
 
-#### 使用说明
-1. [手表使用说明](doc/手表使用说明.md)
-2. [时光机](doc/时光机.md)
-3. [列表屏蔽关键字及up主屏蔽](doc/列表屏蔽关键字及up主屏蔽.md)
-4. [区域限制-代理服务器设置](doc/区域限制-代理服务器设置.md)
+### 3. UI & Layout Optimizations for English & Dual-Language Content
+- **Adaptive Card & Thumbnail Sizing**: Adjusted heights and spacing on horizontal video cards (`VideoItemBox`), grid cards (`MiniVideoItemBox`), episode lists (`VideoEpisodeBox`, `BangumiEpisodeItem`), and playlist cards (`PlayListItemCard`) to display both translated and original titles without clipping.
+- **AppBar & Popup Refinements**: Navigation highlight pills dynamically size to English tab names (`Recommend`, `Popular`, `Time Machine`, etc.), and popup menu widths are expanded for English action labels.
+- **Image Aspect Ratio & Layout Fixes**: Fixed comment and dynamic feed image aspect-ratio calculations and improved spacing across drawer cards, user headers, and message items.
 
-### 感谢以下开源项目
-* [bilibili-API-collect](https://github.com/SocialSisterYi/bilibili-API-collect)
-* [BiliRoaming](https://github.com/yujincheng08/BiliRoaming)
-* [Jetpack Compose](https://developer.android.com/jetpack/compose)
-* [Compose Multiplatform](https://github.com/JetBrains/compose-multiplatform)
-* [Kodein-DI](https://github.com/Kodein-Framework/Kodein-DI)
-* [mediamp](https://github.com/open-ani/mediamp)
-* [DanmakuFlameMaster](https://github.com/bilibili/DanmakuFlameMaster)
-* [pbandk](https://github.com/streem/pbandk)
-* [Coil](https://github.com/coil-kt/coil)
-* [MaterialKolor](https://github.com/jordond/MaterialKolor)
-* [qrose](https://github.com/alexzhirkevich/qrose)
-* [ComposePreference](https://github.com/zhanghai/ComposePreference)
-* [Reorderable](https://github.com/Calvin-LL/Reorderable)
-* [scale](https://github.com/jvziyaoyao/scale)
-* [svg-to-compose](https://github.com/DevSrSouza/svg-to-compose)
+---
 
+## Core Features
 
-### 关于我
-* 个人网站 [10喵喵](https://10miaomiao.cn/)
-* B站 [10喵喵](https://space.bilibili.com/6789810/)
+- **Bilibili Time Machine**: Browse popular videos across every Bilibili category and custom historical date range (originally the core feature of bilimiao).
+- **Full-Featured Video & Anime Player**: Supports DASH playback, custom KMP Danmaku engine, CC subtitles, speed controls, picture-in-picture (PiP), background playback, and smart CDN source switching.
+- **Content Filtering**: Block videos by keyword, regex, uploader (UID), or tag, with backup/restore support.
+- **Regional Proxy Support**: Built-in BiliRoaming-compatible proxy server and UPOS CDN settings.
+- **Compact & Foldable/Tablet Layouts**: Responsive single-pane and two-pane layouts with bottom/side quick-return AppBar.
+
+---
+
+## Building from Source
+
+Requires **JDK 17+** and Android SDK (Compile SDK 36/37, Min SDK 24 for `app`).
+
+```bash
+# Debug builds
+./gradlew assembleFullDebug          # Full flavor (includes Baidu analytics, Geetest, AV1 decoder)
+./gradlew assembleFossDebug          # FOSS flavor (open-source dependencies only)
+
+# Release builds
+./gradlew assembleFullRelease
+./gradlew assembleFossRelease
+
+# Run unit tests
+./gradlew test
+
+# Desktop (JVM) app
+./gradlew :desktop-app:run
+```
+
+---
+
+## Module Overview
+
+```text
+app/                - Android application entry point (MainActivity, PlaybackService)
+desktop-app/        - Desktop JVM entry point
+bilimiao-comm/      - KMP shared core (Bilibili APIs, entities, Stores, HTTP/gRPC networking)
+bilimiao-compose/   - KMP Compose UI (~150 pages, reusable components, navigation, ML Kit translation)
+bilimiao-grpc/      - KMP Bilibili gRPC protobuf definitions & code generator
+danmaku-engine/     - KMP cross-platform danmaku rendering engine
+bilimiao-download/  - Video/anime download manager
+bilimiao-cover/     - Android video cover viewer & saver
+```
+
+---
+
+## Credits & Acknowledgments
+
+- **Upstream Author**: [10miaomiao](https://github.com/10miaomiao) — [bilimiao2](https://github.com/10miaomiao/bilimiao2) ([Website](https://10miaomiao.cn/) &bull; [Bilibili](https://space.bilibili.com/6789810/))
+- [Google ML Kit Translation](https://developers.google.com/ml-kit/language/translation)
+- [bilibili-API-collect](https://github.com/SocialSisterYi/bilibili-API-collect)
+- [BiliRoaming](https://github.com/yujincheng08/BiliRoaming)
+- [Jetpack Compose](https://developer.android.com/jetpack/compose) & [Compose Multiplatform](https://github.com/JetBrains/compose-multiplatform)
+- [Kodein-DI](https://github.com/Kodein-Framework/Kodein-DI)
+- [mediamp](https://github.com/open-ani/mediamp)
+- [pbandk](https://github.com/streem/pbandk)
+- [Coil](https://github.com/coil-kt/coil)
+- [MaterialKolor](https://github.com/jordond/MaterialKolor)
+- [qrose](https://github.com/alexzhirkevich/qrose)
+- [ComposePreference](https://github.com/zhanghai/ComposePreference)
+- [Reorderable](https://github.com/Calvin-LL/Reorderable)
+- [svg-to-compose](https://github.com/DevSrSouza/svg-to-compose)
