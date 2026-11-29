@@ -15,12 +15,12 @@ import androidx.core.content.ContextCompat
 import com.a10miaomiao.bilimiao.R
 
 /**
- * 画中画辅助类（简化版，不再依赖 GSY DanmakuVideoPlayer）
+ * Picture-in-picture helper class (simplified, no longer depends on GSY DanmakuVideoPlayer)
  *
- * 新架构基于 mediamp (ExoPlayer)，画中画由 Activity 级别处理。
- * 视频画面通过 Compose VideoScaffold 渲染，进入画中画模式时自动全屏。
+ * The new architecture is based on mediamp (ExoPlayer), and picture-in-picture is handled at the Activity level.
+ * The video frame is rendered through Compose VideoScaffold and automatically goes fullscreen when entering PiP mode.
  *
- * 原有 GSY 相关的播放器操作（暂停/播放/Seek 远程控制）由 PlaybackService 的 MediaSession 接管。
+ * The original GSY-related player operations (pause/play/seek remote control) are now handled by PlaybackService's MediaSession.
  */
 @RequiresApi(Build.VERSION_CODES.O)
 class PicInPicHelper(
@@ -40,14 +40,14 @@ class PicInPicHelper(
 
     private val broadcastReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
-            // 画中画远程控制由 PlaybackService 的 MediaSession 处理
-            // 此 Receiver 保留用于兼容旧逻辑，新架构下可空实现
+            // Picture-in-picture remote control is handled by PlaybackService's MediaSession
+            // This receiver is kept for compatibility with legacy logic; it can be a no-op in the new architecture
         }
     }
 
     /**
-     * 进入画中画模式
-     * @param aspectRatio 宽高比
+     * Enter picture-in-picture mode
+     * @param aspectRatio Aspect ratio
      */
     fun enterPictureInPictureMode(aspectRatio: Rational) {
         try {

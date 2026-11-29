@@ -160,7 +160,7 @@ class VideoDetailPage(
                         arcData = arcData,
                     )
                 } else {
-                    Text("arc为空")
+                    Text("arc is empty")
                 }
             }
         }
@@ -275,12 +275,12 @@ private fun VideoDetailPageContent(
         val tabs = remember(orientation) {
             if (orientation == Orientation.Vertical) {
                 listOf(
-                    "detail" to "详情",
-                    "reply" to "评论"
+                    "detail" to "Details",
+                    "reply" to "Comments"
                 )
             } else {
                 listOf(
-                    "reply" to "评论"
+                    "reply" to "Comments"
                 )
             }
         }
@@ -445,7 +445,7 @@ private fun VideoDetailPageLoading(
     innerPadding: PaddingValues,
 ) {
     PageConfig(
-        title = "视频详情"
+        title = "Video Details"
     )
     if (loading) {
         BiliLoadingBox(

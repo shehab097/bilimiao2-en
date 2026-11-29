@@ -58,7 +58,7 @@ class DensitySettingActivity : ComponentActivity() {
         }
     }
 
-    /** 返回时若修改过配置，则重启应用使新配置对整个应用生效 */
+    /** Restart the app on back navigation if the configuration changed, so the new configuration takes effect app-wide */
     private fun handleBack() {
         if (isChanged()) {
             val componentName = packageManager.getLaunchIntentForPackage(packageName)!!.component
@@ -101,7 +101,7 @@ class DensitySettingActivity : ComponentActivity() {
     }
 }
 
-/** 应用内 DPI 设置页入口的 Android 实现（在 MainActivity 的 DI 中绑定） */
+/** Android implementation of the in-app DPI settings page entry (bound in MainActivity's DI) */
 class DensitySettingLauncherAndroid(
     private val context: Context,
 ) : DensitySettingLauncher {
@@ -134,7 +134,7 @@ private fun DensitySettingScreen(
                 },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "返回")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                     }
                 },
             )
@@ -154,14 +154,14 @@ private fun DensitySettingScreen(
                 onValueChange = { dpiText = it.trim() },
                 modifier = Modifier.fillMaxWidth(),
                 label = {
-                    Text(text = "应用内 DPI")
+                    Text(text = "In-app DPI")
                 },
                 supportingText = {
                     Text(
                         text = if (dpi == null) {
-                            "请输入大于 0 的整数"
+                            "Please enter an integer greater than 0"
                         } else {
-                            "系统默认 DPI：$defaultDpi"
+                            "System default DPI: $defaultDpi"
                         }
                     )
                 },
@@ -175,14 +175,14 @@ private fun DensitySettingScreen(
                 onValueChange = { fontScaleText = it.trim() },
                 modifier = Modifier.fillMaxWidth(),
                 label = {
-                    Text(text = "应用内字体缩放")
+                    Text(text = "In-app Font Scale")
                 },
                 supportingText = {
                     Text(
                         text = if (fontScale == null) {
-                            "请输入大于 0 的数字"
+                            "Please enter a number greater than 0"
                         } else {
-                            "系统默认字体缩放：$defaultFontScale"
+                            "System default font scale: $defaultFontScale"
                         }
                     )
                 },
@@ -200,7 +200,7 @@ private fun DensitySettingScreen(
                 enabled = dpi != null && fontScale != null,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text(text = "确认修改")
+                Text(text = "Confirm Changes")
             }
         }
     }

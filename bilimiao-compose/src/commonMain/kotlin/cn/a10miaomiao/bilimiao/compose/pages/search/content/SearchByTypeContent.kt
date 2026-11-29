@@ -72,19 +72,19 @@ private class SearchByTypeContentViewModel(
     val isRefreshing = MutableStateFlow(false)
 
     val userSortList = listOf(
-        SearchByTypeRequest.UserSort.DEFAULT to "默认排序",
-        SearchByTypeRequest.UserSort.FANS_DESCEND to "粉丝数由高到低",
-        SearchByTypeRequest.UserSort.FANS_ASCEND to "粉丝数由低到高",
-        SearchByTypeRequest.UserSort.LEVEL_DESCEND to "Lv等级由高到低",
-        SearchByTypeRequest.UserSort.LEVEL_ASCEND to "Lv等级由低到高",
+        SearchByTypeRequest.UserSort.DEFAULT to "Default",
+        SearchByTypeRequest.UserSort.FANS_DESCEND to "Most Followers",
+        SearchByTypeRequest.UserSort.FANS_ASCEND to "Fewest Followers",
+        SearchByTypeRequest.UserSort.LEVEL_DESCEND to "Highest Level",
+        SearchByTypeRequest.UserSort.LEVEL_ASCEND to "Lowest Level",
     )
     val userSort = mutableStateOf(userSortList[0])
 
     val userTypeList = listOf(
-        SearchByTypeRequest.UserType.ALL to "全部",
-        SearchByTypeRequest.UserType.UP to "UP主",
-        SearchByTypeRequest.UserType.NORMAL_USER to "认证用户",
-        SearchByTypeRequest.UserType.AUTHENTICATED_USER to "普通用户",
+        SearchByTypeRequest.UserType.ALL to "All",
+        SearchByTypeRequest.UserType.UP to "Uploader",
+        SearchByTypeRequest.UserType.NORMAL_USER to "Verified Users",
+        SearchByTypeRequest.UserType.AUTHENTICATED_USER to "Regular Users",
     )
     val userType = mutableStateOf(userTypeList[0])
 
@@ -196,12 +196,12 @@ private fun SearchByTypeContentConfig(
     val userSort by viewModel.userSort
     val userType by viewModel.userType
     val pageConfigId = PageConfig(
-        title = "搜索\n-\n$keyword",
+        title = "Search\n-\n$keyword",
         menu = rememberMyMenu(type, userSort, userType) {
             myItem {
                 key = MenuKeys.search
                 action = MenuActions.search
-                title = "继续搜索"
+                title = "Search Again"
                 iconVector = androidx.compose.material.icons.Icons.Default.Search
             }
             if (type == 2) {

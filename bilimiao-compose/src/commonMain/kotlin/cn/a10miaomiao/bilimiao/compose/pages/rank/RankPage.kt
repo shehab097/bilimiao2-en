@@ -62,7 +62,7 @@ private class RankPageViewModel(
             regionStore.stateFlow.collect {
                 regionNames.clear()
                 regionIds.clear()
-                regionNames.add("全站")
+                regionNames.add("All")
                 regionIds.add(0)
                 it.regions.forEach { region ->
                     regionNames.add(region.name)
@@ -80,7 +80,7 @@ private fun RankPageContent(
     viewModel: RankPageViewModel
 ) {
     PageConfig(
-        title = "排行榜"
+        title = "Ranking"
     )
 
     val windowInsets = localContentInsets()

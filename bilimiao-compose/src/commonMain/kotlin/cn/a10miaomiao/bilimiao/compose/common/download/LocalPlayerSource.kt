@@ -21,14 +21,14 @@ open class LocalPlayerSource(
         get() = ""
 
     override val ownerName: String
-        get() = "本地视频"
+        get() = "Local Video"
 
     private val entry = getEntryFileInfo()
 
     override suspend fun getPlayerUrl(quality: Int, fnval: Int): PlayerSourceInfo {
         val duration = entry.total_time_milli
         val acceptList = listOf(
-            PlayerSourceInfo.AcceptInfo(0, "本地")
+            PlayerSourceInfo.AcceptInfo(0, "Local")
         )
         val emptyPlayerSourceInfo = PlayerSourceInfo().also {
             it.url = ""

@@ -17,12 +17,12 @@ import kotlin.system.exitProcess
 
 
 /**
- * 参考：https://www.jianshu.com/p/0ea4615674f0
+ * Reference: https://www.jianshu.com/p/0ea4615674f0
  */
 class AppCrashHandler private constructor(
     private val context: Context
 ) : Thread.UncaughtExceptionHandler {
-    // 用于格式化日期
+    // Used for formatting dates
     private val mDateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault())
     private val appChannel = context.packageManager
         .getApplicationInfo(
@@ -30,7 +30,7 @@ class AppCrashHandler private constructor(
             PackageManager.GET_META_DATA
         ).metaData.getString("app_channel") ?: "Unknown"
 
-    // 单例模式
+    // Singleton pattern
     companion object {
         private var instance: AppCrashHandler? = null
         fun getInstance(context: Context): AppCrashHandler? {
@@ -44,15 +44,15 @@ class AppCrashHandler private constructor(
     }
 
     /**
-     * 构造初始化
+     * Constructor initialization
      */
     init {
-        // 设置当前类为应用默认处理器
+        // Set this class as the app's default uncaught exception handler
         Thread.setDefaultUncaughtExceptionHandler(this)
     }
 
     /**
-     * 当 UncaughtException 发生时转入该函数
+     * Called when an UncaughtException occurs
      * @param t
      * @param e
      */
@@ -66,7 +66,7 @@ class AppCrashHandler private constructor(
     }
 
     /**
-     * 自定义错误处理
+     * Custom error handling
      * @param e
      */
     private fun handleException(e: Throwable) {
@@ -74,51 +74,51 @@ class AppCrashHandler private constructor(
         e.printStackTrace()
         Thread {
             Looper.prepare()
-            Toast.makeText(context, "程序崩溃了喵＞﹏＜", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "The app crashed, meow >﹏<", Toast.LENGTH_SHORT).show()
             Looper.loop()
         }.start()
 
-        // 跳转到日志显示界面
+        // Navigate to the log viewer screen
         val intent = Intent(context, LogViewerActivity::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
         intent.putExtra("log_summary", getLogSummary(e))
         context.startActivity(intent)
         /**
-         * 这里可以执行一些业务操作
-         * 比如保存崩溃日志到文件等等
+         * You can perform some business operations here,
+         * such as saving the crash log to a file, etc.
          */
         BilimiaoStatService.recordException(context, e)
     }
 
     /**
-     * 收集参数信息
+     * Collect parameter information
      * @param info
      */
     private fun putInfoToMap(info: MutableMap<String, String>) {
-        info["设备型号"] = Build.MODEL
-        info["设备品牌"] = Build.BOARD
-        info["硬件名称"] = Build.HARDWARE
-        info["硬件制造商"] = Build.MANUFACTURER
-        info["系统版本"] = Build.VERSION.RELEASE
-        info["系统版本号"] = "${Build.VERSION.SDK_INT}"
-        info["渠道标识"] = appChannel
+        info["Device model"] = Build.MODEL
+        info["Device brand"] = Build.BOARD
+        info["Hardware name"] = Build.HARDWARE
+        info["Hardware manufacturer"] = Build.MANUFACTURER
+        info["System version"] = Build.VERSION.RELEASE
+        info["System version code"] = "${Build.VERSION.SDK_INT}"
+        info["Channel"] = appChannel
 
         val pm = context.packageManager
         val pi = pm.getPackageInfo(context.packageName, PackageManager.GET_ACTIVITIES)
         if (pi != null) {
-            info["应用版本"] = pi.versionName ?: "unknown"
-            info["应用版本号"] = "${PackageInfoCompat.getLongVersionCode(pi)}"
+            info["App version"] = pi.versionName ?: "unknown"
+            info["App version code"] = "${PackageInfoCompat.getLongVersionCode(pi)}"
         }
     }
 
     /**
-     * 获取日志头信息
+     * Get log header information
      * @return StringBuffer
      */
     private fun getLogHeader(): StringBuffer {
         val info = LinkedHashMap<String, String>()
         val sb = StringBuffer()
-        sb.append(">>>>时间: ${mDateFormat.format(Date())}\n")
+        sb.append(">>>>Time: ${mDateFormat.format(Date())}\n")
         putInfoToMap(info)
         info.entries.forEach {
             sb.append("${it.key}: ${it.value}\n")
@@ -127,20 +127,20 @@ class AppCrashHandler private constructor(
     }
 
     /**
-     * 获取日志概要
+     * Get log summary
      * @param e
-     * @return 日志概要
+     * @return Log summary
      */
     private fun getLogSummary(e: Throwable): String {
         val sb = getLogHeader().append("\n")
-        sb.append("异常类: ${e.javaClass}\n")
-        sb.append("异常信息: ${e.message}\n\n")
+        sb.append("Exception class: ${e.javaClass}\n")
+        sb.append("Exception message: ${e.message}\n\n")
         for (i in e.stackTrace.indices) {
-            sb.append("****堆栈追踪 ${i + 1}\n")
-            sb.append("类名: ${e.stackTrace[i].className}\n")
-            sb.append("方法: ${e.stackTrace[i].methodName}\n")
-            sb.append("文件: ${e.stackTrace[i].fileName}\n")
-            sb.append("行数: ${e.stackTrace[i].lineNumber}\n\n")
+            sb.append("****Stack trace ${i + 1}\n")
+            sb.append("Class name: ${e.stackTrace[i].className}\n")
+            sb.append("Method: ${e.stackTrace[i].methodName}\n")
+            sb.append("File: ${e.stackTrace[i].fileName}\n")
+            sb.append("Line: ${e.stackTrace[i].lineNumber}\n\n")
         }
         return sb.toString().trim()
     }

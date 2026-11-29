@@ -62,7 +62,7 @@ private sealed class SearchResultPageTab(
 
     data object All: SearchResultPageTab(
         id = PageTabIds.SearchAll,
-        name = "综合",
+        name = "All",
     ) {
         @Composable
         override fun PageContent(keyword: String, isActive: Boolean) {
@@ -72,7 +72,7 @@ private sealed class SearchResultPageTab(
 
     data object Bangumi : SearchResultPageTab(
         id = PageTabIds.SearchByType[7],
-        name = "番剧"
+        name = "Anime"
     ) {
         @Composable
         override fun PageContent(keyword: String, isActive: Boolean) {
@@ -82,7 +82,7 @@ private sealed class SearchResultPageTab(
 
     data object Author : SearchResultPageTab(
         id = PageTabIds.SearchByType[2],
-        name = "UP主"
+        name = "Uploader"
     ) {
         @Composable
         override fun PageContent(keyword: String, isActive: Boolean) {
@@ -92,7 +92,7 @@ private sealed class SearchResultPageTab(
 
     data object Movies : SearchResultPageTab(
         id = PageTabIds.SearchByType[8],
-        name = "影视"
+        name = "Movies & TV"
     ) {
         @Composable
         override fun PageContent(keyword: String, isActive: Boolean) {
@@ -125,7 +125,7 @@ private fun SearchResultPageContent(
     keyword: String,
 ) {
     PageConfig(
-        title = "搜索"
+        title = "Search"
     )
     val windowInsets = localContentInsets()
 

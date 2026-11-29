@@ -530,11 +530,11 @@ private fun MenuPanelBackButton(
     ) {
         Icon(
             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-            contentDescription = "返回上一级",
+            contentDescription = "Back",
             modifier = Modifier.size(AppBarConfig.NavigationIconSize),
         )
         Text(
-            text = "返回上一级",
+            text = "Back",
             fontSize = AppBarConfig.TitleTextSize.value.sp,
         )
     }

@@ -42,26 +42,26 @@ internal class MoreConditionsDialogState(
     val visible get() = _visible.value
 
     val timeTypeList = listOf(
-        0 to "不限",
-        1 to "最近一天",
-        7 to "最近一周",
-        180 to "最近半年",
+        0 to "Any",
+        1 to "Past Day",
+        7 to "Past Week",
+        180 to "Past 6 Months",
     )
     private val _timeTypeSelected = mutableIntStateOf(0)
     val timeTypeSelected get() = _timeTypeSelected.intValue
 
     val durationList = listOf(
-        0 to "不限",
-        1 to "0-10分钟",
-        2 to "10-30分钟",
-        3 to "30-60分钟",
-        4 to "60分钟+",
+        0 to "Any",
+        1 to "0-10 min",
+        2 to "10-30 min",
+        3 to "30-60 min",
+        4 to "60+ min",
     )
     private val _durationSelectedList = mutableStateOf(listOf(0))
     val durationSelectedList get() = _durationSelectedList.value
 
     val regionList = listOf(
-        0 to "不限",
+        0 to "Any",
         *regionStore.state.regions.map {
             it.tid to it.name
         }.toTypedArray()
@@ -156,7 +156,7 @@ internal fun MoreConditionsDialog(
     if (state.visible) {
         AlertDialog(
             title = {
-                Text("搜索筛选")
+                Text("Search Filters")
             },
             text = {
                 val scrollState = rememberScrollState()
@@ -164,7 +164,7 @@ internal fun MoreConditionsDialog(
                     modifier = Modifier.verticalScroll(scrollState)
                 ) {
                     Text(
-                        "发布时间",
+                        "Publish Time",
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     FlowRow(
@@ -180,7 +180,7 @@ internal fun MoreConditionsDialog(
                         }
                     }
                     Text(
-                        "内容时长",
+                        "Duration",
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     FlowRow(
@@ -196,7 +196,7 @@ internal fun MoreConditionsDialog(
                         }
                     }
                     Text(
-                        "内容分区",
+                        "Category",
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     FlowRow(
@@ -217,14 +217,14 @@ internal fun MoreConditionsDialog(
                 TextButton(
                     onClick = state::handleConfirm
                 ) {
-                    Text("确认")
+                    Text("Confirm")
                 }
             },
             dismissButton = {
                 TextButton(
                     onClick = state::handleDismiss
                 ) {
-                    Text("取消")
+                    Text("Cancel")
                 }
             },
             onDismissRequest = state::handleDismiss

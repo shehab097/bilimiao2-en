@@ -17,7 +17,7 @@ class MessageDialogState() {
 
     fun alert(
         text: String,
-        title: String = "提示",
+        title: String = "Notice",
     ) {
         _messageState.value = AlertState(
             title = title,
@@ -26,7 +26,7 @@ class MessageDialogState() {
     }
 
     fun loading(
-        title: String = "加载中"
+        title: String = "Loading"
     ) {
         _messageState.value = LoadingState(
             title = title,
@@ -41,7 +41,7 @@ class MessageDialogState() {
         title: String,
         text: String,
         confirmButton: @Composable () -> Unit,
-        closeText: String = "关闭",
+        closeText: String = "Close",
         showClose: Boolean = true,
     ) {
         _messageState.value = CustomState(

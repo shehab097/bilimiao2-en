@@ -339,9 +339,9 @@ private fun StartIndexList(
     if (showScannerDownloadDialog) {
         AlertDialog(
             onDismissRequest = { showScannerDownloadDialog = false },
-            title = { Text(text = "未安装扫码插件") },
+            title = { Text(text = "Scanner Plugin Not Installed") },
             text = {
-                Text(text = "请前往Github/Gitee下载并安装bilimiao扫码器插件")
+                Text(text = "Download and install the Bilimiao scanner plugin from GitHub/Gitee")
             },
             confirmButton = {
                 Row() {
@@ -351,7 +351,7 @@ private fun StartIndexList(
                             showScannerDownloadDialog = false
                         },
                     ) {
-                        Text("前往GitHub下载")
+                        Text("Download from GitHub")
                     }
                     TextButton(
                         onClick = {
@@ -359,7 +359,7 @@ private fun StartIndexList(
                             showScannerDownloadDialog = false
                         },
                     ) {
-                        Text("前往Gitee下载")
+                        Text("Download from Gitee")
                     }
                 }
             },
@@ -369,7 +369,7 @@ private fun StartIndexList(
                         showScannerDownloadDialog = false
                     },
                 ) {
-                    Text("取消")
+                    Text("Cancel")
                 }
             }
         )
@@ -377,7 +377,7 @@ private fun StartIndexList(
     if (showScannerResultTips.isNotEmpty()) {
         AlertDialog(
             onDismissRequest = { showScannerResultTips = "" },
-            title = { Text(text = "扫码结果") },
+            title = { Text(text = "Scan Result") },
             text = {
                 Text(text = showScannerResultTips)
             },
@@ -393,7 +393,7 @@ private fun StartIndexList(
                         closeDrawer()
                     },
                 ) {
-                    Text("前往搜索")
+                    Text("Go to Search")
                 }
             },
             dismissButton = {
@@ -402,7 +402,7 @@ private fun StartIndexList(
                         showScannerResultTips = ""
                     },
                 ) {
-                    Text("取消")
+                    Text("Cancel")
                 }
             }
         )
@@ -427,7 +427,7 @@ private fun StartFooterCard(
                     .weight(1f)
                     .clickable(onClick = onDownloadClick)
                     .padding(vertical = 10.dp),
-                text = "视频下载",
+                text = "Video Downloads",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -443,7 +443,7 @@ private fun StartFooterCard(
                     .weight(1f)
                     .clickable(onClick = onSettingClick)
                     .padding(vertical = 10.dp),
-                text = "设置",
+                text = "Settings",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,

@@ -32,21 +32,21 @@ object BilimiaoScanner {
         } else {
             applicationInfo.loadLabel(activity.packageManager).toString()
         }
-        // 优先启动bilimiao扫码器
+        // Prefer launching the bilimiao scanner
         kotlin.runCatching {
             val intent = Intent()
-            intent.setAction("bilimiao.plugin.ACTION_SCAN_QRCODE") // 与插件Manifest中定义的Action一致
+            intent.setAction("bilimiao.plugin.ACTION_SCAN_QRCODE") // Matches the action defined in the plugin's manifest
             intent.addCategory(Intent.CATEGORY_DEFAULT)
             intent.putExtra("extra_theme_color", themeColor)
                 .putExtra("extra_calling_app_name", labelName)
             activity.startActivityForResult(intent, REQUEST_CODE)
         }.let {
             if (it.isSuccess) {
-                // 启动bilimiao扫码器成功
+                // Successfully launched the bilimiao scanner
                 return true
             }
         }
-        // 再尝试启动GMS扫码器
+        // Then try launching the GMS scanner
         kotlin.runCatching {
             val intent = Intent()
                 .setPackage("com.google.android.gms")
@@ -58,12 +58,12 @@ object BilimiaoScanner {
             activity.startActivityForResult(intent, REQUEST_CODE)
         }.let {
             if (it.isSuccess) {
-                // 启动GMS扫码器成功
+                // Successfully launched the GMS scanner
                 return true
             }
         }
-        // 启动失败
-        // 提示下载bilimiao扫码器
+        // Launch failed
+        // Prompt the user to download the bilimiao scanner
         resultCallback = null
         return false
     }
@@ -74,14 +74,14 @@ object BilimiaoScanner {
         val data: Intent = result.data ?: return
         if (result.resultCode == Activity.RESULT_OK) {
             if (data.hasExtra("extra_barcode_result")) {
-                // GMS扫码器扫码结果
+                // GMS scanner result
                 val barcodeBytes = data.getByteArrayExtra("extra_barcode_result") ?: return
                 val barcodeResult = SafeParcelUtil.fromByteArray(barcodeBytes, GmsBarcodeResult.CREATOR)
                 val textResult = barcodeResult.displayValue
                 resultCallback?.invoke(textResult)
                 resultCallback = null
             } else if (data.hasExtra("extra_qrcode_text_result")) {
-                // bilimiao扫码器扫码结果
+                // bilimiao scanner result
                 val textResult = data.getStringExtra("extra_qrcode_text_result") ?: return
                 resultCallback?.invoke(textResult)
                 resultCallback = null

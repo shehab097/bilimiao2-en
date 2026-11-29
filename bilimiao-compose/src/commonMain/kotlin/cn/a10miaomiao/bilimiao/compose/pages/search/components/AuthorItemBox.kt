@@ -80,14 +80,14 @@ fun AuthorItemBox(
             }
             Row {
                 Text(
-                    text = NumberUtil.converString(fans) + "粉丝",
+                    text = NumberUtil.converString(fans) + " followers",
                     maxLines = 1,
                     color = MaterialTheme.colorScheme.outline,
                     style = MaterialTheme.typography.labelMedium,
                 )
                 Spacer(modifier = Modifier.width(15.dp))
                 Text(
-                    text = NumberUtil.converString(archives) + "个视频",
+                    text = NumberUtil.converString(archives) + " videos",
                     maxLines = 1,
                     color = MaterialTheme.colorScheme.outline,
                     style = MaterialTheme.typography.labelMedium,

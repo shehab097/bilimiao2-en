@@ -50,7 +50,7 @@ class LogViewerActivity : ComponentActivity() {
         val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         val clip = ClipData.newPlainText("log", text)
         clipboard.setPrimaryClip(clip)
-        Toast.makeText(this, "复制成功(●'◡'●)", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, "Copied (●'◡'●)", Toast.LENGTH_SHORT).show()
     }
 }
 
@@ -68,12 +68,12 @@ private fun LogViewerScreen(
                 },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "返回")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                     }
                 },
                 actions = {
                     IconButton(onClick = { onCopy(logSummary) }) {
-                        Icon(Icons.Default.ContentCopy, contentDescription = "复制日志")
+                        Icon(Icons.Default.ContentCopy, contentDescription = "Copy log")
                     }
                 },
             )

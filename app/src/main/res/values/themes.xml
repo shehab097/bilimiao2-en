@@ -89,7 +89,7 @@
     </style>
 
 
-    <!--透明activity-->
+    <!--Transparent activity-->
     <style name="Theme.TranslucentTheme" parent="Theme.Bilimiao">
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:colorBackgroundCacheHint">@null</item>

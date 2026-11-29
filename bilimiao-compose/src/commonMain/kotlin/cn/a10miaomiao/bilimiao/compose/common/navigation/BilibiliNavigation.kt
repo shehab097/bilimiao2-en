@@ -121,7 +121,7 @@ object BilibiliNavigation {
         val fullUrl = if ("://" in url) url else "http://$url"
         val uri = parseUrl(fullUrl)
         if (uri.scheme != "http" && uri.scheme != "https") {
-            GlobalToaster.show("不支持的链接：$url")
+            GlobalToaster.show("Unsupported link: $url")
             return
         }
         val host = uri.host ?: ""

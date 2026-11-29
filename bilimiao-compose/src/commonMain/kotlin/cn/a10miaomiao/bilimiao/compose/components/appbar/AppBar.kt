@@ -218,7 +218,7 @@ private fun AppBarMenuRow(
         if (showPointer) {
             AppBarIconButton(
                 icon = Icons.Default.Tune,
-                contentDescription = "指针",
+                contentDescription = "Pointer",
                 rotation = if (pointerOrientation) 0f else 180f,
                 onClick = onPointerClick,
             )
@@ -227,7 +227,7 @@ private fun AppBarMenuRow(
         if (showExchange) {
             AppBarIconButton(
                 icon = Icons.Default.SwapVert,
-                contentDescription = "交换",
+                contentDescription = "Swap",
                 onClick = onExchangeClick,
             )
         }

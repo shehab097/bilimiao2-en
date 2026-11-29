@@ -87,7 +87,7 @@ class BiliJsBridge(
             }
             "share.setShareContent" -> {
                 runOnUiThread {
-                    GlobalToaster.show("暂不支持分享操作")
+                    GlobalToaster.show("Sharing is not supported yet")
                 }
             }
             "share.showShareMpcWindow" -> {

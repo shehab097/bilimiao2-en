@@ -91,7 +91,7 @@ private class RankListContentViewModel(
             list.pageNum = pageNum
         } catch (e: Exception) {
             e.printStackTrace()
-            list.fail.value = "无法连接到御坂网络"
+            list.fail.value = "Unable to connect to the Misaka Network"
         } finally {
             list.loading.value = false
             isRefreshing.value = false

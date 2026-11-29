@@ -149,7 +149,7 @@ class AppBackHandler(
     private fun handleExitPlayerBackPressed() {
         val now = System.currentTimeMillis()
         if (now - lastExitPlayerTime > EXIT_CONFIRM_INTERVAL) {
-            GlobalToaster.show("再按一次退出播放")
+            GlobalToaster.show("Press back again to exit playback")
             lastExitPlayerTime = now
         } else {
             lastExitPlayerTime = 0
@@ -163,7 +163,7 @@ class AppBackHandler(
     private fun handleExitAppBackPressed() {
         val now = System.currentTimeMillis()
         if (now - lastExitAppTime > EXIT_CONFIRM_INTERVAL) {
-            GlobalToaster.show("再按一次退出bilimiao")
+            GlobalToaster.show("Press back again to exit Bilimiao")
             lastExitAppTime = now
         } else {
             lastExitAppTime = 0

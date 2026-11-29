@@ -28,7 +28,7 @@ fun MessageDialog(
                     TextButton(
                         onClick = state::close,
                     ) {
-                        Text("确定")
+                        Text("Confirm")
                     }
                 }
             )

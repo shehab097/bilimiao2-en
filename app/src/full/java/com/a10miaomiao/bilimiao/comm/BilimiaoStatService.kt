@@ -5,8 +5,8 @@ import android.content.Context
 import com.baidu.mobstat.StatService
 
 /**
- * bilimiao统计服务
- * 目前接入百度移动统计
+ * bilimiao statistics service
+ * Currently integrated with Baidu Mobile Statistics
  */
 object BilimiaoStatService {
 

@@ -16,20 +16,20 @@ data class CurrentDownloadInfo(
     var header: Map<String, String> = mapOf()
 ) {
     val statusText get() = when (status) {
-        STATUS_FAIL_DOWNLOAD -> "下载失败"
-        STATUS_FAIL_DANMAKU -> "获取弹幕失败"
-        STATUS_FAIL_PLAYURL -> "获取播放地址失败"
+        STATUS_FAIL_DOWNLOAD -> "Download Failed"
+        STATUS_FAIL_DANMAKU -> "Failed to Fetch Danmaku"
+        STATUS_FAIL_PLAYURL -> "Failed to Fetch Play URL"
         STATUS_DOWNLOADING -> {
             val percent = if (size > 0) progress * 100.0 / size else 0.0
-            "正在下载 ${percent.format(2)}%"
+            "Downloading ${percent.format(2)}%"
         }
-        STATUS_AUDIO_DOWNLOADING -> "正在下载音频"
-        STATUS_COMPLETED -> "下载完成"
-        STATUS_PAUSE -> "暂停中"
-        STATUS_GET_DANMAKU -> "获取弹幕"
-        STATUS_GET_PLAYURL -> "获取播放地址"
-        STATUS_WAIT -> "等待中"
-        else -> "等待中"
+        STATUS_AUDIO_DOWNLOADING -> "Downloading Audio"
+        STATUS_COMPLETED -> "Download Complete"
+        STATUS_PAUSE -> "Paused"
+        STATUS_GET_DANMAKU -> "Fetching Danmaku"
+        STATUS_GET_PLAYURL -> "Fetching Play URL"
+        STATUS_WAIT -> "Waiting"
+        else -> "Waiting"
     }
 
     val rate get() = if (size == 0L) 0F else progress.toFloat() / size.toFloat()

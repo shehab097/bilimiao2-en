@@ -260,7 +260,7 @@ fun MainComposeHost(
             listOf(
                 AppBarBackAction(
                     icon = Icons.Filled.Home,
-                    title = "返回首页",
+                    title = "Back to Home",
                     // 先把覆盖层（BottomSheet 及其内部页 / 全屏播放 / 搜索框 / 抽屉）全部收敛，
                     // 再把当前 Tab 的页面栈回退到它的根页面——不切换 Tab、不动其它 Tab 的栈。
                     // 顺序不能颠倒：先改导航会让浮层留在新页面之上。
@@ -271,7 +271,7 @@ fun MainComposeHost(
                 ),
                 AppBarBackAction(
                     icon = Icons.Filled.Close,
-                    title = "退出播放",
+                    title = "Exit Playback",
                     // 只关闭播放器，不改变当前页面
                     onClick = { playerDelegate.closePlayer() },
                 ),

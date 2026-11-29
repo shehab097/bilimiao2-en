@@ -33,24 +33,24 @@ class BiliGeetestUtilImpl(
 
     private val gt3Listener = object : GT3Listener() {
         /**
-         * 验证码加载完成
-         * @param duration 加载时间和版本等信息，为json格式
+         * Captcha loaded
+         * @param duration Loading time and version info, in JSON format
          */
         override fun onDialogReady(duration: String) {
             Log.e(TAG, "GT3BaseListener-->onDialogReady-->$duration")
         }
 
         /**
-         * 图形验证结果回调
-         * @param code 1为正常 0为失败
+         * Image captcha result callback
+         * @param code 1 = success, 0 = failure
          */
         override fun onReceiveCaptchaCode(code: Int) {
             Log.e(TAG, "GT3BaseListener-->onReceiveCaptchaCode-->$code")
         }
 
         /**
-         * 自定义api2回调
-         * @param result，api2请求上传参数
+         * Custom api2 callback
+         * @param result api2 request upload parameters
          */
         override fun onDialogResult(result: String) {
             lifecycle.coroutineScope.launch(Dispatchers.Main) {
@@ -59,16 +59,16 @@ class BiliGeetestUtilImpl(
                     gtCallBack?.onGTDialogResult(resultBean)
                     gt3GeetestUtils.showSuccessDialog()
                 } catch (e: Exception) {
-                    Toast.makeText(activity, "验证回调错误：${e.message ?: e.toString()}", Toast.LENGTH_SHORT)
+                    Toast.makeText(activity, "Verification callback error: ${e.message ?: e.toString()}", Toast.LENGTH_SHORT)
                         .show()
                     gt3GeetestUtils.showFailedDialog()
                 }
             }
-            // 开启自定义api2逻辑
+            // Enable custom api2 logic
         }
 
         /**
-         * 统计信息，参考接入文档
+         * Statistics info, see the integration docs
          * @param result
          */
         override fun onStatistics(result: String) {
@@ -76,14 +76,14 @@ class BiliGeetestUtilImpl(
         }
 
         /**
-         * 验证码被关闭
-         * @param num 1 点击验证码的关闭按钮来关闭验证码, 2 点击屏幕关闭验证码, 3 点击返回键关闭验证码
+         * Captcha closed
+         * @param num 1 = closed via the captcha close button, 2 = closed by tapping the screen, 3 = closed via the back key
          */
         override fun onClosed(num: Int) {
         }
 
         /**
-         * 验证成功回调
+         * Verification success callback
          * @param result
          */
         override fun onSuccess(result: String) {
@@ -91,18 +91,18 @@ class BiliGeetestUtilImpl(
         }
 
         /**
-         * 验证失败回调
-         * @param errorBean 版本号，错误码，错误描述等信息
+         * Verification failure callback
+         * @param errorBean Version, error code, error description, etc.
          */
         override fun onFailed(errorBean: GT3ErrorBean) {
-            Toast.makeText(activity, "验证失败：${errorBean.errorDesc}", Toast.LENGTH_SHORT)
+            Toast.makeText(activity, "Verification failed: ${errorBean.errorDesc}", Toast.LENGTH_SHORT)
                 .show()
             gt3GeetestUtils.dismissGeetestDialog()
             Log.e(TAG, "GT3BaseListener-->onFailed-->$errorBean")
         }
 
         /**
-         * 自定义api1回调
+         * Custom api1 callback
          */
         override fun onButtonClick() {
             lifecycle.coroutineScope.launch(Dispatchers.Main) {
@@ -112,11 +112,11 @@ class BiliGeetestUtilImpl(
                         gt3GeetestUtils.dismissGeetestDialog()
                     } else {
                         gt3ConfigBean.api1Json = api1Json
-                        // 继续验证
+                        // Continue verification
                         gt3GeetestUtils.getGeetest()
                     }
                 } catch (e: Exception) {
-                    Toast.makeText(activity, "网络错误：$e", Toast.LENGTH_SHORT)
+                    Toast.makeText(activity, "Network error: $e", Toast.LENGTH_SHORT)
                         .show()
                     gt3GeetestUtils.dismissGeetestDialog()
                     e.printStackTrace()
@@ -125,7 +125,7 @@ class BiliGeetestUtilImpl(
         }
     }
 
-    // 配置 GT3ConfigBean 文件, 也可在调用 startCustomFlow 方法前处理
+    // Configure the GT3ConfigBean file; this can also be done before calling startCustomFlow
     private val gt3ConfigBean = GT3ConfigBean()
 
     private val gt3GeetestUtils = GT3GeetestUtils(activity)
@@ -133,13 +133,13 @@ class BiliGeetestUtilImpl(
     init {
         gt3ConfigBean.run {
             pattern = 1;
-            // 设置点击灰色区域是否消失，默认不消息
+            // Whether the dialog dismisses when tapping the gray area; defaults to not dismissing
             isCanceledOnTouchOutside = false;
-            // 设置语言，如果为null则使用系统默认语言
+            // Set the language; if null, use the system default language
             lang = null;
-            // 设置加载webview超时时间，单位毫秒，默认10000，仅且webview加载静态文件超时，不包括之前的http请求
+            // Set the WebView loading timeout in milliseconds (default 10000); only applies to static file loading, not prior HTTP requests
             timeout = 10000;
-            // 设置webview请求超时(用户点选或滑动完成，前端请求后端接口)，单位毫秒，默认10000
+            // Set the WebView request timeout (user selects or slides to complete; the frontend requests the backend API), in milliseconds, default 10000
             webviewTimeout = 10000;
             listener = gt3Listener
         }
@@ -149,7 +149,7 @@ class BiliGeetestUtilImpl(
 
     override fun startCustomFlow(callBack: BiliGeetestUtil.GTCallBack) {
         this.gtCallBack = callBack
-        // 开启验证
+        // Start verification
         gt3GeetestUtils.startCustomFlow()
     }
 

@@ -33,10 +33,10 @@ class PlaybackService : MediaSessionService(), MediaSession.Callback, MediaSessi
     private var exoPlayer: ExoPlayer? = null
 
     /**
-     * 服务自建的占位播放器
+     * Service-owned placeholder player
      *
-     * 在真实播放器（PlayerDelegateImpl 的 ExoPlayer）接管之前交给 MediaSession，
-     * 避免 MediaSession 必须持有可空播放器；真实播放器接管后立即释放。
+     * Handed to the MediaSession before the real player (PlayerDelegateImpl's ExoPlayer) takes over,
+     * so the MediaSession doesn't have to hold a nullable player; released immediately after the real player takes over.
      */
     private var defaultPlayer: ExoPlayer? = null
     private var mediaSession: MediaSession? = null
@@ -51,7 +51,7 @@ class PlaybackService : MediaSessionService(), MediaSession.Callback, MediaSessi
         super.onCreate()
         instance = this
         initializeSessionAndPlayer()
-        // 与播放器建立桥接：播放器已存在则立即接管，否则等其创建时回调
+        // Establish a bridge with the player: take over immediately if the player already exists, otherwise wait for its creation callback
         MediaSessionBridge.registerConnector(this)
         serviceScope.launch {
             initPlayerSetting()
@@ -71,11 +71,11 @@ class PlaybackService : MediaSessionService(), MediaSession.Callback, MediaSessi
                     exoPlayer?.let {
                         mediaSession?.player = MyForwardingPlayer(it)
                     }
-                    // MediaSession 已换回真实播放器，释放关闭期间使用的占位播放器
+                    // MediaSession has switched back to the real player; release the placeholder player used while it was disabled
                     defaultPlayer?.takeIf { it !== exoPlayer }?.release()
                     defaultPlayer = null
                 } else {
-                    // 关闭通知栏控制器：MediaSession 换用不承载播放的占位播放器
+                    // Disable the notification bar controller: MediaSession switches to a placeholder player that doesn't play
                     val blankPlayer = defaultPlayer ?: defaultExoPlayer().also { defaultPlayer = it }
                     mediaSession?.player = blankPlayer
                 }
@@ -105,10 +105,10 @@ class PlaybackService : MediaSessionService(), MediaSession.Callback, MediaSessi
     }
 
     /**
-     * 接管播放器（[MediaSessionBridge.Connector] 回调）
+     * Take over the player ([MediaSessionBridge.Connector] callback)
      *
-     * 播放器实例由 PlayerDelegateImpl 创建并持有，服务只把它交给 MediaSession，
-     * 由 media3 在播放时自动生成通知栏播放器控制器。重复接管同一实例是幂等的。
+     * The player instance is created and held by PlayerDelegateImpl; the service only hands it to the MediaSession,
+     * and media3 automatically generates the notification bar player controller during playback. Taking over the same instance repeatedly is idempotent.
      */
     override fun attachPlayer(player: ExoPlayer) {
         if (exoPlayer === player) {
@@ -119,8 +119,8 @@ class PlaybackService : MediaSessionService(), MediaSession.Callback, MediaSessi
         }
         exoPlayer = player
         if (showNotification) {
-            // 先让 MediaSession 换用真实播放器，再释放服务自建的占位播放器；
-            // 通知栏控制器关闭期间占位播放器仍被 MediaSession 持有，留到重新开启时释放
+            // First switch MediaSession to the real player, then release the service-created placeholder player;
+            // while the notification bar controller is disabled, the placeholder player is still held by MediaSession and is released when re-enabled
             mediaSession?.player = MyForwardingPlayer(player)
             defaultPlayer?.takeIf { it !== player }?.release()
             defaultPlayer = null
@@ -152,8 +152,8 @@ class PlaybackService : MediaSessionService(), MediaSession.Callback, MediaSessi
     // Remember to release the player and media session in onDestroy
     override fun onDestroy() {
         MediaSessionBridge.unregisterConnector(this)
-        // 先释放 MediaSession（解除对播放器的引用），再释放服务自建的占位播放器；
-        // 外部播放器由 PlayerDelegateImpl 持有，服务不负责释放
+        // First release the MediaSession (drop the reference to the player), then release the service-created placeholder player;
+        // the external player is held by PlayerDelegateImpl and is not the service's responsibility to release
         mediaSession?.release()
         mediaSession = null
         defaultPlayer?.release()

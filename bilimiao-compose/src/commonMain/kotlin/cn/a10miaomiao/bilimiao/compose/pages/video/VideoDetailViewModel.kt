@@ -292,7 +292,7 @@ class VideoDetailViewModel(
      */
     fun addVideoHistoryToview() = viewModelScope.launch(Dispatchers.IO) {
         if (!userStore.isLogin()) {
-            GlobalToaster.show("请先登录")
+            GlobalToaster.show("Please log in first")
             return@launch
         }
         try {
@@ -302,7 +302,7 @@ class VideoDetailViewModel(
                 .awaitCall()
                 .json<MessageInfo>()
             if (res.code == 0) {
-                GlobalToaster.show("已添加至稍后再看")
+                GlobalToaster.show("Added to Watch Later")
                 userLibraryStore.appendWatchLater(
                     UserLibraryStore.WatchLaterInfo(
                         aid = arcData.aid,
@@ -442,7 +442,7 @@ class VideoDetailViewModel(
         reqUser: bilibili.app.view.v1.ReqUser?,
     ) = viewModelScope.launch(Dispatchers.IO) {
         if (!userStore.isLogin()) {
-            GlobalToaster.show("请先登录")
+            GlobalToaster.show("Please log in first")
             return@launch
         }
         try {
@@ -457,9 +457,9 @@ class VideoDetailViewModel(
             if (res.isSuccess) {
                 val state = if (reqUser?.like == 1) 0 else 1
                 if (state == 1) {
-                    GlobalToaster.show("点赞成功")
+                    GlobalToaster.show("Liked")
                 } else {
-                    GlobalToaster.show("已取消点赞")
+                    GlobalToaster.show("Like removed")
                 }
                 updateLikeState(state)
             } else {
@@ -516,7 +516,7 @@ class VideoDetailViewModel(
 
     fun openCoinDialog(aid: String, copyright: Int) {
         if (!userStore.isLogin()) {
-            GlobalToaster.show("请先登录")
+            GlobalToaster.show("Please log in first")
             return
         }
         coinDialogState.show(aid, copyright)
@@ -524,7 +524,7 @@ class VideoDetailViewModel(
 
     fun openAddFavoriteDialog(aid: String) {
         if (!userStore.isLogin()) {
-            GlobalToaster.show("请先登录")
+            GlobalToaster.show("Please log in first")
             return
         }
         addFavoriteDialogState.show(aid)
@@ -568,19 +568,19 @@ class VideoDetailViewModel(
                 // 复制链接
                 val text = "http://www.bilibili.com/video/${videoDetail.getBvid()}"
                 copyPlainText("URL", text)
-                GlobalToaster.show("已复制：$text")
+                GlobalToaster.show("Copied: $text")
             }
             4 -> {
                 // 复制AV号
                 val text = "av${videoArc.aid}"
                 copyPlainText("URL", text)
-                GlobalToaster.show("已复制：$text")
+                GlobalToaster.show("Copied: $text")
             }
             5 -> {
                 // 复制BV号
                 val text = videoDetail.getBvid()
                 copyPlainText("URL", text)
-                GlobalToaster.show("已复制：$text")
+                GlobalToaster.show("Copied: $text")
             }
             6 -> {
                 // 保存封面
@@ -596,9 +596,9 @@ class VideoDetailViewModel(
                             current + 1
                         )
                     }
-                    GlobalToaster.show("已添加至下一个播放")
+                    GlobalToaster.show("Added to play next")
                 } else {
-                    GlobalToaster.show("添加失败，找不到正在播放的视频")
+                    GlobalToaster.show("Failed to add: no video is playing")
                 }
             }
             12 -> {
@@ -609,7 +609,7 @@ class VideoDetailViewModel(
                         state.items.size,
                     )
                 }
-                GlobalToaster.show("已添加至最后一个播放")
+                GlobalToaster.show("Added to play last")
             }
             13 -> {
                 // 添加至稍后再看

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
-    <!-- 复制到剪切板的图片缓存目录 -->
+    <!-- Cache directory for images copied to the clipboard -->
     <cache-path
         name="clipboard_images"
         path="clipboard/" />

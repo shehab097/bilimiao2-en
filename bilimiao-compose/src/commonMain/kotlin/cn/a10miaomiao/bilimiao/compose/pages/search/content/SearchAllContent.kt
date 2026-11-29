@@ -83,10 +83,10 @@ private class SearchAllContentViewModel(
     val isRefreshing = MutableStateFlow(false)
 
     val rankOrderList = listOf(
-        0 to "默认排序",
-        2 to "新发布",
-        1 to "播放多",
-        3 to "弹幕多",
+        0 to "Default",
+        2 to "Newest",
+        1 to "Most Viewed",
+        3 to "Most Danmaku",
     )
     val rankOrder = mutableStateOf(rankOrderList[0])
 
@@ -209,12 +209,12 @@ private fun SearchAllContentConfig(
     val rankOrder by viewModel.rankOrder
     val hasFilter by viewModel.hasFilter
     val pageConfigId = PageConfig(
-        title = "搜索\n-\n$keyword",
+        title = "Search\n-\n$keyword",
         menu = rememberMyMenu(rankOrder, hasFilter) {
             myItem {
                 key = MenuKeys.search
                 action = MenuActions.search
-                title = "继续搜索"
+                title = "Search Again"
                 iconVector = androidx.compose.material.icons.Icons.Default.Search
             }
             myItem {
@@ -234,7 +234,7 @@ private fun SearchAllContentConfig(
             }
             myItem {
                 key = MenuKeys.filter
-                title = if (hasFilter) "已筛选" else "筛选"
+                title = if (hasFilter) "Filtered" else "Filter"
                 iconVector = androidx.compose.material.icons.Icons.Default.FilterAlt
             }
         },

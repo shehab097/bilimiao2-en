@@ -12,10 +12,11 @@ import com.a10miaomiao.bilimiao.comm.platform.getMaterialYouColor
 import com.a10miaomiao.bilimiao.comm.store.AppStore
 
 /**
- * 独立 Activity（不在 MainComposeHost 组合内的页面）的 Compose 主题。
+ * Compose theme for standalone Activities (pages not inside the MainComposeHost composition).
  *
- * 这类页面拿不到主界面的 AppStore 状态，因此直接读取 DataStore 中的主题配置，
- * 复用 [BilimiaoTheme] 生成与主界面一致的配色（主题色、明暗模式）。
+ * These pages cannot access the main screen's AppStore state, so they read the theme
+ * configuration directly from DataStore and reuse [BilimiaoTheme] to produce colors
+ * consistent with the main screen (theme color, light/dark mode).
  */
 @Composable
 fun BilimiaoActivityTheme(

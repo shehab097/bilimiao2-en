@@ -130,7 +130,7 @@ private fun SettingPageContent(
     viewModel: SettingPageViewModel
 ) {
     PageConfig(
-        title = "设置"
+        title = "Settings"
     )
     val userStore: UserStore by rememberInstance()
     val userState = userStore.stateFlow.collectAsState().value
@@ -164,36 +164,36 @@ private fun SettingPageContent(
             preferenceCategory(
                 key = "general",
                 title = {
-                    Text( "常规")
+                    Text( "General")
                 }
             )
             switchPreference(
                 key = SettingPreferences.IsBestRegion.name,
                 defaultValue = false,
                 title = {
-                    Text( "使用旧版分区")
+                    Text( "Use Legacy Categories")
                 },
                 summary = {
-                    Text("你知道雪为什么是白色的吗")
+                    Text("Do you know why snow is white?")
                 }
             )
             switchPreference(
                 key = SettingPreferences.IsLockScreenOrientationPortrait.name,
                 defaultValue = false,
                 title = {
-                    Text( "APP界面竖屏锁定")
+                    Text( "Lock App in Portrait")
                 },
                 summary = {
-                    Text("不会影响全屏播放方向")
+                    Text("Doesn't affect fullscreen orientation")
                 }
             )
             preference(
                 key = "theme",
                 title = {
-                    Text("切换主题")
+                    Text("Change Theme")
                 },
                 summary = {
-                    Text("你知道雪为什么是白色的吗")
+                    Text("Do you know why snow is white?")
                 },
                 onClick = viewModel::toThemePage,
             )
@@ -201,10 +201,10 @@ private fun SettingPageContent(
                 preference(
                     key = "density_setting",
                     title = {
-                        Text("应用内 DPI 设置")
+                        Text("In-App DPI Settings")
                     },
                     summary = {
-                        Text("调整界面缩放与字体大小")
+                        Text("Adjust UI scaling and font size")
                     },
                     onClick = viewModel::toDensitySettingPage,
                 )
@@ -212,50 +212,50 @@ private fun SettingPageContent(
             preference(
                 key = "home",
                 title = {
-                    Text("首页设置")
+                    Text("Home Settings")
                 },
                 summary = {
-                    Text("整个宇宙将为你闪烁")
+                    Text("The whole universe will flicker for you")
                 },
                 onClick = viewModel::toHomeSettingPage
             )
             preference(
                 key = "video",
                 title = {
-                    Text("播放设置")
+                    Text("Playback Settings")
                 },
                 summary = {
-                    Text("咖啡拿铁,咖啡摩卡,卡布奇诺!")
+                    Text("Caffè Latte, Caffè Mocha, Cappuccino!")
                 },
                 onClick = viewModel::toVideoSettingPage
             )
             preference(
                 key = "danmaku",
                 title = {
-                    Text("弹幕设置")
+                    Text("Danmaku Settings")
                 },
                 summary = {
-                    Text("相信的心就是你的魔法")
+                    Text("A believing heart is your magic")
                 },
                 onClick = viewModel::toDanmakuSettingPage,
             )
             preference(
                 key = "filter",
                 title = {
-                    Text("屏蔽管理")
+                    Text("Filter Management")
                 },
                 summary = {
-                    Text("对时光机、首页推荐和热门生效")
+                    Text("Applies to Time Machine, Recommended, and Popular")
                 },
                 onClick = viewModel::toFilterSettingPage
             )
             switchPreference(
                 key = SettingPreferences.IsAutoCheckVersion.name,
                 title = {
-                    Text("自动检测新版本")
+                    Text("Auto-Check for Updates")
                 },
                 summary = {
-                    Text("已经没有什么好害怕的了")
+                    Text("There's nothing to fear anymore")
                 },
                 defaultValue = true,
             )
@@ -266,10 +266,10 @@ private fun SettingPageContent(
             preference(
                 key = "flags_setting",
                 title = {
-                    Text("实验性功能")
+                    Text("Experimental Features")
                 },
                 summary = {
-                    Text("自然选择号，前进四！")
+                    Text("Natural Selection, Ahead Four!")
                 },
                 onClick = viewModel::toFlagsSettingPage,
             )
@@ -277,16 +277,16 @@ private fun SettingPageContent(
             preferenceCategory(
                 key = "other",
                 title = {
-                    Text( "其它")
+                    Text("Other")
                 }
             )
             preference(
                 key = "about",
                 title = {
-                    Text("关于")
+                    Text("About")
                 },
                 summary = {
-                    Text("版本：${viewModel.versionName}")
+                    Text("Version: ${viewModel.versionName}")
                 },
                 onClick = viewModel::toAboutPage
             )
@@ -313,7 +313,7 @@ private fun SettingPageContent(
                     key = "logout",
                     title = {
                         Text(
-                            text = "退出登录",
+                            text = "Log Out",
                             modifier = Modifier.fillMaxWidth(),
                             textAlign = TextAlign.Center,
                             color = Color.Red,
@@ -338,10 +338,10 @@ private fun SettingPageContent(
     if (showLogoutDialog.value) {
         AlertDialog(
             title = {
-                Text(text = "提示")
+                Text(text = "Notice")
             },
             text = {
-                Text(text = "确认退出登录？")
+                Text(text = "Are you sure you want to log out?")
             },
             onDismissRequest = {
                 showLogoutDialog.value = false
@@ -353,7 +353,7 @@ private fun SettingPageContent(
                         showLogoutDialog.value = false
                     }
                 ) {
-                    Text(text = "确认")
+                    Text(text = "Confirm")
                 }
             },
             dismissButton = {
@@ -362,7 +362,7 @@ private fun SettingPageContent(
                         showLogoutDialog.value = false
                     }
                 ) {
-                    Text(text = "取消")
+                    Text(text = "Cancel")
                 }
             }
         )

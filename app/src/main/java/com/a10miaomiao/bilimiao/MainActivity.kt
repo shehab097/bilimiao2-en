@@ -163,18 +163,18 @@ class MainActivity : ComponentActivity(), DIAware {
             bindSingleton { bottomSheetState }
         }
     }
-    /** PlaybackService（通知栏播放器控制器）的 MediaController 连接 */
+    /** MediaController connection to PlaybackService (the notification bar player controller) */
     private var mediaControllerFuture: ListenableFuture<MediaController>? = null
     private var pendingDeepLink: Uri? = null
 
     /**
-     * 系统返回兜底回调：注册于 [onBackPressedDispatcher]，优先级低于页面级 BackHandler
-     * （评论面板、编辑模式等局部返回优先消费）。走到这里说明没有局部返回，
-     * 由 Compose 层处理覆盖层、页面导航（直至首页）与两次返回退出。
+     * System back fallback callback: registered on [onBackPressedDispatcher], with lower priority than page-level BackHandler
+     * (local back actions such as the comment panel and edit mode are consumed first). Reaching here means there is no local back action,
+     * so the Compose layer handles overlays, page navigation (back to home), and double-back-to-exit.
      *
-     * 正常情况下覆盖层已在 [onBackPressed] 里处理过（这里会直接返回 false）；
-     * 保留这次判断是为了覆盖调用方绕过 [onBackPressed] 直接派发到分发器的情况
-     * （如系统预测式返回）。
+     * Normally overlays have already been handled in [onBackPressed] (which returns false here);
+     * this check is kept to cover cases where callers bypass [onBackPressed] and dispatch directly to the dispatcher
+     * (such as system predictive back).
      */
     private val globalBackCallback = object : OnBackPressedCallback(true) {
         override fun handleOnBackPressed() {
@@ -191,17 +191,17 @@ class MainActivity : ComponentActivity(), DIAware {
         )
     }
     /**
-     * 平台动作上下文（打开链接 / 剪贴板 / 窗口能力）
+     * Platform action context (open link / clipboard / window capabilities)
      *
-     * 以本 Activity 作为窗口宿主：屏幕方向、屏幕常亮等窗口能力直接作用于当前窗口，
-     * 随 Activity 重建换新实例；与 [basePlayerDelegate] 注入的是同一个实例。
+     * Uses this Activity as the window host: window capabilities such as screen orientation and keep-screen-on act directly on the current window,
+     * and are replaced with new instances when the Activity is recreated; it is the same instance injected into [basePlayerDelegate].
      */
     private val composePlatformContext by lazy {
         ComposePlatformContext(this) { aid -> CoverActivity.launch(this, aid) }
     }
 
     private val basePlayerDelegate: PlayerDelegateImpl by lazy {
-        // 初始化平台 Provider（ExoPlayerMediampPlayer 需要 AndroidPlatformContext）
+        // Initialize platform providers (ExoPlayerMediampPlayer requires AndroidPlatformContext)
         com.a10miaomiao.bilimiao.comm.platform.PlatformProviders.context = com.a10miaomiao.bilimiao.comm.platform.AndroidPlatformContext(application as android.app.Application)
         val playerStore: com.a10miaomiao.bilimiao.comm.store.PlayerStore by di.instance()
         val playListStore: com.a10miaomiao.bilimiao.comm.store.PlayListStore by di.instance()
@@ -210,7 +210,7 @@ class MainActivity : ComponentActivity(), DIAware {
             playerStore = playerStore,
             playListStore = playListStore,
             isLockScreenOrientationPortraitProvider = { appStore.state.isLockScreenOrientationPortrait },
-            // 窗口能力统一走 compose 层 PlatformContext（与 UI 共用同一实例）
+            // Window capabilities uniformly go through the Compose-layer PlatformContext (sharing the same instance as the UI)
             setRequestedOrientation = { composePlatformContext.setRequestedOrientation(it) },
         ).also {
             it.createPlayer()
@@ -247,8 +247,8 @@ class MainActivity : ComponentActivity(), DIAware {
 
         store.onCreate(savedInstanceState)
         pendingDeepLink = intent.data
-        // 全局返回兜底：页面级 BackHandler 之后执行（先注册优先级最低），
-        // 处理页面导航与两次返回退出；无局部拦截时不会直接 finish。
+        // Global back fallback: runs after page-level BackHandler (registered with lowest priority first),
+        // handling page navigation and double-back-to-exit; it never finishes directly when there is no local interception.
         onBackPressedDispatcher.addCallback(this, globalBackCallback)
         initRootView(savedInstanceState)
 
@@ -291,13 +291,13 @@ class MainActivity : ComponentActivity(), DIAware {
 
     private fun initRootView(savedInstanceState: Bundle?) {
         basePlayerDelegate.onCreate()
-        // 播放会话跨界面存活：重建后只要仍有播放源（含后台播放中）就恢复播放器展示
+        // Playback session survives across screens: after recreation, restore the player view as long as a playback source still exists (including background playback)
         startViewState.playerState.setShowPlayer(basePlayerDelegate.isOpened())
         updateSmallModePlayerMaxHeight()
 
         setContent {
             val appState = store.appStore.stateFlow.collectAsState().value
-            // 与 PlayerDelegate 注入的是同一个 Activity 级实例，无需 remember
+            // Same Activity-level instance injected into PlayerDelegate, so no remember is needed
             val platformContext = composePlatformContext
             MainActivityComposeHost(
                 navigator = composeNavigator,
@@ -341,10 +341,10 @@ class MainActivity : ComponentActivity(), DIAware {
                 setWindowInsets(insets)
                 insets
             }
-            // 窗口尺寸兜底事件源：规避系统「尺寸类配置变化不派发到 View」的 bug
-            // （该 bug 会导致 LocalWindowInfo.containerSize 不刷新）。实测 API 30~33 都存在，
-            // 典型表现是退出全屏由横屏转回竖屏后骨架布局仍按横屏排布（appbar 卡在侧边栏）；
-            // API 34 起系统已修复，故只在 34 之前注册，34+ 继续走官方 currentWindowAdaptiveInfo。
+            // Window size fallback event source: works around the system bug where "size-related configuration changes are not dispatched to the View"
+            // (this bug causes LocalWindowInfo.containerSize not to refresh). Observed on APIs 30~33;
+            // a typical symptom is that after exiting fullscreen from landscape back to portrait, the scaffold layout is still arranged as landscape (the appbar stuck at the side);
+            // fixed since API 34, so only register below 34; 34+ continues to use the official currentWindowAdaptiveInfo.
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
                 if (contentView.width > 0) {
                     WindowSizeState.widthPx.value = contentView.width
@@ -396,7 +396,7 @@ class MainActivity : ComponentActivity(), DIAware {
         bottom: Int,
         displayCutout: DisplayCutout?
     ) {
-        // PlayerDelegateImpl.setWindowInsets 为空实现（Compose VideoScaffold 自行处理 insets）
+        // PlayerDelegateImpl.setWindowInsets is a no-op (Compose VideoScaffold handles insets itself)
         basePlayerDelegate.setWindowInsets(left, top, right, bottom)
     }
 
@@ -408,12 +408,12 @@ class MainActivity : ComponentActivity(), DIAware {
     }
 
     /**
-     * 启动并绑定 PlaybackService
+     * Start and bind PlaybackService
      *
-     * PlaybackService 是 MediaSessionService，持有通知栏播放器控制器的 MediaSession。
-     * 播放器（PlayerDelegateImpl 创建的 ExoPlayer）经 MediaSessionBridge 被其接管，
-     * 因此这里只需保证服务已启动（通过 MediaController 绑定），并把它与播放器代理关联
-     * （通知栏的「停止」动作据此关闭播放器）。
+     * PlaybackService is a MediaSessionService that holds the MediaSession of the notification bar player controller.
+     * The player (ExoPlayer created by PlayerDelegateImpl) is taken over by it via MediaSessionBridge,
+     * so here we only need to ensure the service is started (bound via MediaController) and associate it with the player delegate
+     * (the notification bar's "Stop" action closes the player accordingly).
      */
     private fun startPlaybackService() {
         val instance = PlaybackService.instance
@@ -421,7 +421,7 @@ class MainActivity : ComponentActivity(), DIAware {
             instance.setPlayerDelegate(basePlayerDelegate)
             return
         }
-        // 绑定进行中则等待回调；已完成但服务已不在（如被系统回收）则重新绑定
+        // If binding is in progress, wait for the callback; if it has completed but the service is gone (e.g. reclaimed by the system), rebind
         mediaControllerFuture?.let {
             if (!it.isDone) return
             MediaController.releaseFuture(it)
@@ -468,10 +468,10 @@ class MainActivity : ComponentActivity(), DIAware {
     }
 
     /**
-     * 跳转系统通知设置页
+     * Open the system notification settings page
      *
-     * minSdk 24，无需版本分支：应用维度的通知设置入口即 [Settings.ACTION_APP_NOTIFICATION_SETTINGS]。
-     * 个别 ROM 未实现该入口，回退到应用详情页。
+     * minSdk 24, so no version branch is needed: the app-level notification settings entry is [Settings.ACTION_APP_NOTIFICATION_SETTINGS].
+     * Some ROMs don't implement this entry, so fall back to the app details page.
      */
     private fun jumpNotificationSetting() {
         runCatching {
@@ -491,13 +491,13 @@ class MainActivity : ComponentActivity(), DIAware {
 
     private fun showNotificationPermissionTips() {
         MaterialAlertDialogBuilder(this).apply {
-            setTitle("请求授权”通知权限“")
-            setMessage("从Android13开始，需要您授予通知权限，在您向该应用授予该权限之前，该应用都将无法发送通知。\n受影响的功能：通知栏播放器控制器、下载进度通知")
+            setTitle("Request Notification Permission")
+            setMessage("Starting with Android 13, you need to grant notification permission. Until you grant this permission to the app, it will not be able to send notifications.\nAffected features: notification bar player controller, download progress notifications")
             setCancelable(false)
-            setPositiveButton("去授权") { _, _ ->
+            setPositiveButton("Grant") { _, _ ->
                 jumpNotificationSetting()
             }
-            setNegativeButton("拒绝", null)
+            setNegativeButton("Deny", null)
         }.show()
     }
 
@@ -534,9 +534,9 @@ class MainActivity : ComponentActivity(), DIAware {
     }
 
     override fun onBackPressed() {
-        // 与系统返回完全等价：覆盖层（BottomSheet / 全屏播放 / 搜索框 / 抽屉）优先处理，
-        // 其余交给系统分发器（页面级 BackHandler → globalBackCallback 的导航与退出）。
-        // app bar 返回按钮也走这里，所以两者行为天然一致。
+        // Fully equivalent to the system back action: overlays (BottomSheet / fullscreen playback / search box / drawer) are handled first,
+        // and the rest is delegated to the system dispatcher (page-level BackHandler → navigation and exit in globalBackCallback).
+        // The app bar back button also goes through here, so the two behave consistently.
         if (composeNavigator.handleOverlayBack()) return
         super.onBackPressed()
     }
@@ -563,9 +563,9 @@ class MainActivity : ComponentActivity(), DIAware {
     }
 
     /**
-     * 更新竖屏小窗播放器高度（受屏幕尺寸与视频比例限制）
+     * Update the portrait mini-window player height (limited by screen size and video aspect ratio)
      *
-     * 由配置变化 / 视频比例变化时调用，写入 [PlayerState.setSmallModePlayerHeight]。
+     * Called on configuration changes / video aspect ratio changes; writes to [PlayerState.setSmallModePlayerHeight].
      */
     private fun updateSmallModePlayerMaxHeight() {
         val metrics = resources.displayMetrics
