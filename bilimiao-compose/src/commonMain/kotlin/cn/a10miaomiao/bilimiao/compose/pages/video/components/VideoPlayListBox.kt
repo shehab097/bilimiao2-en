@@ -77,15 +77,15 @@ fun VideoPlayListBox(
                         .padding(5.dp),
                 ) {
                     Text(
-                        text = "当前播放列表",
+                        text = "Current Playlist",
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
                         text = if (position == -1) {
-                            "${playListState.items.size}个视频>"
+                            "${playListState.items.size} videos >"
                         } else {
-                            "在列表中${position + 1}/${playListState.items.size}>"
+                            "In playlist ${position + 1}/${playListState.items.size} >"
                         },
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -99,7 +99,7 @@ fun VideoPlayListBox(
                         Text(
                             modifier = Modifier
                                 .padding(5.dp),
-                            text = "将自动替换列表",
+                            text = "Will auto-replace playlist",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.error,
                         )

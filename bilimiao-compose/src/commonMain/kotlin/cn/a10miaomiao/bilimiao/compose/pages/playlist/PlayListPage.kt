@@ -134,7 +134,7 @@ private fun PlayListPageContent(
                 val selectedKeys = selectedItemsMap.keys
                 selectedKeys.remove(playerState.cid) // 移除当前播放的视频
                 if (selectedKeys.isEmpty()) {
-                    GlobalToaster.show("未选中任何视频")
+                    GlobalToaster.show("No videos selected")
                 } else {
                     playListStore.removeItems(selectedKeys)
                 }
@@ -146,30 +146,30 @@ private fun PlayListPageContent(
     }
 
     val pageConfigId = PageConfig(
-        title = "播放列表",
+        title = "Playlist",
         menu = remember(enableEditMode.value) {
             myMenu {
                 if (enableEditMode.value) {
                     myItem {
                         key = MenuKeys.complete
-                        title = "完成编辑"
+                        title = "Done"
                         iconVector = androidx.compose.material.icons.Icons.Default.Check
                     }
                     myItem {
                         key = MenuKeys.delete
-                        title = "移除选中"
+                        title = "Remove Selected"
                         iconVector = androidx.compose.material.icons.Icons.Outlined.Delete
                     }
                 } else {
                     myItem {
                         key = MenuKeys.edit
-                        title = "编辑列表"
+                        title = "Edit Playlist"
                         iconVector = androidx.compose.material.icons.Icons.Default.EditNote
                     }
                 }
                 myItem {
                     key = MenuKeys.clear
-                    title = "清空列表"
+                    title = "Clear Playlist"
                     iconVector = androidx.compose.material.icons.Icons.Default.ClearAll
                 }
             }
@@ -198,7 +198,7 @@ private fun PlayListPageContent(
                 strokeWidth = 3.dp,
             )
             Text(
-                "加载中",
+                "Loading...",
                 modifier = Modifier.padding(start = 5.dp),
                 color = MaterialTheme.colorScheme.outline,
                 fontSize = 14.sp,
@@ -265,7 +265,7 @@ private fun PlayListPageContent(
                                ) {
                                    Text(
                                        color = MaterialTheme.colorScheme.primary,
-                                       text = "播放中",
+                                       text = "Playing",
                                        fontSize = 12.sp
                                    )
                                    if (item.videoPages.size > 1) {
@@ -308,7 +308,7 @@ private fun PlayListPageContent(
                                        .padding(0.dp)
                                ) {
                                    Text(
-                                       text = "播放",
+                                       text = "Play",
                                        fontSize = 12.sp
                                    )
                                }
@@ -330,7 +330,7 @@ private fun PlayListPageContent(
                 )
         ) {
             Text(
-                text = "当前播放列表为空",
+                text = "Playlist is empty",
                 modifier = Modifier.align(Alignment.Center),
                 color = MaterialTheme.colorScheme.outline,
                 fontSize = 20.sp,
@@ -344,21 +344,21 @@ private fun PlayListPageContent(
                 showClearTipsDialog.value = false
             },
             title = {
-                Text(text = "提示")
+                Text(text = "Notice")
             },
             text = {
-                Text(text = "确认清空播放列表(⊙ˍ⊙)？")
+                Text(text = "Clear the playlist?")
             },
             confirmButton = {
                TextButton(onClick = ::clearPlayList) {
-                   Text(text = "确认")
+                   Text(text = "Confirm")
                }
             },
             dismissButton = {
                 TextButton(onClick = {
                     showClearTipsDialog.value = false
                 }) {
-                    Text(text = "取消")
+                    Text(text = "Cancel")
                 }
             }
         )

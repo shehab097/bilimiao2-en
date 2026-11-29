@@ -56,7 +56,7 @@ fun PlayerTopBar(
             IconButton(onClick = onExitFullscreen) {
                 Icon(
                     Icons.AutoMirrored.Rounded.ArrowBack,
-                    "退出全屏",
+                    "Exit fullscreen",
                     tint = contentColor,
                 )
             }
@@ -64,7 +64,7 @@ fun PlayerTopBar(
             IconButton(onClick = onClose) {
                 Icon(
                     Icons.Rounded.Close,
-                    "关闭播放",
+                    "Close player",
                     tint = contentColor,
                 )
             }

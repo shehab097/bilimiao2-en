@@ -133,7 +133,7 @@ class PlayListStore(override val di: DI) :
                 !keys.contains(it.cid)
             }
         }
-        GlobalToaster.showWithAction("已移除选中视频", "恢复") {
+        GlobalToaster.showWithAction("Selected videos removed", "Undo") {
             this.setState {
                 this.items = originalItems
             }
@@ -165,7 +165,7 @@ class PlayListStore(override val di: DI) :
             )
         }
         val title = if (info.sections.size > 1) {
-            info.title + "：" + sectionInfo.title
+            info.title + ": " + sectionInfo.title
         } else {
             info.title
         }
@@ -201,7 +201,7 @@ class PlayListStore(override val di: DI) :
             )
         }
         val title = if (season.sections.size > 1) {
-            season.title + "：" + sectionInfo.title
+            season.title + ": " + sectionInfo.title
         } else {
             season.title
         }
@@ -485,7 +485,7 @@ class PlayListStore(override val di: DI) :
             }
         }
         setPlayList(
-            name = "稍后再看",
+            name = "Watch Later",
             from = listFrom,
             items = items,
         )

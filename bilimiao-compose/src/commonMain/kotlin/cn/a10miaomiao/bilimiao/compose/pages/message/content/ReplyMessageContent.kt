@@ -177,7 +177,7 @@ internal fun ReplyMessageContent() {
                     MessageItemBox(
                         avatar = item.user.avatar,
                         nickname = item.user.nickname,
-                        actionText = "回复了我的${item.item.business}",
+                        actionText = "replied to your ${item.item.business}",
                         title = item.item.title,
                         sourceContent = item.item.source_content,
                         time = item.reply_time,

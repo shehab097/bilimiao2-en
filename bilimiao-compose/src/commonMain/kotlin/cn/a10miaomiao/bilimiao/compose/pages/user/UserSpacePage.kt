@@ -153,7 +153,7 @@ private fun UserSpacePageLoadingContent(
     innerPadding: PaddingValues,
 ) {
     PageConfig(
-        title = "个人中心"
+        title = "Profile"
     )
     if (loading) {
         BiliLoadingBox(
@@ -181,37 +181,37 @@ private fun UserSpacePageDetailContent(
     val isFollow = viewModel.isFollow.collectAsState().value
     val rankOrder = archiveViewModel.rankOrder.collectAsState().value
     val pageConfigId = PageConfig(
-        title = detailData.card?.name ?: "个人中心",
+        title = detailData.card?.name ?: "Profile",
         menu = rememberMyMenu(isFollow, viewModel.isFiltered, viewModel.currentPage, rankOrder) {
             myItem {
                 key = MenuKeys.more
                 iconVector = androidx.compose.material.icons.Icons.Default.MoreVert
-                title = "更多"
+                title = "More"
                 childMenu = myMenu {
                     if (!viewModel.isSelf) {
                         if (viewModel.isFiltered) {
                             myItem {
                                 key = 1
-                                title = "取消屏蔽该UP主"
+                                title = "Unblock Uploader"
                             }
                         } else {
                             myItem {
                                 key = 2
-                                title = "屏蔽该UP主"
+                                title = "Block Uploader"
                             }
                         }
                     }
                     myItem {
                         key = 3
-                        title = "用浏览器打开"
+                        title = "Open in Browser"
                     }
                     myItem {
                         key = 4
-                        title = "复制链接"
+                        title = "Copy Link"
                     }
                     myItem {
                         key = 5
-                        title = "分享"
+                        title = "Share"
                     }
                 }
             }
@@ -219,9 +219,9 @@ private fun UserSpacePageDetailContent(
                 myItem {
                     key = MenuKeys.filter
                     title = when(rankOrder) {
-                        "pubdate" -> "最新发布"
-                        "click" -> "最多播放"
-                        else -> "排序"
+                        "pubdate" -> "Latest"
+                        "click" -> "Most Viewed"
+                        else -> "Sort"
                     }
                     iconVector = androidx.compose.material.icons.Icons.AutoMirrored.Filled.Sort
                     childMenu = myMenu {
@@ -234,19 +234,19 @@ private fun UserSpacePageDetailContent(
                         myItem {
                             key = 11
                             action = "pubdate"
-                            title = "最新发布"
+                            title = "Latest"
                         }
                         myItem {
                             key = 12
                             action = "click"
-                            title = "最多播放"
+                            title = "Most Viewed"
                         }
                     }
                 }
             }
             myItem {
                 key = MenuKeys.search
-                title = "搜索"
+                title = "Search"
                 iconVector = androidx.compose.material.icons.Icons.Default.Search
                 action = MenuActions.search
             }
@@ -255,16 +255,16 @@ private fun UserSpacePageDetailContent(
                     key = MenuKeys.follow
                     if (isFollow) {
                         iconVector = androidx.compose.material.icons.Icons.Default.Favorite
-                        title = "已关注"
+                        title = "Following"
                     } else {
                         iconVector = androidx.compose.material.icons.Icons.Outlined.FavoriteBorder
-                        title = "关注"
+                        title = "Follow"
                     }
                 }
             }
         },
         search = SearchConfigInfo(
-            name = "搜索投稿列表",
+            name = "Search uploads",
             keyword = "",
         )
     )

@@ -102,8 +102,8 @@ private class UserMedialistDetailViewMode(
             "series" -> "5"
             "season" -> "8"
             else -> {
-                GlobalToaster.show("未知类型：$bizType")
-                list.fail.value = "未知类型：$bizType"
+                GlobalToaster.show("Unknown type: $bizType")
+                list.fail.value = "Unknown type: $bizType"
                 return@launch
             }
         }
@@ -140,7 +140,7 @@ private class UserMedialistDetailViewMode(
             }
         } catch (e: Exception) {
             e.printStackTrace()
-            list.fail.value = "无法连接到御坂网络"
+            list.fail.value = "Unable to connect to network"
         } finally {
             list.loading.value = false
             isRefreshing.value = false
@@ -189,8 +189,8 @@ private class UserMedialistDetailViewMode(
             "series" -> "5"
             "season" -> "8"
             else -> {
-                GlobalToaster.show("未知类型：$bizType")
-                list.fail.value = "未知类型：$bizType"
+                GlobalToaster.show("Unknown type: $bizType")
+                list.fail.value = "Unknown type: $bizType"
                 return
             }
         }
@@ -248,16 +248,16 @@ fun UserMedialistDetailContent(
 
 
     val pageConfigId = PageConfig(
-        title = "合集详情",
+        title = "Collection Details",
         menu = rememberMyMenu() {
             myItem {
                 key = MenuKeys.more
                 iconVector = androidx.compose.material.icons.Icons.Default.MoreVert
-                title = "更多"
+                title = "More"
                 childMenu = myMenu {
                     myItem {
                         key = MenuKeys.playList
-                        title = "设置为播放列表"
+                        title = "Set as Playlist"
                     }
                 }
             }
@@ -311,7 +311,7 @@ fun UserMedialistDetailContent(
             },
             action = {
                 Text(
-                    text = "自动连播",
+                    text = "Auto-play",
                     style = MaterialTheme.typography.labelMedium,
                 )
                 Switch(

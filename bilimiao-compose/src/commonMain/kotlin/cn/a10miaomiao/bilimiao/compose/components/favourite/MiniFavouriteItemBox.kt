@@ -69,7 +69,7 @@ fun MiniFavouriteItemBox(
                         .clip(RoundedCornerShape(5.dp))
                 )
                 Text(
-                    text = "${if(isPublic) "公开" else "私密" } · ${count}个视频",
+                    text = "${if (isPublic) "Public" else "Private"} · $count videos",
                     color = Color.White,
                     style = MaterialTheme.typography.labelSmall,
                     modifier = Modifier.align(Alignment.BottomEnd)

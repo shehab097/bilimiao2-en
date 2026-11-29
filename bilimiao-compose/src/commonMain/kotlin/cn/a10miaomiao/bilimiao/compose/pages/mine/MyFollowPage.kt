@@ -99,7 +99,7 @@ private fun MyFollowPageContent() {
     val scope = rememberCoroutineScope()
 
     val pageConfigId = PageConfig(
-        title = "我的关注",
+        title = "Following",
         menu = remember(currentPage, tagList, orderType) {
             myMenu {
                 if (
@@ -109,15 +109,15 @@ private fun MyFollowPageContent() {
                     myItem {
                         key = MenuKeys.more
                         iconVector = androidx.compose.material.icons.Icons.Default.MoreVert
-                        title = "更多"
+                        title = "More"
                         childMenu = myMenu {
                             myItem {
                                 key = MenuKeys.edit
-                                title = "修改分组"
+                                title = "Edit Group"
                             }
                             myItem {
                                 key = MenuKeys.delete
-                                title = "删除分组"
+                                title = "Delete Group"
                             }
                         }
                     }
@@ -125,7 +125,7 @@ private fun MyFollowPageContent() {
                 myItem {
                     key = MenuKeys.search
                     iconVector = androidx.compose.material.icons.Icons.Default.Search
-                    title = "搜索"
+                    title = "Search"
                 }
                 myItem {
                     key = MenuKeys.filter
@@ -174,17 +174,17 @@ private fun MyFollowPageContent() {
                         val tagInfo = tagList[currentPage]
                         if (tagInfo.count > 0) {
                             viewModel.messageDialog.open(
-                                title = "提示",
-                                text = "该分组下还有关注的人\n删除后将会放到默认分组",
+                                title = "Notice",
+                                text = "This group still has followed users.\nDeleting it will move them to the default group.",
                                 confirmButton = {
                                     TextButton(onClick = {
                                         viewModel.deleteTag(tagInfo.tagid)
                                         viewModel.messageDialog.close()
                                     }) {
-                                        Text("确定")
+                                        Text("Confirm")
                                     }
                                 },
-                                closeText = "取消",
+                                closeText = "Cancel",
                             )
                         } else {
                             viewModel.deleteTag(tagInfo.tagid)
@@ -296,7 +296,7 @@ private fun MyFollowPageContent() {
             onDismissRequest = viewModel::clearUserTagSetDialogState,
             title = {
                 Text(
-                    text = "设置分组",
+                    text = "Set Group",
                     fontWeight = FontWeight.W700,
                     style = MaterialTheme.typography.titleSmall
                 )
@@ -342,10 +342,10 @@ private fun MyFollowPageContent() {
                             ) {
                                 Icon(
                                     imageVector = Icons.Filled.Add,
-                                    contentDescription = "添加图标"
+                                    contentDescription = "Add icon"
                                 )
                             }
-                            Text(text = "添加分组")
+                            Text(text = "Add Group")
                         }
                     }
                 }
@@ -359,7 +359,7 @@ private fun MyFollowPageContent() {
                         )
                         viewModel.clearUserTagSetDialogState()
                     }) {
-                        Text(text = "保存至默认分组")
+                        Text(text = "Save to Default Group")
                     }
                 } else {
                     TextButton(onClick = {
@@ -370,7 +370,7 @@ private fun MyFollowPageContent() {
                         )
                         viewModel.clearUserTagSetDialogState()
                     }) {
-                        Text(text = "确认")
+                        Text(text = "Confirm")
                     }
                 }
             },
@@ -378,7 +378,7 @@ private fun MyFollowPageContent() {
                 TextButton(
                     onClick = viewModel::clearUserTagSetDialogState,
                 ) {
-                    Text(text = "取消")
+                    Text(text = "Cancel")
                 }
             }
         )
@@ -416,7 +416,7 @@ private fun MyFollowPageContent() {
             onDismissRequest = viewModel::clearTagEditDialogState,
             title = {
                 Text(
-                    text = "分组名称",
+                    text = "Group Name",
                     fontWeight = FontWeight.W700,
                     style = MaterialTheme.typography.titleSmall
                 )
@@ -428,7 +428,7 @@ private fun MyFollowPageContent() {
                         tagText = it
                     },
                     placeholder = {
-                        Text(text = "分组名称不允许以特殊字符命名")
+                        Text(text = "Special characters are not allowed")
                     }
                 )
             },
@@ -439,15 +439,15 @@ private fun MyFollowPageContent() {
                 ) {
                     when (tagEditDialogState) {
                         is TagEditDialogState.Add -> {
-                            Text(text = "添加")
+                            Text(text = "Add")
                         }
 
                         is TagEditDialogState.Update -> {
-                            Text(text = "修改")
+                            Text(text = "Update")
                         }
 
                         null -> {
-                            Text(text = "提交")
+                            Text(text = "Submit")
                         }
                     }
                 }
@@ -456,7 +456,7 @@ private fun MyFollowPageContent() {
                 TextButton(
                     onClick = viewModel::clearTagEditDialogState,
                 ) {
-                    Text(text = "取消")
+                    Text(text = "Cancel")
                 }
             }
         )

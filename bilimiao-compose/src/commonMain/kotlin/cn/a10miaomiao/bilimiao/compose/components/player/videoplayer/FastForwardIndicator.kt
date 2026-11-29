@@ -35,7 +35,7 @@ import cn.a10miaomiao.bilimiao.compose.components.player.FastForwardTrianglesIco
 @Composable
 fun FastForwardIndicator(
     modifier: Modifier = Modifier,
-    text: String = "倍速播放中",
+    text: String = "Fast forwarding",
     tint: Color = Color.White,
 ) {
     Surface(

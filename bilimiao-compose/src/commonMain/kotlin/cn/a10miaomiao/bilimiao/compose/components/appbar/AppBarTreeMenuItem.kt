@@ -189,7 +189,7 @@ private fun TreeRowLayout(
             if (checkable && checked) {
                 Icon(
                     imageVector = Icons.Rounded.Check,
-                    contentDescription = "已选中",
+                    contentDescription = "Selected",
                     tint = colors.contentColor,
                     modifier = Modifier.size(18.dp),
                 )

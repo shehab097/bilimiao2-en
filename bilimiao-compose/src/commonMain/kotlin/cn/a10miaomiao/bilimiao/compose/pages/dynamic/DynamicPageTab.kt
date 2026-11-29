@@ -16,7 +16,7 @@ sealed class DynamicPageTab(
 
     data object All : DynamicPageTab(
         id = PageTabIds.DynamicAll,
-        name = "全部"
+        name = "All"
     ) {
         @Composable
         override fun PageContent(
@@ -28,7 +28,7 @@ sealed class DynamicPageTab(
 
     data object Video : DynamicPageTab(
         id = PageTabIds.DynamicVideo,
-        name = "视频"
+        name = "Videos"
     ) {
         @Composable
         override fun PageContent(

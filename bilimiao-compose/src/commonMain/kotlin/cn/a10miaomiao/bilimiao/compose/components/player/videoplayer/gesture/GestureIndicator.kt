@@ -323,7 +323,7 @@ fun GestureIndicator(
                             )
                             Text(
                                 text = if (currentPresentation.seekCancelled) {
-                                    "松开以取消"
+                                    "Release to cancel"
                                 } else {
                                     renderTime(currentPresentation.deltaSeconds.absoluteValue)
                                 },

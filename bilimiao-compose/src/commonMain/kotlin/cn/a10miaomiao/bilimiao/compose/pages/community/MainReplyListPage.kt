@@ -53,7 +53,7 @@ class MainReplyListPage(
 
             },
             viewModel = viewModel,
-            pageTitle = "评论列表",
+            pageTitle = "Comments",
         )
     }
 }

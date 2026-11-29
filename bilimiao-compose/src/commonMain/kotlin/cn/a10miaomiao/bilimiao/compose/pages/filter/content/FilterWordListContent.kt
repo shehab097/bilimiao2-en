@@ -63,7 +63,7 @@ private class FilterWordListContentModel(
         if (filterWordList.indexOf(text) == -1) {
             filterStore.addWord(text)
         } else {
-            GlobalToaster.show("该关键字已存在")
+            GlobalToaster.show("Keyword already exists")
         }
     }
 
@@ -74,7 +74,7 @@ private class FilterWordListContentModel(
     fun deleteSelected(selectedMap: Map<String, Int>) {
         val keywordList = selectedMap.keys.toList()
         if (keywordList.isEmpty()) {
-            GlobalToaster.show("未选择关键字")
+            GlobalToaster.show("No keywords selected")
         }
         filterStore.deleteWord(keywordList)
     }
@@ -124,7 +124,7 @@ internal fun FilterWordListContent() {
                     TextButton(onClick = {
                         selectedMap.clear()
                     }) {
-                        Text(text = "取消全选")
+                        Text(text = "Deselect All")
                     }
                 } else {
                     TextButton(
@@ -135,7 +135,7 @@ internal fun FilterWordListContent() {
                         },
                         enabled = filterWordList.size > 0,
                     ) {
-                        Text(text = "全选")
+                        Text(text = "Select All")
                     }
                 }
 
@@ -149,13 +149,13 @@ internal fun FilterWordListContent() {
                     ),
                     enabled = selectedMap.size > 0
                 ) {
-                    Text(text = "删除选中")
+                    Text(text = "Delete Selected")
                 }
                 Spacer(modifier = Modifier.weight(1f))
                 Button(onClick = {
                     inputMode = -1
                 }) {
-                    Text(text = "添加")
+                    Text(text = "Add")
                 }
             }
 
@@ -199,7 +199,7 @@ internal fun FilterWordListContent() {
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
-                                text = "空空如也\n去添加关键字吧",
+                                text = "Nothing here\nAdd a keyword to filter",
                                 color = MaterialTheme.colorScheme.outline,
                                 textAlign = TextAlign.Center,
                             )
@@ -230,7 +230,7 @@ internal fun FilterWordListContent() {
 
     fun handleConfirm() {
         if (inputText.isBlank()) {
-            errorText = "请输入关键字"
+            errorText = "Please enter a keyword"
             return
         }
         if (inputMode < 0) {
@@ -247,16 +247,16 @@ internal fun FilterWordListContent() {
             onDismissRequest = ::handleDismiss,
             title = {
                 if (inputMode < 0) {
-                    Text(text = "添加屏蔽关键字")
+                    Text(text = "Add Filtered Keyword")
                 } else {
-                    Text(text = "编辑屏蔽关键字")
+                    Text(text = "Edit Filtered Keyword")
                 }
             },
             text = {
                 Column {
                     TextField(
                         label = {
-                            Text(text = "关键字")
+                            Text(text = "Keyword")
                         },
                         isError = errorText.isNotBlank(),
                         value = inputText,
@@ -273,7 +273,7 @@ internal fun FilterWordListContent() {
                             onDone = { handleConfirm() }
                         ),
                     )
-                    Text(text =  "注：支持正则表达式（语法：/正则表达式主体/）")
+                    Text(text = "Note: Regular expressions supported (syntax: /pattern/)")
                 }
 
             },
@@ -281,14 +281,14 @@ internal fun FilterWordListContent() {
                 TextButton(
                     onClick = ::handleConfirm,
                 ) {
-                    Text("确认添加")
+                    Text("Confirm")
                 }
             },
             dismissButton = {
                 TextButton(
                     onClick = ::handleDismiss,
                 ) {
-                    Text("取消")
+                    Text("Cancel")
                 }
             }
         )

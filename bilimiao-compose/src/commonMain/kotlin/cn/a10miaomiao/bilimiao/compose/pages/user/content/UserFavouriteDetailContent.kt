@@ -134,7 +134,7 @@ private class UserFavouriteDetailViewModel(
             }
         } catch (e: Exception) {
             e.printStackTrace()
-            list.fail.value = "无法连接到御坂网络"
+            list.fail.value = "Unable to connect to network"
         } finally {
             list.loading.value = false
             isRefreshing.value = false
@@ -182,7 +182,7 @@ private class UserFavouriteDetailViewModel(
                 }
                 return
             } else {
-                GlobalToaster.show("自动连播仅支持普通视频")
+                GlobalToaster.show("Auto-play only supports regular videos")
             }
         }
         if (ugcInfo != null) {
@@ -195,7 +195,7 @@ private class UserFavouriteDetailViewModel(
     fun addPlayList() {
         val media = mediaInfo.value
         if (media == null) {
-            GlobalToaster.show("数据加载中，请稍后再试")
+            GlobalToaster.show("Loading data, please try again later")
             return
         }
         playListStore.setFavoriteList(media.id, media.title)
@@ -247,7 +247,7 @@ private class UserFavouriteDetailViewModel(
                 .awaitCall()
                 .json<MessageInfo>()
             if (res.isSuccess) {
-                GlobalToaster.show("订阅成功")
+                GlobalToaster.show("Subscribed")
                 refresh()
             } else {
                 GlobalToaster.show(res.message)
@@ -267,7 +267,7 @@ private class UserFavouriteDetailViewModel(
                 .awaitCall()
                 .json<MessageInfo>()
             if (res.isSuccess) {
-                GlobalToaster.show("已取消订阅")
+                GlobalToaster.show("Unsubscribed")
                 refresh()
             } else {
                 GlobalToaster.show(res.message)
@@ -321,28 +321,28 @@ internal fun UserFavouriteDetailContent(
     val isAutoPlay by viewModel.isAutoPlay.collectAsState()
 
     val pageConfigId = PageConfig(
-        title = if (keyword.isBlank()) "收藏详情" else "搜索\n-\n${keyword}",
+        title = if (keyword.isBlank()) "Favorite Details" else "Search\n-\n${keyword}",
         menu = remember(detailInfo) {
             myMenu {
                 val selfFav = viewModel.isSelfFav()
                 myItem {
                     key = MenuKeys.more
                     iconVector = androidx.compose.material.icons.Icons.Default.MoreVert
-                    title = "更多"
+                    title = "More"
                     childMenu = myMenu {
                         myItem {
                             key = MenuKeys.playList
-                            title = "设置为播放列表"
+                            title = "Set as Playlist"
                         }
                         if (detailInfo != null && selfFav) {
                             myItem {
                                 key = MenuKeys.edit
-                                title = "编辑收藏夹"
+                                title = "Edit Folder"
                             }
                             if (detailInfo?.isDefaultFav == false) {
                                 myItem {
                                     key = MenuKeys.delete
-                                    title = "删除收藏夹"
+                                    title = "Delete Folder"
                                 }
                             }
                         }
@@ -352,24 +352,24 @@ internal fun UserFavouriteDetailContent(
                     key = MenuKeys.search
                     action = MenuActions.search
                     iconVector = androidx.compose.material.icons.Icons.Default.Search
-                    title = "搜索"
+                    title = "Search"
                 }
                 if (detailInfo != null && !selfFav) {
                     myItem {
                         key = MenuKeys.follow
                         if (detailInfo?.fav_state == 1) {
                             iconVector = androidx.compose.material.icons.Icons.Default.Favorite
-                            title = "已订阅"
+                            title = "Subscribed"
                         } else {
                             iconVector = androidx.compose.material.icons.Icons.Outlined.FavoriteBorder
-                            title = "订阅"
+                            title = "Subscribe"
                         }
                     }
                 }
             }
         },
         search = SearchConfigInfo(
-            name = "搜索${mediaTitle}",
+            name = "Search ${mediaTitle}",
         )
     )
 
@@ -454,7 +454,7 @@ internal fun UserFavouriteDetailContent(
             },
             action = {
                 Text(
-                    text = "自动连播",
+                    text = "Auto-play",
                     style = MaterialTheme.typography.labelMedium,
                 )
                 Switch(
@@ -530,7 +530,7 @@ internal fun UserFavouriteDetailContent(
                         )
                     }.onSuccess {
                         loading = false
-                        GlobalToaster.show("修改成功")
+                        GlobalToaster.show("Updated successfully")
                         showEditDialog = false
                         onRefresh()
                     }.onFailure {
@@ -548,7 +548,7 @@ internal fun UserFavouriteDetailContent(
             },
             title = {
                 Text(
-                    text = "编辑收藏夹",
+                    text = "Edit Folder",
                     fontWeight = FontWeight.W700,
                     style = MaterialTheme.typography.titleSmall
                 )
@@ -561,7 +561,7 @@ internal fun UserFavouriteDetailContent(
                     enabled = !loading,
                     onClick = handleSubmit,
                 ) {
-                    Text(text = "修改")
+                    Text(text = "Save")
                 }
             },
             dismissButton = {
@@ -570,7 +570,7 @@ internal fun UserFavouriteDetailContent(
                         showEditDialog = false
                     },
                 ) {
-                    Text(text = "取消")
+                    Text(text = "Cancel")
                 }
             }
         )
@@ -587,7 +587,7 @@ internal fun UserFavouriteDetailContent(
                 onClose()
             }.onSuccess {
                 loading = false
-                GlobalToaster.show("修改成功")
+                GlobalToaster.show("Deleted successfully")
                 showEditDialog = false
             }.onFailure {
                 loading = false
@@ -600,20 +600,20 @@ internal fun UserFavouriteDetailContent(
             },
             title = {
                 Text(
-                    text = "提示",
+                    text = "Notice",
                     fontWeight = FontWeight.W700,
                     style = MaterialTheme.typography.titleSmall
                 )
             },
             text = {
-                Text(text = "确定删除收藏夹：${mediaTitle}?")
+                Text(text = "Delete folder: ${mediaTitle}?")
             },
             confirmButton = {
                 TextButton(
                     enabled = !loading,
                     onClick = ::handleDelete,
                 ) {
-                    Text(text = "删除")
+                    Text(text = "Delete")
                 }
             },
             dismissButton = {
@@ -622,7 +622,7 @@ internal fun UserFavouriteDetailContent(
                         showDeleteDialog = false
                     },
                 ) {
-                    Text(text = "取消")
+                    Text(text = "Cancel")
                 }
             }
         )

@@ -64,12 +64,12 @@ fun ProxyServerCard(
                 ) {
                     if (isTrust) {
                         Text(
-                            text = "已信任",
+                            text = "Trusted",
                             color = Color.Red,
                         )
                     } else {
                         Text(
-                            text = "未信任",
+                            text = "Untrusted",
                             color = Color.Gray,
                         )
                     }

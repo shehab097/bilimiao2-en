@@ -17,7 +17,7 @@ sealed class UserSpacePageTabs(
         val viewModel: UserSpaceViewModel,
     ) : UserSpacePageTabs(
         id = PageTabIds.UserIndex,
-        name = "主页"
+        name = "Home"
     ) {
         @Composable
         override fun PageContent() {
@@ -29,7 +29,7 @@ sealed class UserSpacePageTabs(
         val vmid: String,
     ) : UserSpacePageTabs(
         id = PageTabIds.UserDynamic,
-        name = "动态"
+        name = "Feed"
     ) {
         @Composable
         override fun PageContent() {
@@ -41,7 +41,7 @@ sealed class UserSpacePageTabs(
         val viewModel: UserArchiveViewModel,
     ) : UserSpacePageTabs(
         id = PageTabIds.UserArchive,
-        name = "投稿"
+        name = "Uploads"
     ) {
         @Composable
         override fun PageContent() {

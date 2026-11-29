@@ -20,15 +20,15 @@ data class BiliUposInfo(
          * `none` 表示不替换，始终排在首位。
          */
         val PRESETS = listOf(
-            BiliUposInfo("none", "不替换", ""),
-            BiliUposInfo("ali", "ali（阿里云）", "upos-sz-mirrorali.bilivideo.com"),
-            BiliUposInfo("cos", "cos（腾讯云）", "upos-sz-mirrorcos.bilivideo.com"),
-            BiliUposInfo("hw", "hw（华为云）", "upos-sz-mirrorhw.bilivideo.com"),
-            BiliUposInfo("akamai", "akamai（Akamai海外）", "upos-hz-mirrorakam.akamaized.net"),
-            BiliUposInfo("aliov", "aliov（阿里海外）", "upos-sz-mirroraliov.bilivideo.com"),
-            BiliUposInfo("cosov", "cosov（腾讯海外）", "upos-sz-mirrorcosov.bilivideo.com"),
-            BiliUposInfo("tf_hw", "tf_hw（华为）", "upos-tf-all-hw.bilivideo.com"),
-            BiliUposInfo("tf_tx", "tf_tx（腾讯）", "upos-tf-all-tx.bilivideo.com"),
+            BiliUposInfo("none", "Do not replace", ""),
+            BiliUposInfo("ali", "ali (Alibaba Cloud)", "upos-sz-mirrorali.bilivideo.com"),
+            BiliUposInfo("cos", "cos (Tencent Cloud)", "upos-sz-mirrorcos.bilivideo.com"),
+            BiliUposInfo("hw", "hw (Huawei Cloud)", "upos-sz-mirrorhw.bilivideo.com"),
+            BiliUposInfo("akamai", "akamai (Akamai Overseas)", "upos-hz-mirrorakam.akamaized.net"),
+            BiliUposInfo("aliov", "aliov (Alibaba Overseas)", "upos-sz-mirroraliov.bilivideo.com"),
+            BiliUposInfo("cosov", "cosov (Tencent Overseas)", "upos-sz-mirrorcosov.bilivideo.com"),
+            BiliUposInfo("tf_hw", "tf_hw (Huawei)", "upos-tf-all-hw.bilivideo.com"),
+            BiliUposInfo("tf_tx", "tf_tx (Tencent)", "upos-tf-all-tx.bilivideo.com"),
         )
 
         /** 按 name 反查。设置里存的是 name，取 host 时需要先翻译一次 */

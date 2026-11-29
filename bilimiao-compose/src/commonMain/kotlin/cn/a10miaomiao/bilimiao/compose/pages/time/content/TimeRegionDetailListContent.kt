@@ -91,7 +91,7 @@ private class TimeRegionDetailListContentViewModel(
                     tryAgainTimes++
                     // 只重试5次
                     if (tryAgainTimes > 5) {
-                        GlobalToaster.show("获取不到列表数据")
+                        GlobalToaster.show("Failed to load list data")
                         throw Exception(res.message)
                     }
                     delay(2000L)

@@ -130,7 +130,7 @@ private class UserSeasonDetailViewModel(
             }
         } catch (e: Exception) {
             e.printStackTrace()
-            list.fail.value = "无法连接到御坂网络"
+            list.fail.value = "Unable to connect to network"
         } finally {
             list.loading.value = false
             isRefreshing.value = false
@@ -147,7 +147,7 @@ private class UserSeasonDetailViewModel(
             ).awaitCall().json<ResponseData<ArchiveRelationInfo>>()
             favState.value = if (res.requireData().season_fav) 1 else 0
         } catch (e: Exception) {
-            GlobalToaster.show("获取订阅状态失败")
+            GlobalToaster.show("Failed to get subscription status")
             e.printStackTrace()
         }
     }
@@ -201,7 +201,7 @@ private class UserSeasonDetailViewModel(
     fun addPlayList() {
         val season = seasonInfo.value
         if (season == null) {
-            GlobalToaster.show("数据加载中，请稍后再试")
+            GlobalToaster.show("Loading data, please try again later")
             return
         }
         val currentId = curSection.value?.id
@@ -224,7 +224,7 @@ private class UserSeasonDetailViewModel(
                 .awaitCall()
                 .json<MessageInfo>()
             if (res.isSuccess) {
-                GlobalToaster.show("订阅成功")
+                GlobalToaster.show("Subscribed")
                 favState.value = 1
             } else {
                 GlobalToaster.show(res.message)
@@ -244,7 +244,7 @@ private class UserSeasonDetailViewModel(
                 .awaitCall()
                 .json<MessageInfo>()
             if (res.isSuccess) {
-                GlobalToaster.show("已取消订阅")
+                GlobalToaster.show("Unsubscribed")
                 favState.value = 0
             } else {
                 GlobalToaster.show(res.message)
@@ -299,16 +299,16 @@ internal fun UserSeasonDetailContent(
     val favState by viewModel.favState.collectAsState()
 
     val pageConfigId = PageConfig(
-        title = "合集详情",
+        title = "Collection Details",
         menu = rememberMyMenu(favState) {
             myItem {
                 key = MenuKeys.more
                 iconVector = androidx.compose.material.icons.Icons.Default.MoreVert
-                title = "更多"
+                title = "More"
                 childMenu = myMenu {
                     myItem {
                         key = MenuKeys.playList
-                        title = "设置为播放列表"
+                        title = "Set as Playlist"
                     }
                 }
             }
@@ -316,13 +316,13 @@ internal fun UserSeasonDetailContent(
                 myItem {
                     key = -MenuKeys.follow
                     iconVector = androidx.compose.material.icons.Icons.Default.Favorite
-                    title = "已订阅"
+                    title = "Subscribed"
                 }
             } else if (favState == 0){
                 myItem {
                     key = MenuKeys.follow
                     iconVector = androidx.compose.material.icons.Icons.Outlined.FavoriteBorder
-                    title = "订阅"
+                    title = "Subscribe"
                 }
             }
         },
@@ -375,7 +375,7 @@ internal fun UserSeasonDetailContent(
             },
             action = {
                 Text(
-                    text = "自动连播",
+                    text = "Auto-play",
                     style = MaterialTheme.typography.labelMedium,
                 )
                 Switch(

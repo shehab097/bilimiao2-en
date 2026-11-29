@@ -32,11 +32,11 @@ val fullscreenModeMenuOrder: List<FullscreenMode> = listOf(
  * 对照旧版 `player_full_mode` 菜单项与设置页的文案，两处必须一致。
  */
 fun fullscreenModeLabel(mode: FullscreenMode): String = when (mode) {
-    FullscreenMode.AUTO -> "跟随视频"
-    FullscreenMode.UNSPECIFIED -> "跟随系统"
-    FullscreenMode.SENSOR_LANDSCAPE -> "横向全屏(自动)"
-    FullscreenMode.LANDSCAPE -> "横向全屏(固定方向1)"
-    FullscreenMode.REVERSE_LANDSCAPE -> "横向全屏(固定方向2)"
+    FullscreenMode.AUTO -> "Follow video"
+    FullscreenMode.UNSPECIFIED -> "Follow system"
+    FullscreenMode.SENSOR_LANDSCAPE -> "Landscape (Auto)"
+    FullscreenMode.LANDSCAPE -> "Landscape (Fixed 1)"
+    FullscreenMode.REVERSE_LANDSCAPE -> "Landscape (Fixed 2)"
 }
 
 /**
@@ -51,8 +51,8 @@ val desktopFullscreenModeOrder: List<DesktopFullscreenMode> = listOf(
 
 /** 桌面端「全屏播放方式」的显示文案 */
 fun desktopFullscreenModeLabel(mode: DesktopFullscreenMode): String = when (mode) {
-    DesktopFullscreenMode.SCREEN -> "铺满屏幕"
-    DesktopFullscreenMode.WINDOW -> "铺满窗口"
+    DesktopFullscreenMode.SCREEN -> "Fill screen"
+    DesktopFullscreenMode.WINDOW -> "Fill window"
 }
 
 /**

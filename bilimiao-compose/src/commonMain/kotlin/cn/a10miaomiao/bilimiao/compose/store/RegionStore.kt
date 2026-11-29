@@ -60,7 +60,7 @@ class RegionStore(override val di: DI) :
             }
         } catch (e: Exception) {
             e.printStackTrace()
-            GlobalToaster.show("读取分区列表遇到错误")
+            GlobalToaster.show("Failed to load categories")
         }
         if (!isBestRegion && System.currentTimeMillis() - networkTime > 3600000) {
             getRegionsByNetwork()

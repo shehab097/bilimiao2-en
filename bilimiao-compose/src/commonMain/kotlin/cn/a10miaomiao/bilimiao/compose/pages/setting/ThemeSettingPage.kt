@@ -60,29 +60,29 @@ private class ThemeSettingPageViewModel(
     private val pageNavigation by instance<PageNavigation>()
 
     val darkModeList = listOf(
-        0 to "跟随系统",
-        1 to "关闭",
-        2 to "打开"
+        0 to "Follow system",
+        1 to "Off",
+        2 to "On"
     )
     val darkModeListSize get() = darkModeList.size
 
     val appBarTypeList = listOf(
-        0 to "主题颜色",
-        1 to "纯色",
+        0 to "Theme color",
+        1 to "Solid color",
     )
     val appBarTypeListSize get() = appBarTypeList.size
     val materialYouColor get() = getMaterialYouColor()
 
     private val defaultColorList = listOf<Pair<Long, String>>(
-        0xFFFB7299 to "少女粉",
-        0xFF2196F3 to "胖次蓝",
-        0xFFFDD835 to "咸蛋黄",
-        0xFFFF9800 to "猫猫橙",
-        0xFF673AB7 to "元气紫",
-        0xFF4CAF50 to "早苗绿",
-        0xFFF44336 to "麻衣红",
-        0xFF39C5BB to "初音绿",
-        0xFF66CCFF to "天依蓝",
+        0xFFFB7299 to "Bili Pink",
+        0xFF2196F3 to "Sky Blue",
+        0xFFFDD835 to "Egg Yolk",
+        0xFFFF9800 to "Miao Orange",
+        0xFF673AB7 to "Vibrant Purple",
+        0xFF4CAF50 to "Sanae Green",
+        0xFFF44336 to "Mai Red",
+        0xFF39C5BB to "Miku Teal",
+        0xFF66CCFF to "Tianyi Blue",
     )
 
     /** Material You 仅 Android 12+ 支持，其余平台不展示该选项 */
@@ -130,7 +130,7 @@ private fun ThemeSettingPageContent(
     viewModel: ThemeSettingPageViewModel
 ) {
     PageConfig(
-        title = "主题设置"
+        title = "Theme Settings"
     )
     val windowInsets = localContentInsets()
     val themeState by viewModel.themeState.collectAsState()
@@ -146,7 +146,7 @@ private fun ThemeSettingPageContent(
                 )
             ) {
                 Text(
-                    text = "深色模式",
+                    text = "Dark Mode",
                     color = MaterialTheme.colorScheme.onBackground,
                     style = MaterialTheme.typography.labelLarge,
                     modifier = Modifier.padding(
@@ -183,7 +183,7 @@ private fun ThemeSettingPageContent(
                 )
             ) {
                 Text(
-                    text = "应用操作栏风格",
+                    text = "App Bar Style",
                     color = MaterialTheme.colorScheme.onBackground,
                     style = MaterialTheme.typography.labelLarge,
                     modifier = Modifier.padding(
@@ -220,7 +220,7 @@ private fun ThemeSettingPageContent(
                 )
             ) {
                 Text(
-                    text = "主题颜色",
+                    text = "Theme Color",
                     color = MaterialTheme.colorScheme.onBackground,
                     style = MaterialTheme.typography.labelLarge,
                     modifier = Modifier.padding(

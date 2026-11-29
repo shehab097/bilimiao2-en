@@ -137,7 +137,7 @@ internal fun KeyValueInput(
         ) {
             Icon(
                 imageVector = Icons.Filled.RemoveCircleOutline,
-                contentDescription = "移除",
+                contentDescription = "Remove",
             )
         }
     }
@@ -207,7 +207,7 @@ fun ProxyServerForm(
             value = state.name,
             onValueChange = state::changeName,
             label = {
-                Text(text = "服务器名称")
+                Text(text = "Server name")
             },
             singleLine = true,
         )
@@ -218,7 +218,7 @@ fun ProxyServerForm(
             value = state.host,
             onValueChange = state::changeHost,
             label = {
-                Text(text = "服务器地址")
+                Text(text = "Server address")
             },
             singleLine = true,
         )
@@ -230,7 +230,7 @@ fun ProxyServerForm(
                 onCheckedChange = state::changeIsTrust,
             )
             Text(
-                text = "信任该服务器",
+                text = "Trust this server",
                 color = MaterialTheme.colorScheme.onBackground,
             )
         }
@@ -243,7 +243,7 @@ fun ProxyServerForm(
                 onCheckedChange = { state.changeEnableAdvanced(it) },
             )
             Text(
-                text = "高级设置",
+                text = "Advanced settings",
                 color = MaterialTheme.colorScheme.onBackground,
             )
         }
@@ -252,9 +252,9 @@ fun ProxyServerForm(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 5.dp),
-                title = "请求参数",
+                title = "Query parameters",
                 buttonContent = {
-                    Text(text = "增加参数")
+                    Text(text = "Add parameter")
                 },
                 onButtonClick = {
                     state.queryArgStates.add(KeyValueInputStateCarrier())
@@ -265,8 +265,8 @@ fun ProxyServerForm(
                         state = stateCarrier.rememberKeyValueInputState(),
                         modifier = Modifier.padding(bottom = 5.dp),
                         infixSymbol = "=",
-                        keyPlaceholder = { Text(text = "参数名") },
-                        valuePlaceholder = { Text(text = "参数值") },
+                        keyPlaceholder = { Text(text = "Key") },
+                        valuePlaceholder = { Text(text = "Value") },
                         onRemoveClick = {
                             state.queryArgStates.removeAt(index)
                         }
@@ -277,9 +277,9 @@ fun ProxyServerForm(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 5.dp),
-                title = "请求头",
+                title = "Request headers",
                 buttonContent = {
-                    Text(text = "增加请求头")
+                    Text(text = "Add header")
                 },
                 onButtonClick = {
                     state.headerStates.add(KeyValueInputStateCarrier())
@@ -289,8 +289,8 @@ fun ProxyServerForm(
                     KeyValueInput(
                         state = stateCarrier.rememberKeyValueInputState(),
                         modifier = Modifier.padding(bottom = 5.dp),
-                        keyPlaceholder = { Text(text = "名称") },
-                        valuePlaceholder = { Text(text = "值") },
+                        keyPlaceholder = { Text(text = "Name") },
+                        valuePlaceholder = { Text(text = "Value") },
                         onRemoveClick = {
                             state.headerStates.removeAt(index)
                         }
@@ -299,11 +299,11 @@ fun ProxyServerForm(
             }
         }
         Text(
-            text = """注意事项：
-1、服务器名称任意填写，如：猫猫的服务器、鼠鼠的服务器。
-2、服务器地址即服务器域名，如：10miaomiao.cn、fuck.bilibili.com。
-3、勾选"信任该服务器"则会提交登录信息(token)至该服务器，请确认服务器安全后再勾选。
-4、勾选"信任该服务器"后,如发现帐号有异常行为,请立即修改密码，并取消信任或删除该服务器。""",
+            text = """Notes:
+1. Server name can be anything, e.g., My Proxy, Backup Server.
+2. Server address is the server domain, e.g., 10miaomiao.cn, proxy.example.com.
+3. Checking "Trust this server" will send your login token to this server. Only enable it if you trust the server.
+4. If you notice any unusual account activity after trusting a server, change your password immediately and untrust or delete the server.""",
             modifier = Modifier.padding(vertical = 5.dp),
             color = MaterialTheme.colorScheme.onBackground,
         )

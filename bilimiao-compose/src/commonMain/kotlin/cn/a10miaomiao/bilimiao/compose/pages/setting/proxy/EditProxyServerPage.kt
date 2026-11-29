@@ -63,11 +63,11 @@ internal class EditProxyServerPageViewModel(
         formState: ProxyServerFormState
     ) {
         if (formState.name.isBlank()) {
-            GlobalToaster.show("请填写服务器名称")
+            GlobalToaster.show("Please enter a server name")
             return
         }
         if (formState.host.isBlank()) {
-            GlobalToaster.show("请填写服务器地址")
+            GlobalToaster.show("Please enter a server address")
             return
         }
         proxyRepository.saveServer(
@@ -93,7 +93,7 @@ internal class EditProxyServerPageViewModel(
             ),
             index,
         )
-        GlobalToaster.show("修改成功")
+        GlobalToaster.show("Saved successfully")
         pageNavigation.popBackStack()
     }
 
@@ -102,7 +102,7 @@ internal class EditProxyServerPageViewModel(
             null,
             index,
         )
-        GlobalToaster.show("删除成功")
+        GlobalToaster.show("Deleted successfully")
         pageNavigation.popBackStack()
     }
 }
@@ -113,7 +113,7 @@ internal fun EditProxyServerPageContent(
     viewModel: EditProxyServerPageViewModel,
 ) {
     PageConfig(
-        title = "编辑代理服务器"
+        title = "Edit Proxy Server"
     )
 
     val windowInsets = localContentInsets()
@@ -160,7 +160,7 @@ internal fun EditProxyServerPageContent(
                 containerColor = Color.Red
             ),
         ) {
-            Text(text = "删除服务器")
+            Text(text = "Delete Server")
         }
         Button(
             onClick = {
@@ -168,7 +168,7 @@ internal fun EditProxyServerPageContent(
             },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text(text = "保存修改")
+            Text(text = "Save Changes")
         }
     }
 }

@@ -48,7 +48,7 @@ private class FilterUpperListContentModel(
     fun deleteSelected(selectedMap: Map<Long, Int>) {
         val keywordList = selectedMap.keys.toList()
         if (keywordList.isEmpty()) {
-            GlobalToaster.show("未选择指定UP主")
+            GlobalToaster.show("No uploaders selected")
         }
         filterStore.deleteUpper(keywordList)
     }
@@ -95,7 +95,7 @@ internal fun FilterUpperListContent() {
                     TextButton(onClick = {
                         selectedMap.clear()
                     }) {
-                        Text(text = "取消全选")
+                        Text(text = "Deselect All")
                     }
                 } else {
                     TextButton(
@@ -106,7 +106,7 @@ internal fun FilterUpperListContent() {
                         },
                         enabled = filterUpperList.size > 0
                     ) {
-                        Text(text = "全选")
+                        Text(text = "Select All")
                     }
                 }
 
@@ -120,7 +120,7 @@ internal fun FilterUpperListContent() {
                     ),
                     enabled = selectedMap.size > 0
                 ) {
-                    Text(text = "删除选中")
+                    Text(text = "Delete Selected")
                 }
             }
 
@@ -162,7 +162,7 @@ internal fun FilterUpperListContent() {
                             contentAlignment = Alignment.Center,
                         ) {
                                Text(
-                                   text = "空空如也\n似乎没有讨厌的人\n在UP主详情页更多菜单添加",
+                                   text = "Nothing here\nNo blocked uploaders yet\nAdd from the More menu on an uploader's profile",
                                    color = MaterialTheme.colorScheme.outline,
                                    textAlign = TextAlign.Center,
                                )

@@ -142,7 +142,7 @@ private fun UserLikeArchivePageContent(
     viewModel: UserLikeArchivePageViewModel
 ) {
     PageConfig(
-        title = "最近点赞\n的\n视频",
+        title = "Recently Liked\nVideos",
     )
     val windowInsets = localContentInsets()
 

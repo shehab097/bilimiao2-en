@@ -64,7 +64,7 @@ private fun AutoStopTimerPageContent(
     viewModel: AutoStopTimerPageViewModel
 ) {
     PageConfig(
-        title = "定时关闭"
+        title = "Sleep Timer"
     )
 
     val windowInsets = localContentInsets()
@@ -86,7 +86,7 @@ private fun AutoStopTimerPageContent(
 
         // 当前设置标签
         Text(
-            text = "当前设置",
+            text = "Current Setting",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.primary
         )
@@ -118,7 +118,7 @@ private fun AutoStopTimerPageContent(
 
         // 滑块说明
         Text(
-            text = "0 - 60 分钟",
+            text = "0 - 60 min",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 24.dp)
@@ -134,15 +134,15 @@ private fun AutoStopTimerPageContent(
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
             QuickDurationButton(
-                text = "关闭",
+                text = "Off",
                 onClick = { viewModel.setAutoStopDuration(0) }
             )
             QuickDurationButton(
-                text = "15分钟",
+                text = "15 min",
                 onClick = { viewModel.setAutoStopDuration(15 * 60) }
             )
             QuickDurationButton(
-                text = "30分钟",
+                text = "30 min",
                 onClick = { viewModel.setAutoStopDuration(30 * 60) }
             )
         }
@@ -156,11 +156,11 @@ private fun AutoStopTimerPageContent(
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
             QuickDurationButton(
-                text = "45分钟",
+                text = "45 min",
                 onClick = { viewModel.setAutoStopDuration(45 * 60) }
             )
             QuickDurationButton(
-                text = "1小时",
+                text = "1 hr",
                 onClick = { viewModel.setAutoStopDuration(60 * 60) }
             )
         }
@@ -169,7 +169,7 @@ private fun AutoStopTimerPageContent(
 
         // 提示文字
         Text(
-            text = "定时关闭会在视频播放达到指定时长后自动暂停",
+            text = "Playback will automatically pause after the specified duration",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 24.dp)
@@ -192,16 +192,16 @@ private fun QuickDurationButton(
 
 private fun formatDuration(seconds: Int): String {
     return if (seconds == 0) {
-        "已关闭"
+        "Off"
     } else {
         val minute = seconds / 60
         val second = seconds % 60
         if (minute == 0) {
-            "${second}秒"
+            "${second}s"
         } else if (second == 0) {
-            "${minute}分钟"
+            "${minute} min"
         } else {
-            "${minute}分${second}秒"
+            "${minute}m ${second}s"
         }
     }
 }

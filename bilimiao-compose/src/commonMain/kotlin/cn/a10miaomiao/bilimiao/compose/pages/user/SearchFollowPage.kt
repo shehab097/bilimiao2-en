@@ -136,7 +136,7 @@ private fun SearchFollowPageContent(
     viewModel: SearchFollowPageViewModel
 ) {
     PageConfig(
-        title = "搜索我的关注"
+        title = "Search Following"
     )
     val windowInsets = localContentInsets()
 
@@ -158,7 +158,7 @@ private fun SearchFollowPageContent(
             modifier = Modifier.height(40.dp)
                 .fillMaxWidth(),
             placeholder = {
-                Text("搜索我的关注")
+                Text("Search following")
             }
         )
         Box(

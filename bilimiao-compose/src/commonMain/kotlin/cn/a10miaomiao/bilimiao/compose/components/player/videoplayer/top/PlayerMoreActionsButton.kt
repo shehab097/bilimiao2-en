@@ -94,7 +94,7 @@ fun PlayerMoreActionsButton(
                 expanded = true
             },
         ) {
-            Icon(Icons.Rounded.MoreVert, "更多")
+            Icon(Icons.Rounded.MoreVert, "More")
         }
         DropdownMenu(
             expanded = expanded,
@@ -114,7 +114,7 @@ fun PlayerMoreActionsButton(
                                 )
                                 Icon(
                                     Icons.Rounded.ChevronRight,
-                                    "展开",
+                                    "Expand",
                                     Modifier.size(18.dp),
                                 )
                             }
@@ -123,7 +123,7 @@ fun PlayerMoreActionsButton(
                     )
                 }
                 DropdownMenuItem(
-                    text = { Text("播放设置") },
+                    text = { Text("Playback settings") },
                     leadingIcon = {
                         Icon(Icons.Rounded.Settings, null)
                     },
@@ -133,7 +133,7 @@ fun PlayerMoreActionsButton(
                     },
                 )
                 DropdownMenuItem(
-                    text = { Text("弹幕设置") },
+                    text = { Text("Danmaku settings") },
                     leadingIcon = {
                         Icon(Icons.Rounded.Subtitles, null)
                     },
@@ -147,7 +147,7 @@ fun PlayerMoreActionsButton(
                 DropdownMenuItem(
                     text = { Text(openedSubMenu.title) },
                     leadingIcon = {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, "返回")
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back")
                     },
                     onClick = { openedSubMenuIndex = null },
                 )

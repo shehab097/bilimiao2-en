@@ -159,7 +159,7 @@ private class UserMedialistPageViewModel(
             }
         } catch (e: Exception) {
             e.printStackTrace()
-            list.fail.value = "无法连接到御坂网络"
+            list.fail.value = "Unable to connect to network"
         } finally {
             list.loading.value = false
             isRefreshing.value = false
@@ -220,7 +220,7 @@ private fun UserMedialistPageContent(
     }
 
     PageConfig(
-        title = "合集列表"
+        title = "Collections"
     )
 
     BackHandler(
@@ -316,7 +316,7 @@ private fun UserMedialistListContent(
             },
             title = {
                 Text(
-                    text = "合集和系列",
+                    text = "Collections & Series",
                     style = MaterialTheme.typography.titleMedium,
                 )
             },
@@ -379,7 +379,7 @@ private fun UserMedialistListContent(
                                     color = MaterialTheme.colorScheme.onBackground,
                                 )
                                 Text(
-                                    text = "${item.count}个视频",
+                                    text = "${item.count} videos",
                                     maxLines = 1,
                                     color = MaterialTheme.colorScheme.outline,
                                     overflow = TextOverflow.Ellipsis,

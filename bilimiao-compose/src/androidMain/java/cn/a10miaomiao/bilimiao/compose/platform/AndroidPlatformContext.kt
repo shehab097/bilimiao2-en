@@ -49,7 +49,7 @@ class AndroidPlatformContext(
             type = "text/plain"
             putExtra(Intent.EXTRA_TEXT, text)
         }
-        activity.startActivity(Intent.createChooser(intent, "分享"))
+        activity.startActivity(Intent.createChooser(intent, "Share"))
     }
 
     override fun openCoverImage(aid: String) {

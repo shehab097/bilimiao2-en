@@ -109,8 +109,8 @@ private class ReplyDetailContentViewModel(
     private var _sortOrder = MutableStateFlow(2)
     val sortOrder: StateFlow<Int> get() = _sortOrder
     val sortOrderList = listOf(
-        2 to "按时间",
-        3 to "按热度",
+        2 to "Latest",
+        3 to "Top",
     )
 
     private val _isRefreshing = MutableStateFlow(false)
@@ -208,7 +208,7 @@ private class ReplyDetailContentViewModel(
             }
         } catch (e: Exception) {
             e.printStackTrace()
-            GlobalToaster.show("喵喵被搞坏了:" + e.message ?: e.toString())
+            GlobalToaster.show("Something went wrong: " + e.message ?: e.toString())
         }
     }
 
@@ -216,8 +216,8 @@ private class ReplyDetailContentViewModel(
         reply: ReplyInfo
     ) {
         messageDialog.open(
-            title = "提示",
-            text = "确定要删除这条评论：${reply.content?.message}",
+            title = "Notice",
+            text = "Are you sure you want to delete this comment: ${reply.content?.message}",
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -225,10 +225,10 @@ private class ReplyDetailContentViewModel(
                         requestDeleteReply(reply)
                     },
                 ) {
-                    Text("确定")
+                    Text("Confirm")
                 }
             },
-            closeText = "取消",
+            closeText = "Cancel",
             showClose = true,
         )
     }
@@ -238,7 +238,7 @@ private class ReplyDetailContentViewModel(
     ) = viewModelScope.launch(Dispatchers.IO) {
         try {
             withContext(Dispatchers.Main) {
-                messageDialog.loading("正在删除")
+                messageDialog.loading("Deleting...")
             }
             val res = BiliApiService.commentApi
                 .del(
@@ -250,7 +250,7 @@ private class ReplyDetailContentViewModel(
                 .json<MessageInfo>()
             if (res.isSuccess) {
                 withContext(Dispatchers.Main) {
-                    GlobalToaster.show("删除成功")
+                    GlobalToaster.show("Deleted")
                     messageDialog.close()
                     if (currentReply.id == reply.id) {
                         onDeletedReply(reply)
@@ -275,7 +275,7 @@ private class ReplyDetailContentViewModel(
             e.printStackTrace()
             withContext(Dispatchers.Main) {
                 messageDialog.alert(
-                    title = "喵喵被搞坏了",
+                    title = "Something went wrong",
                     text = e.message ?: e.toString()
                 )
             }
@@ -374,20 +374,20 @@ fun ReplyDetailContent(
         val memberId = reply.member?.mid
         val configId = PageConfig(
             title = if (memberName.isNullOrBlank())
-                "评论详情"
+                "Comment Details"
             else
-                "${memberName}\n的\n评论",
+                "${memberName}'s\nComment",
             menu = rememberMyMenu(sortOrder) {
                 myItem {
                     key = MenuKeys.send
                     iconVector = androidx.compose.material.icons.Icons.AutoMirrored.Filled.Send
-                    title = "回复评论"
+                    title = "Reply"
                 }
                 if (userStore.isSelf(memberId?.toString() ?: "")) {
                     myItem {
                         key = MenuKeys.delete
                         iconVector = androidx.compose.material.icons.Icons.Outlined.Delete
-                        title = "删除评论"
+                        title = "Delete"
                     }
                 }
                 myItem {
@@ -395,7 +395,7 @@ fun ReplyDetailContent(
                     iconVector = androidx.compose.material.icons.Icons.AutoMirrored.Filled.Sort
                     title = sortOrderList
                         .find { it.first == sortOrder }
-                        ?.second ?: "排序"
+                        ?.second ?: "Sort"
                     childMenu = myMenu {
                         checkable = true
                         checkedKey = sortOrder
@@ -442,7 +442,7 @@ fun ReplyDetailContent(
             },
             title = {
                 Text(
-                    text = "评论详情",
+                    text = "Comment Details",
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onBackground,
                 )
@@ -455,7 +455,7 @@ fun ReplyDetailContent(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.Comment,
                             tint = MaterialTheme.colorScheme.onBackground,
-                            contentDescription = "回复评论",
+                            contentDescription = "Reply",
                         )
                     }
                     val expanded = remember {
@@ -470,7 +470,7 @@ fun ReplyDetailContent(
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.Sort,
                                 tint = MaterialTheme.colorScheme.onBackground,
-                                contentDescription = "列表排序",
+                                contentDescription = "Sort",
                             )
                         }
                         DropdownMenu(
@@ -549,7 +549,7 @@ fun ReplyDetailContent(
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(
-                            text = "${reply.count}条回复",
+                            text = "${reply.count} Replies",
                             style = MaterialTheme.typography.titleSmall,
                             color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.padding(

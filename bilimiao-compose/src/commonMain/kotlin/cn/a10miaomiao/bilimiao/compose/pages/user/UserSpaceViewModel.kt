@@ -104,7 +104,7 @@ class UserSpaceViewModel(
             }
         } catch (e: Exception) {
             _fail.value = e
-            GlobalToaster.show("网络错误")
+            GlobalToaster.show("Network error")
             e.printStackTrace()
         } finally {
             _loading.value = false
@@ -119,7 +119,7 @@ class UserSpaceViewModel(
     fun filterUpperAdd () {
         val info = detailData.value
         if (info == null) {
-            GlobalToaster.show("请等待信息加载完成")
+            GlobalToaster.show("Please wait for info to finish loading")
         } else {
             filterStore.addUpper(
                 info.card.mid.toLong(),
@@ -143,15 +143,15 @@ class UserSpaceViewModel(
             if (res.code == 0) {
                 _isFollow.value = mode == 1
                 GlobalToaster.show(if (mode == 1) {
-                    "关注成功"
+                    "Followed"
                 } else {
-                    "已取消关注"
+                    "Unfollowed"
                 })
             } else {
                 GlobalToaster.show(res.message)
             }
         } catch (e: Exception) {
-            GlobalToaster.show("网络错误")
+            GlobalToaster.show("Network error")
             e.printStackTrace()
         }
     }
@@ -172,7 +172,7 @@ class UserSpaceViewModel(
         val detailInfo = detailData.value ?: return
         messageDialog.alert(
             title = detailInfo.card.name,
-            text = "${detailInfo.card.likes.skr_tip}：${detailInfo.card.likes.like_num}"
+            text = "${detailInfo.card.likes.skr_tip}: ${detailInfo.card.likes.like_num}"
         )
     }
 
@@ -227,7 +227,7 @@ class UserSpaceViewModel(
             4 -> {
                 val text = getUserSpaceUrl()
                 copyToClipboard(text)
-                GlobalToaster.show("已复制：$text")
+                GlobalToaster.show("Copied: $text")
             }
             // 分享
             5 -> {

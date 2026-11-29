@@ -46,7 +46,7 @@ private class TestPageViewModel(
             return if (info != null) {
                 info.name + "(${info.mid})"
             } else {
-                "未登录"
+                "Not logged in"
             }
         }
 
@@ -87,14 +87,14 @@ private fun TestPageContent(
 
     val scrollState = rememberScrollState()
 
-    PageConfig(title = "测试页面")
+    PageConfig(title = "Test Page")
     Column(
         modifier = Modifier
             .verticalScroll(scrollState)
             .padding(windowInsets.toPaddingValues())
     ) {
         Text(
-            text = "当前主题配色参考：",
+            text = "Current theme color palette:",
             Modifier.padding(10.dp)
         )
         ColorBox("primary", MaterialTheme.colorScheme.primary)
@@ -126,22 +126,22 @@ private fun TestPageContent(
             mutableStateOf(false)
         }
         Text(
-            text = "当前登录信息(重要信息，请勿泄露给他人)：",
+            text = "Current login info (sensitive, do not share with others):",
             Modifier.padding(10.dp)
         )
         Button(onClick = {
             showLoginInfo.value = !showLoginInfo.value
         }) {
             if (showLoginInfo.value) {
-                Text(text = "隐藏")
+                Text(text = "Hide")
             } else {
-                Text(text = "显示")
+                Text(text = "Show")
             }
         }
         if (showLoginInfo.value) {
             Row {
                 Text(
-                    text = "登录用户：",
+                    text = "Logged-in User:",
                     Modifier.width(120.dp)
                 )
                 Text(
@@ -152,7 +152,7 @@ private fun TestPageContent(
             }
             Row {
                 Text(
-                    text = "Buvid：",
+                    text = "Buvid:",
                     Modifier.width(120.dp)
                 )
                 Text(
@@ -163,7 +163,7 @@ private fun TestPageContent(
             }
             Row {
                 Text(
-                    text = "LoginInfo：",
+                    text = "LoginInfo:",
                     Modifier.width(120.dp)
                 )
                 Text(
@@ -175,7 +175,7 @@ private fun TestPageContent(
 
             Row {
                 Text(
-                    text = "Cookie：",
+                    text = "Cookie:",
                     Modifier.width(120.dp)
                 )
                 Text(

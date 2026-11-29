@@ -44,44 +44,44 @@ class CurrentDownloadInfoTest {
             CurrentDownloadInfo.STATUS_FAIL_DANMAKU,
             CurrentDownloadInfo.STATUS_FAIL_PLAYURL,
         )
-        assertEquals(values.size, values.toSet().size, "状态值不得重复: $values")
+        assertEquals(values.size, values.toSet().size, "Status values must be distinct: $values")
     }
 
     @Test
     fun getPlayUrlDoesNotShowAsDownloadingAudio() {
         assertEquals(
-            "获取播放地址",
+            "Fetching Play URL",
             info(CurrentDownloadInfo.STATUS_GET_PLAYURL).statusText,
         )
         assertEquals(
-            "正在下载音频",
+            "Downloading Audio",
             info(CurrentDownloadInfo.STATUS_AUDIO_DOWNLOADING).statusText,
         )
     }
 
     @Test
     fun statusTextMapping() {
-        assertEquals("等待中", info(CurrentDownloadInfo.STATUS_WAIT).statusText)
-        assertEquals("获取弹幕", info(CurrentDownloadInfo.STATUS_GET_DANMAKU).statusText)
-        assertEquals("下载完成", info(CurrentDownloadInfo.STATUS_COMPLETED).statusText)
-        assertEquals("暂停中", info(CurrentDownloadInfo.STATUS_PAUSE).statusText)
-        assertEquals("下载失败", info(CurrentDownloadInfo.STATUS_FAIL_DOWNLOAD).statusText)
-        assertEquals("获取弹幕失败", info(CurrentDownloadInfo.STATUS_FAIL_DANMAKU).statusText)
-        assertEquals("获取播放地址失败", info(CurrentDownloadInfo.STATUS_FAIL_PLAYURL).statusText)
+        assertEquals("Waiting", info(CurrentDownloadInfo.STATUS_WAIT).statusText)
+        assertEquals("Fetching Danmaku", info(CurrentDownloadInfo.STATUS_GET_DANMAKU).statusText)
+        assertEquals("Download Complete", info(CurrentDownloadInfo.STATUS_COMPLETED).statusText)
+        assertEquals("Paused", info(CurrentDownloadInfo.STATUS_PAUSE).statusText)
+        assertEquals("Download Failed", info(CurrentDownloadInfo.STATUS_FAIL_DOWNLOAD).statusText)
+        assertEquals("Failed to Fetch Danmaku", info(CurrentDownloadInfo.STATUS_FAIL_DANMAKU).statusText)
+        assertEquals("Failed to Fetch Play URL", info(CurrentDownloadInfo.STATUS_FAIL_PLAYURL).statusText)
     }
 
     @Test
     fun downloadingTextShowsRoundedPercent() {
         assertEquals(
-            "正在下载 50.00%",
+            "Downloading 50.00%",
             info(CurrentDownloadInfo.STATUS_DOWNLOADING, progress = 50L, size = 100L).statusText,
         )
         assertEquals(
-            "正在下载 0.00%",
+            "Downloading 0.00%",
             info(CurrentDownloadInfo.STATUS_DOWNLOADING).statusText,
         )
         assertEquals(
-            "正在下载 33.33%",
+            "Downloading 33.33%",
             info(CurrentDownloadInfo.STATUS_DOWNLOADING, progress = 1L, size = 3L).statusText,
         )
     }

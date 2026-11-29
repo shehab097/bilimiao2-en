@@ -113,7 +113,7 @@ fun VideoPagesBox(
                         ) {
                             if (isCurrentPlay) {
                                 Text(
-                                    text = "正在播放: P${index + 1}",
+                                    text = "Playing: P${index + 1}",
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.primary
                                 )

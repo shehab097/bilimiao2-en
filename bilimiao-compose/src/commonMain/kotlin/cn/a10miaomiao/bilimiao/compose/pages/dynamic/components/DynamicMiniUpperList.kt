@@ -75,7 +75,7 @@ fun DynamicMiniUpperList(
                     )
                     Spacer(modifier = Modifier.size(4.dp))
                     Text(
-                        text = "全部",
+                        text = "All",
                         fontSize = 12.sp,
                         maxLines = 1,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -148,7 +148,7 @@ fun DynamicMiniUpperList(
                         onClick = ::toFollowPage,
                     ) {
                         Text(
-                            text = "更多",
+                            text = "More",
                         )
                         Icon(
                             imageVector = Icons.AutoMirrored.Default.ArrowForward,

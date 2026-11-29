@@ -250,19 +250,19 @@ fun UserSpaceHeader(
                 ) {
                     NumBox(
                         num = NumberUtil.converString(cardData.fans),
-                        title = "粉丝",
+                        title = "Followers",
                         onClick = viewModel::toFans,
                     )
                     VerticalDivider(Modifier.height(20.dp))
                     NumBox(
                         num = NumberUtil.converString(cardData.attention),
-                        title = "关注",
+                        title = "Following",
                         onClick = viewModel::toFollow,
                     )
                     VerticalDivider(Modifier.height(20.dp))
                     NumBox(
                         num = NumberUtil.converString(cardData.likes.like_num),
-                        title = "获赞",
+                        title = "Likes",
                         onClick = viewModel::showLikeInfo,
                     )
                 }
@@ -356,7 +356,7 @@ fun UserSpaceHeader(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text(
-                                    text = "更多合集",
+                                    text = "More Collections",
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )

@@ -67,12 +67,12 @@ class TypeBangumiContentViewModel(
 ) : ViewModel(), DIAware {
     private val pageNavigation by instance<PageNavigation>()
 
-    val typeName = if (type == "cinema") "追剧" else "追番"
+    val typeName = if (type == "cinema") "Shows" else "Anime"
     val statusList = listOf(
-        0 to "全部$typeName",
-        1 to "想看",
-        2 to "在看",
-        3 to "看过",
+        0 to "All $typeName",
+        1 to "Want to Watch",
+        2 to "Watching",
+        3 to "Watched",
     )
     val currentStatus = MutableStateFlow(0)
     val isRefreshing = MutableStateFlow(false)
@@ -178,16 +178,16 @@ class TypeBangumiContentViewModel(
                     it.season_id != item.season_id
                 }
                 if (status == 0) {
-                    GlobalToaster.show("已取消$typeName")
+                    GlobalToaster.show("Unfollowed")
                 } else {
-                    GlobalToaster.show("操作成功")
+                    GlobalToaster.show("Operation succeeded")
                 }
             } else {
                 GlobalToaster.show(res.message)
             }
         } catch (e: Exception) {
             e.printStackTrace()
-            GlobalToaster.show("操作失败：" + (e.message ?: e.toString()))
+            GlobalToaster.show("Operation failed: " + (e.message ?: e.toString()))
         }
 
     }
@@ -205,7 +205,7 @@ fun TypeBangumiContent(
 
     if (isActive) {
         PageConfig(
-            title = "我的${viewModel.typeName}"
+            title = "My ${viewModel.typeName}"
         )
     }
 
@@ -251,17 +251,17 @@ fun TypeBangumiContent(
         val isRefreshing by viewModel.isRefreshing.collectAsState()
         val moreMenu = remember(currentStatus) {
             if (currentStatus == 0) {
-                listOf(0 to "取消${viewModel.typeName}")
+                listOf(0 to "Unfollow")
             } else {
                 listOf(
-                    Pair(0,"取消$${viewModel.typeName}"),
-                    Pair(1, "标记为『想看』").takeIf {
+                    Pair(0, "Unfollow"),
+                    Pair(1, "Mark as Want to Watch").takeIf {
                         currentStatus != 1
                     },
-                    Pair(2, "标记为『在看』").takeIf {
+                    Pair(2, "Mark as Watching").takeIf {
                         currentStatus != 2
                     },
-                    Pair(3, "标记为『看过』").takeIf {
+                    Pair(3, "Mark as Watched").takeIf {
                         currentStatus != 3
                     },
                 )
@@ -333,7 +333,7 @@ fun TypeBangumiContent(
                                             )
                                         )
                                         .padding(vertical = 2.dp, horizontal = 4.dp),
-                                    text = "国产动漫",
+                                    text = "Donghua",
                                     color = Color.White,
                                     style = MaterialTheme.typography.labelSmall,
                                 )

@@ -181,7 +181,7 @@ class DynamicVideoListContentViewModel(
                 pageNavigation.navigate(BangumiDetailPage(id = item.dynamicContent.id))
             }
             else -> {
-                GlobalToaster.show("未知跳转类型")
+                GlobalToaster.show("Unknown link type")
             }
         }
     }

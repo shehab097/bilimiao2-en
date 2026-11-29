@@ -164,18 +164,18 @@ internal fun LikeMessageContent() {
                     }
                     val business = item.item.business
                     val (nickname, actionText) = when(item.users.size) {
-                        0 -> Pair("", "零人赞了我的${business}")
+                        0 -> Pair("", "0 people liked your ${business}")
                         1 ->  Pair(
                             item.users[0].nickname,
-                            "赞了我的${business}"
+                            "liked your ${business}"
                         )
                         2 ->  Pair(
-                            "${item.users[0].nickname}、${item.users[1].nickname}",
-                            "赞了我的${business}"
+                            "${item.users[0].nickname}, ${item.users[1].nickname}",
+                            "liked your ${business}"
                         )
                         else -> Pair(
-                            "${item.users[0].nickname}、${item.users[1].nickname}",
-                            "等总计${item.counts}人赞了我的${business}"
+                            "${item.users[0].nickname}, ${item.users[1].nickname}",
+                            "and others (${item.counts} total) liked your ${business}"
                         )
                     }
                     MessageItemBox(

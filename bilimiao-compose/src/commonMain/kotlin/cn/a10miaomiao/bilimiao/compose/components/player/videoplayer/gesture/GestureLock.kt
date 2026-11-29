@@ -61,9 +61,9 @@ fun GestureLock(
             }
             CompositionLocalProvider(LocalContentColor provides color) {
                 if (isLocked) {
-                    Icon(Icons.Outlined.Lock, contentDescription = "解锁屏幕")
+                    Icon(Icons.Outlined.Lock, contentDescription = "Unlock screen")
                 } else {
-                    Icon(Icons.Outlined.LockOpen, contentDescription = "锁定屏幕")
+                    Icon(Icons.Outlined.LockOpen, contentDescription = "Lock screen")
                 }
             }
         }

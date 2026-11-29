@@ -83,8 +83,8 @@ private class UserFollowPageViewModel(
 
     val orderType = MutableStateFlow("attention")
     val orderTypeToNameMap = mapOf(
-        "attention" to "最常访问",
-        "" to "关注顺序",
+        "attention" to "Most Visited",
+        "" to "Recently Followed",
     )
 
     fun changeOrderType(value: String) {
@@ -130,7 +130,7 @@ private class UserFollowPageViewModel(
                 list.fail.value = res.message
             }
         } catch (e: Exception) {
-            list.fail.value = "无法连接到御坂网络"
+            list.fail.value = "Unable to connect to network"
         } finally {
             list.loading.value = false
             isRefreshing.value = false
@@ -156,7 +156,7 @@ private class UserFollowPageViewModel(
         try {
             if (!userStore.isLogin()) {
                 withContext(Dispatchers.Main) {
-                    GlobalToaster.show("请先登录")
+                    GlobalToaster.show("Please log in first")
                 }
                 return@launch
             }
@@ -185,9 +185,9 @@ private class UserFollowPageViewModel(
                 withContext(Dispatchers.Main) {
                     GlobalToaster.show(
                         if (mode == 2) {
-                            "已取消关注"
+                            "Unfollowed"
                         } else {
-                            "关注成功"
+                            "Followed"
                         }
                     )
                 }
@@ -198,7 +198,7 @@ private class UserFollowPageViewModel(
             }
         } catch (e: Exception) {
             withContext(Dispatchers.Main) {
-                GlobalToaster.show("网络错误")
+                GlobalToaster.show("Network error")
             }
             e.printStackTrace()
         }
@@ -228,9 +228,9 @@ private fun UserFollowPageContent(
 
     val pageConfigId = PageConfig(
         title = if (userStore.isSelf(viewModel.mid)) {
-            "我的关注"
+            "My Following"
         } else {
-            "Ta的关注"
+            "Following"
         },
         menu = remember(orderType) {
             myMenu {
@@ -323,12 +323,12 @@ private fun UserFollowPageContent(
                             ) {
                                 if (!isLogin) {
                                     Text(
-                                        text = "未登录",
+                                        text = "Not logged in",
                                         fontSize = 12.sp,
                                     )
                                 } else if (item.isFollowing) {
                                     Text(
-                                        text = "已关注",
+                                        text = "Following",
                                         fontSize = 12.sp,
                                     )
                                 } else {
@@ -338,7 +338,7 @@ private fun UserFollowPageContent(
                                         contentDescription = null,
                                     )
                                     Text(
-                                        text = "关注",
+                                        text = "Follow",
                                         fontSize = 12.sp,
                                     )
                                 }

@@ -7,7 +7,7 @@ class PlayerSourceInfo {
     var duration: Long = 0L
     var header: Map<String, String> = emptyMap()
 
-    val description: String get() = acceptList.find { it.quality == quality }?.description ?: "未知清晰度"
+    val description: String get() = acceptList.find { it.quality == quality }?.description ?: "Unknown quality"
 
     var height = 900 // 默认 16:9
     var width = 1600

@@ -163,7 +163,7 @@ private class H5LoginPageViewModel(
             return true
         }
         if (url.indexOf("bilibili://") == 0) {
-            GlobalToaster.show("不支持打开的链接：$url")
+            GlobalToaster.show("Unsupported link: $url")
             return true
         }
         return false
@@ -184,7 +184,7 @@ private class H5LoginPageViewModel(
                     withContext(Dispatchers.Main) {
                         webViewHandle?.loadUrl(_authUrl)
                         messageDialog.alert(
-                            text = "为获取BiliAPP登录凭证(token)，需模拟一次扫码登录，请在接下来的页面中点击确认登录。( *・ω・)"
+                            text = "To obtain a BiliAPP login token, a QR code login needs to be simulated. Please tap Confirm Login on the next page. ( *・ω・)"
                         )
                     }
                 }
@@ -195,7 +195,7 @@ private class H5LoginPageViewModel(
         } catch (e: Exception) {
             e.printStackTrace()
             messageDialog.alert(
-                text = "发生错误，请稍后重试：" + (e.message ?: e.toString())
+                text = "An error occurred, please try again later: " + (e.message ?: e.toString())
             )
         } finally {
             loading.value = false
@@ -235,7 +235,7 @@ private class H5LoginPageViewModel(
                 }
                 86038, -3 -> {
                     messageDialog.alert(
-                        text = "二维码已过期，请刷新"
+                        text = "QR code expired, please refresh"
                     )
                 }
                 0 -> {
@@ -247,7 +247,7 @@ private class H5LoginPageViewModel(
                 else -> {
                     // 发生错误
                     messageDialog.alert(
-                        text = "登录失败，请稍后重试：" + res.message
+                        text = "Login failed, please try again later: " + res.message
                     )
                 }
             }
@@ -255,14 +255,14 @@ private class H5LoginPageViewModel(
         } catch (e: Exception) {
             e.printStackTrace()
             messageDialog.alert(
-                text = "登录失败，请稍后重试：" + (e.message ?: e.toString())
+                text = "Login failed, please try again later: " + (e.message ?: e.toString())
             )
         }
     }
 
 
     private suspend fun authInfo() {
-        messageDialog.loading("正在获取用户信息")
+        messageDialog.loading("Fetching user info...")
         try {
             val res = withContext(Dispatchers.IO) {
                 BiliApiService.authApi
@@ -283,7 +283,7 @@ private class H5LoginPageViewModel(
             messageDialog.close()
         } catch (e: Exception) {
             messageDialog.alert(
-                text = "获取用户信息失败，请稍后重试：" + (e.message ?: e.toString())
+                text = "Failed to fetch user info, please try again later: " + (e.message ?: e.toString())
             )
         }
     }

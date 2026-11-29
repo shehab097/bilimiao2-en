@@ -64,7 +64,7 @@ fun ReplyListContent(
                 myItem {
                     key = MenuKeys.send
                     iconVector = androidx.compose.material.icons.Icons.AutoMirrored.Filled.Send
-                    title = "发布评论"
+                    title = "Comment"
                 }
                 val sortOrderList = viewModel.sortOrderList
                 myItem {
@@ -72,7 +72,7 @@ fun ReplyListContent(
                     iconVector = androidx.compose.material.icons.Icons.AutoMirrored.Filled.Sort
                     title = sortOrderList
                         .find { it.first == sortOrder }
-                        ?.second ?: "排序"
+                        ?.second ?: "Sort"
                     childMenu = myMenu {
                         checkable = true
                         checkedKey = sortOrder

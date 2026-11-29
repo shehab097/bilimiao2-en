@@ -90,7 +90,7 @@ fun DynamicPageScaffold(
                                 if (pagerState.pageCount > 1) {
                                     pagerState.animateScrollToPage(1)
                                 } else {
-                                    GlobalToaster.show("请先登录喵")
+                                    GlobalToaster.show("Please log in first")
                                 }
                             }
                         },
@@ -120,8 +120,8 @@ private fun DynamicAllAndVideoWrap(
 
     val scope = rememberCoroutineScope()
     val tabs = listOf(
-        PageTabIds.DynamicAll to "动态",
-        PageTabIds.DynamicVideo to "视频",
+        PageTabIds.DynamicAll to "Feed",
+        PageTabIds.DynamicVideo to "Videos",
     )
     val pagerState = rememberPagerState(pageCount = { tabs.size })
     val emitter = localEmitter()
@@ -179,7 +179,7 @@ private fun DynamicAllAndVideoWrap(
                         .padding(horizontal = 8.dp)
                 ) {
                     Text(
-                        text = "最常访问",
+                        text = "Frequent",
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
                     )

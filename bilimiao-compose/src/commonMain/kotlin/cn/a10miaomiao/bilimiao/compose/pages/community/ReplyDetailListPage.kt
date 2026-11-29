@@ -131,7 +131,7 @@ private class ReplyDetailListPageViewModel(
                 }
             } catch (e: Exception) {
                 e.printStackTrace()
-                GlobalToaster.show("喵喵被搞坏了:" + e.message ?: e.toString())
+                GlobalToaster.show("Something went wrong: " + e.message ?: e.toString())
             }
         }
     }
@@ -158,20 +158,20 @@ private fun ReplyDetailListPageContent(
     val parentId = detailData?.parent ?: 0L
 
     val configId = PageConfig(
-        title = "评论回复详情",
+        title = "Reply Details",
         menu = rememberMyMenu(enterUrl, detailData?.parent) {
             if (enterUrl.isNotEmpty()) {
                 myItem {
                     key = MenuKeys.url
                     iconVector = androidx.compose.material.icons.Icons.Default.Link
-                    title = "评论来源"
+                    title = "Source"
                 }
             }
             if (parentId != 0L) {
                 myItem {
                     key = MenuKeys.parent
                     iconVector = androidx.compose.material.icons.Icons.Default.Link
-                    title = "上级评论"
+                    title = "Parent"
                 }
             }
         }

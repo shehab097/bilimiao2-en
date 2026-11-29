@@ -36,7 +36,7 @@ import org.openani.mediamp.features.AspectRatioMode
  */
 enum class PlayerScreenType(val value: Int, val label: String) {
     /** 默认比例：保持视频原始比例适应画面框 */
-    Default(0, "默认比例"),
+    Default(0, "Default"),
 
     /** 16:9：画面框固定为 16:9 并居中，画面拉伸填满 */
     Ratio16x9(1, "16:9"),
@@ -45,10 +45,10 @@ enum class PlayerScreenType(val value: Int, val label: String) {
     Ratio4x3(2, "4:3"),
 
     /** 全屏裁减：保持原始比例填满画面框，超出部分裁掉 */
-    Crop(4, "全屏裁减"),
+    Crop(4, "Crop to fill"),
 
     /** 全屏拉伸：拉伸填满画面框，画面可能变形 */
-    Stretch(-4, "全屏拉伸"),
+    Stretch(-4, "Stretch to fill"),
     ;
 
     /**
@@ -95,7 +95,7 @@ fun PlayerScreenTypeButton(
     var expanded by remember { mutableStateOf(false) }
     Box(modifier) {
         IconButton(onClick = { expanded = true }) {
-            Icon(Icons.Rounded.AspectRatio, "画面比例")
+            Icon(Icons.Rounded.AspectRatio, "Aspect ratio")
         }
         DropdownMenu(
             expanded = expanded,
@@ -118,7 +118,7 @@ fun PlayerScreenTypeButton(
                         {
                             Icon(
                                 Icons.Rounded.Check,
-                                "已选择",
+                                "Selected",
                                 Modifier.size(18.dp),
                             )
                         }

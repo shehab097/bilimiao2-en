@@ -266,7 +266,7 @@ private class HistoryPageViewModel(
 
     fun deleteHistory(kids: Set<Long>) = viewModelScope.launch(Dispatchers.IO) {
         try {
-            messageDialog.loading("操作请求中")
+            messageDialog.loading("Processing...")
             val deleteItems = mutableListOf<CursorItem>()
             val newItems = mutableListOf<HistoryItem>()
             list.data.value.forEach {
@@ -289,11 +289,11 @@ private class HistoryPageViewModel(
                 HistoryGRPC.delete(req)
             }.awaitCall()
             list.data.value = newItems
-            GlobalToaster.show("已删除选中的${deleteItems.size}个记录")
+            GlobalToaster.show("Deleted ${deleteItems.size} selected items")
             clearSelectedItemMap()
         } catch (e: Exception) {
             e.printStackTrace()
-            GlobalToaster.show("删除失败:$e")
+            GlobalToaster.show("Delete failed: $e")
         } finally {
             messageDialog.close()
         }
@@ -301,7 +301,7 @@ private class HistoryPageViewModel(
 
     fun clearHistoryList() = viewModelScope.launch(Dispatchers.IO) {
         try {
-            messageDialog.loading("操作请求中")
+            messageDialog.loading("Processing...")
             val req = bilibili.app.interfaces.v1.ClearReq(
                 business = "archive"
             )
@@ -311,7 +311,7 @@ private class HistoryPageViewModel(
             list.data.value = listOf()
         } catch (e: Exception) {
             e.printStackTrace()
-            GlobalToaster.show("操作失败:$e")
+            GlobalToaster.show("Operation failed: $e")
         } finally {
             messageDialog.close()
         }
@@ -344,7 +344,7 @@ private class HistoryPageViewModel(
                 ))
             }
             else -> {
-                GlobalToaster.show("未知类型:${item.business}")
+                GlobalToaster.show("Unknown type: ${item.business}")
             }
         }
 
@@ -390,7 +390,7 @@ private fun HistoryPageContent(
             MenuKeys.delete -> {
                 val selectedKeys = viewModel.selectedItemMap.keys
                 if (selectedKeys.isEmpty()) {
-                    GlobalToaster.show("未选中任何视频")
+                    GlobalToaster.show("No videos selected")
                 } else {
                     viewModel.deleteHistory(selectedKeys)
                 }
@@ -401,47 +401,47 @@ private fun HistoryPageContent(
         }
     }
     val pageConfigId = PageConfig(
-        title = if (viewModel.keyword.isBlank()) "历史记录"
-            else "搜索历史\n-\n${viewModel.keyword}",
+        title = if (viewModel.keyword.isBlank()) "History"
+            else "Search History\n-\n${viewModel.keyword}",
         menu = rememberMyMenu(enableEditMode.value) {
             if (enableEditMode.value) {
                 myItem {
                     key = MenuKeys.complete
-                    title = "完成编辑"
+                    title = "Done"
                     iconVector = androidx.compose.material.icons.Icons.Default.Check
                 }
                 myItem {
                     key = MenuKeys.delete
-                    title = "删除选中"
+                    title = "Delete Selected"
                     iconVector = androidx.compose.material.icons.Icons.Outlined.Delete
                 }
             } else {
                 myItem {
                     key = MenuKeys.more
-                    title = "更多"
+                    title = "More"
                     iconVector = androidx.compose.material.icons.Icons.Default.MoreVert
                     childMenu = myMenu {
                         myItem {
                             key = MenuKeys.edit
-                            title = "批量管理"
+                            title = "Batch Manage"
                             iconVector = androidx.compose.material.icons.Icons.Default.EditNote
                         }
                         myItem {
                             key = MenuKeys.clear
-                            title = "清空历史记录"
+                            title = "Clear History"
                         }
                     }
                 }
                 myItem {
                     key = MenuKeys.search
                     action = MenuActions.search
-                    title = "搜索"
+                    title = "Search"
                     iconVector = androidx.compose.material.icons.Icons.Default.Search
                 }
             }
         },
         search = SearchConfigInfo(
-            name = "搜索历史记录",
+            name = "Search history",
             keyword = viewModel.keyword,
         )
     )
@@ -535,21 +535,21 @@ private fun HistoryPageContent(
                 showClearTipsDialog.value = false
             },
             title = {
-                Text(text = "提示")
+                Text(text = "Notice")
             },
             text = {
-                Text(text = "确认清空历史记录(⊙ˍ⊙)？")
+                Text(text = "Clear all watch history?")
             },
             confirmButton = {
                 TextButton(onClick = ::clearHistoryList) {
-                    Text(text = "确认")
+                    Text(text = "Confirm")
                 }
             },
             dismissButton = {
                 TextButton(onClick = {
                     showClearTipsDialog.value = false
                 }) {
-                    Text(text = "取消")
+                    Text(text = "Cancel")
                 }
             }
         )
@@ -559,13 +559,13 @@ private fun HistoryPageContent(
 private object LocalDayOfWeekNames {
     val CHINESE_ABBREVIATED: DayOfWeekNames = DayOfWeekNames(
         listOf(
-            "一", "二", "三", "四", "五", "六", "日"
+            "M", "T", "W", "T", "F", "S", "S"
         )
     )
 
     val CHINESE_FULL: DayOfWeekNames = DayOfWeekNames(
         listOf(
-            "星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"
+            "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"
         )
     )
 }
@@ -592,9 +592,8 @@ private fun CalendarRowView(
         ) {
             val formatter = LocalDate.Format {
                 year()
-                chars("年")
+                chars("-")
                 monthNumber()
-                chars("月")
             }
             Text(
                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 2.dp),
@@ -751,7 +750,7 @@ private fun HistoryListView(
                             upperName = item.cardUgc?.name,
                             remark = NumberUtil.converCTime(item.viewAt),
                             duration = if (progressRatio >= 0.95f) {
-                                "已看完"
+                                "Watched"
                             } else if (progressRatio > 0f) {
                                 "${NumberUtil.converDuration(progress)}/${NumberUtil.converDuration(duration)}"
                             } else {

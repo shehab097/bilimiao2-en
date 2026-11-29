@@ -191,7 +191,7 @@ private class WatchLaterPageViewModel(
 
     fun deleteToview(aids: Set<Long>) = viewModelScope.launch(Dispatchers.IO) {
         try {
-            messageDialog.loading("操作请求中")
+            messageDialog.loading("Processing...")
             val deleteItems = mutableListOf<ToViewItemInfo>()
             val newItems = mutableListOf<ToViewItemInfo>()
             list.data.value.forEach {
@@ -207,7 +207,7 @@ private class WatchLaterPageViewModel(
                 .json<MessageInfo>()
             if (res.code == 0) {
                 list.data.value = newItems
-                GlobalToaster.show("已移除选中的${deleteItems.size}个视频")
+                GlobalToaster.show("Removed ${deleteItems.size} selected videos")
                 _selectedItemMap.clear()
                 updateUserLibrary()
             } else {
@@ -215,7 +215,7 @@ private class WatchLaterPageViewModel(
             }
         } catch (e: Exception) {
             e.printStackTrace()
-            GlobalToaster.show("失败:$e")
+            GlobalToaster.show("Failed: $e")
         } finally {
             messageDialog.close()
         }
@@ -223,20 +223,20 @@ private class WatchLaterPageViewModel(
 
     fun cleanViewed() = viewModelScope.launch(Dispatchers.IO) {
         try {
-            messageDialog.loading("操作请求中")
+            messageDialog.loading("Processing...")
             val res = BiliApiService.userApi
                 .videoToviewClean(2)
                 .awaitCall()
                 .json<MessageInfo>()
             if (res.code == 0) {
                 refreshList()
-                GlobalToaster.show("操作成功")
+                GlobalToaster.show("Operation succeeded")
             } else {
                 GlobalToaster.show(res.message)
             }
         } catch (e: Exception) {
             e.printStackTrace()
-            GlobalToaster.show("失败:$e")
+            GlobalToaster.show("Failed: $e")
         } finally {
             messageDialog.close()
         }
@@ -244,20 +244,20 @@ private class WatchLaterPageViewModel(
 
     fun cleanExpired() = viewModelScope.launch(Dispatchers.IO) {
         try {
-            messageDialog.loading("操作请求中")
+            messageDialog.loading("Processing...")
             val res = BiliApiService.userApi
                 .videoToviewClean(1)
                 .awaitCall()
                 .json<MessageInfo>()
             if (res.code == 0) {
                 refreshList()
-                GlobalToaster.show("操作成功")
+                GlobalToaster.show("Operation succeeded")
             } else {
                 GlobalToaster.show(res.message)
             }
         } catch (e: Exception) {
             e.printStackTrace()
-            GlobalToaster.show("失败:$e")
+            GlobalToaster.show("Failed: $e")
         } finally {
             messageDialog.close()
         }
@@ -367,7 +367,7 @@ private fun WatchLaterPageContent(
             MenuKeys.delete -> {
                 val selectedKeys = viewModel.selectedItemMap.keys
                 if (selectedKeys.isEmpty()) {
-                    GlobalToaster.show("未选中任何视频")
+                    GlobalToaster.show("No videos selected")
                 } else {
                     viewModel.deleteToview(selectedKeys)
                 }
@@ -379,57 +379,57 @@ private fun WatchLaterPageContent(
     }
 
     val pageConfigId = PageConfig(
-        title = "稍后再看",
+        title = "Watch Later",
         menu = rememberMyMenu(enableEditMode.value, viewModel.listAsc) {
             if (enableEditMode.value) {
                 myItem {
                     key = MenuKeys.complete
-                    title = "完成编辑"
+                    title = "Done"
                     iconVector = androidx.compose.material.icons.Icons.Default.Check
                 }
                 myItem {
                     key = MenuKeys.delete
-                    title = "移除选中"
+                    title = "Remove Selected"
                     iconVector = androidx.compose.material.icons.Icons.Outlined.Delete
                 }
             } else {
                 myItem {
                     key = MenuKeys.more
-                    title = "更多"
+                    title = "More"
                     iconVector = androidx.compose.material.icons.Icons.Default.MoreVert
                     childMenu = myMenu {
                         myItem {
                             key = MenuKeys.playList
-                            title = "设置为播放列表"
+                            title = "Set as Playlist"
                         }
                         myItem {
                             key = MenuKeys.edit
-                            title = "批量管理"
+                            title = "Batch Manage"
                         }
                         myItem {
                             key = MenuKeys.clear
-                            title = "清除已观看视频"
+                            title = "Clear Watched Videos"
                         }
                         myItem {
                             key = -MenuKeys.clear
-                            title = "清除已失效视频"
+                            title = "Clear Unavailable Videos"
                         }
                     }
                 }
                 myItem {
                     key = MenuKeys.sort
-                    title = if (viewModel.listAsc) "最早添加" else "最近添加"
+                    title = if (viewModel.listAsc) "Oldest Added" else "Recently Added"
                     iconVector = androidx.compose.material.icons.Icons.AutoMirrored.Filled.Sort
                     childMenu = myMenu {
                         checkable = true
                         checkedKey = if (viewModel.listAsc) 2 else 1
                         myItem {
                             key = 1
-                            title = "最近添加"
+                            title = "Recently Added"
                         }
                         myItem {
                             key = 2
-                            title = "最早添加"
+                            title = "Oldest Added"
                         }
                     }
                 }
@@ -474,7 +474,7 @@ private fun WatchLaterPageContent(
                     viewModel.setListSortField(1)
                 },
                 label = {
-                    Text("全部")
+                    Text("All")
                 }
             )
             FilterChip(
@@ -483,12 +483,12 @@ private fun WatchLaterPageContent(
                     viewModel.setListSortField(10)
                 },
                 label = {
-                    Text("未看完")
+                    Text("Unfinished")
                 }
             )
             Spacer(modifier = Modifier.weight(1f))
             Text(
-                text = "自动连播",
+                text = "Auto-play",
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onBackground,
             )
@@ -552,7 +552,7 @@ private fun WatchLaterPageContent(
                             pic = item.pic,
                             upperName = item.owner.name,
                             duration = if (progressRatio >= 0.95f) {
-                                "已看完"
+                                "Watched"
                             } else if (progressRatio > 0f) {
                                 "${NumberUtil.converDuration(progress)}/${NumberUtil.converDuration(duration)}"
                             } else {
@@ -607,12 +607,12 @@ private fun WatchLaterPageContent(
                 showCleanViewedTipsDialog.value = false
             },
             title = {
-                Text(text = "提示")
+                Text(text = "Notice")
             },
             text = {
                 Column {
-                    Text(text = "确认移除已观看的视频(⊙ˍ⊙)？")
-                    Text(text = "已看完视频即：播放进度达95%")
+                    Text(text = "Remove watched videos?")
+                    Text(text = "Watched videos have reached 95% progress.")
                 }
             },
             confirmButton = {
@@ -620,14 +620,14 @@ private fun WatchLaterPageContent(
                     showCleanViewedTipsDialog.value = false
                     viewModel.cleanViewed()
                 }) {
-                    Text(text = "确认")
+                    Text(text = "Confirm")
                 }
             },
             dismissButton = {
                 TextButton(onClick = {
                     showCleanViewedTipsDialog.value = false
                 }) {
-                    Text(text = "取消")
+                    Text(text = "Cancel")
                 }
             }
         )
@@ -637,24 +637,24 @@ private fun WatchLaterPageContent(
                 showCleanExpiredTipsDialog.value = false
             },
             title = {
-                Text(text = "提示")
+                Text(text = "Notice")
             },
             text = {
-                Text(text = "确认移除已失效的视频(⊙ˍ⊙)？")
+                Text(text = "Remove unavailable videos?")
             },
             confirmButton = {
                 TextButton(onClick = {
                     showCleanExpiredTipsDialog.value = false
                     viewModel.cleanExpired()
                 }) {
-                    Text(text = "确认")
+                    Text(text = "Confirm")
                 }
             },
             dismissButton = {
                 TextButton(onClick = {
                     showCleanExpiredTipsDialog.value = false
                 }) {
-                    Text(text = "取消")
+                    Text(text = "Cancel")
                 }
             }
         )

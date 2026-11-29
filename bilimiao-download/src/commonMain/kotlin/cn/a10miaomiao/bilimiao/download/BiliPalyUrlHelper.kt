@@ -117,7 +117,7 @@ object BiliPalyUrlHelper {
                     url = item.url
                 )
             }
-            val description = res.support_formats.find { item -> res.quality == item.quality }?.new_description ?: "清晰 480P"
+            val description = res.support_formats.find { item -> res.quality == item.quality }?.new_description ?: "Standard 480P"
             val playerCodecConfigList = listOf(
                 BiliDownloadMediaFileInfo.Type1PlayerCodecConfig(
                     player = "IJK_PLAYER",
@@ -234,7 +234,7 @@ object BiliPalyUrlHelper {
                     url = item.url
                 )
             }
-            val description = res.support_formats.find { item -> res.quality == item.quality }?.new_description ?: "清晰 480P"
+            val description = res.support_formats.find { item -> res.quality == item.quality }?.new_description ?: "Standard 480P"
             val playerCodecConfigList = listOf(
                 BiliDownloadMediaFileInfo.Type1PlayerCodecConfig(
                     player = "IJK_PLAYER",

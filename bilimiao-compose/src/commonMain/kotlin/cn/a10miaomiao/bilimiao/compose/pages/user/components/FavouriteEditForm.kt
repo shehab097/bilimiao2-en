@@ -58,20 +58,20 @@ internal fun FavouriteEditForm(
             value = state.title,
             onValueChange = state::changeTitle,
             label = {
-                Text(text = "*名称")
+                Text(text = "*Name")
             },
             placeholder = {
-                Text(text = "收藏夹名称")
+                Text(text = "Folder name")
             }
         )
         TextField(
             value = state.intro,
             onValueChange = state::changeIntro,
             label = {
-                Text(text = "简介")
+                Text(text = "Description")
             },
             placeholder = {
-                Text(text = "收藏夹简介")
+                Text(text = "Folder description")
             }
         )
         Row(
@@ -83,7 +83,7 @@ internal fun FavouriteEditForm(
                     state.changePrivacy(if (checked) 0 else 1)
                 }
             )
-            Text(text = "公开")
+            Text(text = "Public")
         }
     }
 }

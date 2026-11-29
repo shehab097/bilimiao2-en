@@ -82,17 +82,17 @@ private class MyImagePreviewerController(
                     if (!saveImageHandler.invoke(imageUrl, bytes)) {
                         when (val result = saveImageBytes(getImageFileName(imageUrl), bytes)) {
                             is SaveImageResult.Success ->
-                                GlobalToaster.show("已保存至${result.location}，文件名：${result.fileName}")
+                                GlobalToaster.show("Saved to ${result.location}, filename: ${result.fileName}")
                             is SaveImageResult.Failure ->
                                 GlobalToaster.show(result.message)
                         }
                     }
                 } else {
-                    GlobalToaster.show("原图下载失败")
+                    GlobalToaster.show("Failed to download original image")
                 }
             } catch (e: Exception) {
                 e.printStackTrace()
-                GlobalToaster.show("原图下载失败")
+                GlobalToaster.show("Failed to download original image")
             } finally {
                 isDownloading.value = false
             }
@@ -107,13 +107,13 @@ private class MyImagePreviewerController(
                 val fileName = getImageFileName(imageUrl)
                 val bytes = fetchOriginalImageBytes(imageUrl)
                 if (bytes != null && bytes.isNotEmpty() && copyImageToClipboard(fileName, bytes)) {
-                    GlobalToaster.show("图片已复制到剪切板")
+                    GlobalToaster.show("Image copied to clipboard")
                 } else {
-                    GlobalToaster.show("复制图片失败")
+                    GlobalToaster.show("Failed to copy image")
                 }
             } catch (e: Exception) {
                 e.printStackTrace()
-                GlobalToaster.show("复制图片失败")
+                GlobalToaster.show("Failed to copy image")
             } finally {
                 isDownloading.value = false
             }
@@ -123,7 +123,7 @@ private class MyImagePreviewerController(
     fun copyImageUrl() {
         val imageUrl = getCurrentImageUrl()
         platformContext.copyToClipboard(imageUrl)
-        GlobalToaster.show("图片链接已复制到剪切板")
+        GlobalToaster.show("Image URL copied to clipboard")
     }
 
     fun cancelDownloading() {
@@ -188,13 +188,13 @@ fun MyImagePreviewer(
                     ) {
                         CapsuleIconButton(
                             icon = Icons.Default.Download,
-                            contentDescription = "保存图片",
+                            contentDescription = "Save image",
                             onClick = controller::saveImageFile,
                         )
                         Box {
                             CapsuleIconButton(
                                 icon = Icons.Default.MoreVert,
-                                contentDescription = "更多",
+                                contentDescription = "More",
                                 onClick = { showMoreMenu = true },
                             )
                             DropdownMenu(
@@ -202,7 +202,7 @@ fun MyImagePreviewer(
                                 onDismissRequest = { showMoreMenu = false },
                             ) {
                                 DropdownMenuItem(
-                                    text = { Text("复制图片") },
+                                    text = { Text("Copy image") },
                                     onClick = {
                                         showMoreMenu = false
                                         controller.copyImage()
@@ -215,7 +215,7 @@ fun MyImagePreviewer(
                                     },
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("复制图片链接") },
+                                    text = { Text("Copy image URL") },
                                     onClick = {
                                         showMoreMenu = false
                                         controller.copyImageUrl()
@@ -239,11 +239,11 @@ fun MyImagePreviewer(
             onDismissRequest = controller::cancelDownloading,
             confirmButton = {
                 TextButton(onClick = controller::cancelDownloading) {
-                    Text("取消")
+                    Text("Cancel")
                 }
             },
             title = {
-                Text("正在下载图片")
+                Text("Downloading image")
             },
             text = {
                 LinearProgressIndicator()

@@ -51,7 +51,8 @@ private val CalendarAreaHeight =
     CapsulePadding * 2 + SelectorRowHeight + SubRowHeight + CalendarGap +
         CalendarRowHeight * CalendarRowCount
 
-private val WeekTitles = listOf("一", "二", "三", "四", "五", "六", "日")
+private val WeekTitles = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+private val MonthNames = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
 internal enum class TextBoxStatus {
     Enable,
@@ -109,7 +110,7 @@ private fun MonthHintRow(
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text = "选择月份",
+            text = "Select Month",
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -285,7 +286,7 @@ private fun MonthGrid(
                 for (column in 0 until columns) {
                     val value = row * columns + column + 1
                     MonthCell(
-                        text = "${value}月",
+                        text = MonthNames[value - 1],
                         active = value == month,
                         enabled = value in minMonth..maxMonth,
                         modifier = Modifier
@@ -498,7 +499,7 @@ private fun Header(
             // 外层：日期视图切一年、月份视图跨十年
             ArrowButton(
                 imageVector = Icons.Outlined.KeyboardDoubleArrowLeft,
-                contentDescription = if (monthMode) "上十年" else "上一年",
+                contentDescription = if (monthMode) "Previous 10 years" else "Previous year",
                 enabled = !atMinYear,
                 onClick = {
                     if (monthMode) {
@@ -511,7 +512,7 @@ private fun Header(
             // 内层：日期视图切一月、月份视图切一年
             ArrowButton(
                 imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowLeft,
-                contentDescription = if (monthMode) "上一年" else "上一月",
+                contentDescription = if (monthMode) "Previous year" else "Previous month",
                 enabled = if (monthMode) !atMinYear else !atMinMonth,
                 onClick = {
                     if (monthMode) {
@@ -535,9 +536,9 @@ private fun Header(
                 ) {
                     Text(
                         text = if (monthMode) {
-                            "${year.value}年"
+                            "${year.value}"
                         } else {
-                            "${year.value}年 ${month.value}月"
+                            "${MonthNames.getOrElse(month.value - 1) { month.value.toString() }} ${year.value}"
                         },
                         fontSize = 16.sp,
                         color = MaterialTheme.colorScheme.onBackground,
@@ -550,7 +551,7 @@ private fun Header(
                     for (y in minDate.year..maxDate.year) {
                         DropdownMenuItem(
                             text = {
-                                Text(text = "${y}年")
+                                Text(text = "$y")
                             },
                             onClick = {
                                 year.value = y
@@ -564,7 +565,7 @@ private fun Header(
             // 内层：日期视图切一月、月份视图切一年
             ArrowButton(
                 imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowRight,
-                contentDescription = if (monthMode) "下一年" else "下一月",
+                contentDescription = if (monthMode) "Next year" else "Next month",
                 enabled = if (monthMode) !atMaxYear else !atMaxMonth,
                 onClick = {
                     if (monthMode) {
@@ -577,7 +578,7 @@ private fun Header(
             // 外层：日期视图切一年、月份视图跨十年
             ArrowButton(
                 imageVector = Icons.Outlined.KeyboardDoubleArrowRight,
-                contentDescription = if (monthMode) "下十年" else "下一年",
+                contentDescription = if (monthMode) "Next 10 years" else "Next year",
                 enabled = !atMaxYear,
                 onClick = {
                     if (monthMode) {
@@ -760,7 +761,7 @@ internal fun CustomTime(
         }
 
         Text(
-            text = "已选择时间线：${startTime?.getValue("-") ?: "未选择"} 至 ${endTime?.getValue("-") ?: "未选择"}",
+            text = "Selected timeline: ${startTime?.getValue("-") ?: "Not selected"} to ${endTime?.getValue("-") ?: "Not selected"}",
             fontSize = 15.sp,
             color = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.padding(top = 5.dp)

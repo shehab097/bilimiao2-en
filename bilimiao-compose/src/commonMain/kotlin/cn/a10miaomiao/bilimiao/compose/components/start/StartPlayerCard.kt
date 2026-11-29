@@ -107,7 +107,7 @@ fun StartPlayerCard(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,
-                            contentDescription = "关闭播放",
+                            contentDescription = "Close player",
                             modifier = Modifier.size(20.dp),
                         )
                     }
@@ -122,7 +122,7 @@ fun StartPlayerCard(
                         onClick = onLyricClick,
                         label = {
                             Text(
-                                text = "歌词",
+                                text = "Lyrics",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -141,7 +141,7 @@ fun StartPlayerCard(
                             },
                             label = {
                                 Text(
-                                    text = playListState.name ?: "播放列表",
+                                    text = playListState.name ?: "Playlist",
                                     maxLines = 1,
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,

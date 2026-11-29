@@ -125,7 +125,7 @@ private class DynamicDetailPageViewModel(
             _detailData.value = res.item
         } catch (e: Exception) {
             _fail.value = e
-            GlobalToaster.show("网络错误")
+            GlobalToaster.show("Network error")
             e.printStackTrace()
         } finally {
             _loading.value = false
@@ -185,7 +185,7 @@ private fun DynamicDetailPageLoadingContent(
     innerPadding: PaddingValues,
 ) {
     PageConfig(
-        title = "动态详情"
+        title = "Feed Details"
     )
     if (loading) {
         BiliLoadingBox(
@@ -234,8 +234,8 @@ private fun DynamicDetailPageDetailContent(
     MainReplyListPageContent(
         viewModel = replyViewModel,
         pageTitle = origName?.let {
-            "${it}\n的\n动态详情"
-        } ?: "动态详情",
+            "${it}'s\nFeed"
+        } ?: "Feed Details",
         headerContent = {
             item {
                 Column(
@@ -257,8 +257,8 @@ private fun DynamicDetailPageDetailContent(
                             start = 10.dp,
                             end = 10.dp,
                         ),
-                    text = if (moduleStat == null) "全部评论"
-                    else "全部评论(${moduleStat.reply})",
+                    text = if (moduleStat == null) "All Comments"
+                    else "All Comments (${moduleStat.reply})",
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

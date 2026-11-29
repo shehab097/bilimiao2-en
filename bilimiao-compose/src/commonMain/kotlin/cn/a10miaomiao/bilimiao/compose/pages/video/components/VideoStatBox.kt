@@ -49,7 +49,7 @@ fun VideoStatBox(
         VideoStatButton(
             icon = BilimiaoIcons.Common.Bililike,
             text = NumberUtil.converString(stat.like),
-            description = "点赞",
+            description = "Like",
             color = if (reqUser.like == 0) {
                 MaterialTheme.colorScheme.outline
             } else {
@@ -62,7 +62,7 @@ fun VideoStatBox(
         VideoStatButton(
             icon = BilimiaoIcons.Common.Bilicoin,
             text = NumberUtil.converString(stat.coin),
-            description = "投币",
+            description = "Coin",
             color = if (reqUser.coin == 0) {
                 MaterialTheme.colorScheme.outline
             } else {
@@ -78,7 +78,7 @@ fun VideoStatBox(
         VideoStatButton(
             icon = BilimiaoIcons.Common.Bilifavourite,
             text = NumberUtil.converString(stat.fav),
-            description = "收藏",
+            description = "Favorite",
             color = if (reqUser.favorite == 0) {
                 MaterialTheme.colorScheme.outline
             } else {
@@ -91,7 +91,7 @@ fun VideoStatBox(
         VideoStatButton(
             icon = BilimiaoIcons.Common.Bilishare,
             text = NumberUtil.converString(stat.share),
-            description = "分享",
+            description = "Share",
             color = MaterialTheme.colorScheme.outline,
             onClick = {
                 viewModel.openShare("av${arc.aid}", arc.title)

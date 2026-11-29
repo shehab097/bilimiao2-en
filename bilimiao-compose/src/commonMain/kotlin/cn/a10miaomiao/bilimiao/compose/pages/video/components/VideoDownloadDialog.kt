@@ -97,7 +97,7 @@ class VideoDownloadDialogState(
 
     private val _quality = mutableIntStateOf(0)
     val quality get () = _quality.intValue
-    val description get() = qualityList.find { it.first == quality }?.second ?: "未选择"
+    val description get() = qualityList.find { it.first == quality }?.second ?: "Not selected"
 
     val snackbar = SnackbarHostState()
 
@@ -189,17 +189,17 @@ class VideoDownloadDialogState(
 
     fun startDownload() {
         if (quality == 0) {
-            showSnackbar("请选择画质")
+            showSnackbar("Please select quality")
             return
         }
         val manager = downloadManager
         if (manager == null) {
-            showSnackbar("下载服务异常")
+            showSnackbar("Download service error")
             return
         }
         val videoArc = arcData
         if (videoArc == null) {
-            showSnackbar("缺少视频信息")
+            showSnackbar("Missing video info")
             return
         }
         checkedMap.forEach { c ->
@@ -215,7 +215,7 @@ class VideoDownloadDialogState(
                 )
             }
         }
-        GlobalToaster.show("成功创建${checkedSize}条记录")
+        GlobalToaster.show("Created ${checkedSize} download(s)")
         dismiss()
         _checkedMap.clear()
     }
@@ -236,7 +236,7 @@ class VideoDownloadDialogState(
             width = 0,
             height = 0,
             rotate = 0,
-            download_title = "视频已缓存完成",
+            download_title = "Video download completed",
             download_subtitle = videoArc.title
         )
         val currentTime = System.currentTimeMillis()
@@ -353,7 +353,7 @@ fun VideoDownloadDialog(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "请选择分P下载",
+                        text = "Select Parts to Download",
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier
@@ -364,7 +364,7 @@ fun VideoDownloadDialog(
                         onClick = state::toggleAllChecked,
                         enabled = state.canCheckAll,
                     ) {
-                        Text(text = if (state.isAllChecked) "取消全选" else "全选")
+                        Text(text = if (state.isAllChecked) "Deselect All" else "Select All")
                     }
                 }
                 Box(
@@ -404,7 +404,7 @@ fun VideoDownloadDialog(
                             modifier = Modifier.padding(end = 5.dp),
                             onClick = { expandedQualityMenu = true },
                         ) {
-                            Text(text = "画质：" + state.description)
+                            Text(text = "Quality: " + state.description)
                         }
                         DropdownMenu(
                             expanded = expandedQualityMenu,
@@ -428,7 +428,7 @@ fun VideoDownloadDialog(
                         onClick = state::startDownload,
                         enabled = state.checkedMap.isNotEmpty(),
                     ) {
-                        Text(text = "开始下载(${state.checkedSize})")
+                        Text(text = "Download (${state.checkedSize})")
                     }
                 }
             }

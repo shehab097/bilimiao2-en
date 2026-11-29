@@ -104,7 +104,7 @@ internal fun SelectProxyServerPageContent(
     viewModel: SelectProxyServerPageViewModel
 ) {
     PageConfig(
-        title = "区域限制-选择代理"
+        title = "Region Restriction - Select Proxy"
     )
     val basePlayerDelegate: BasePlayerDelegate by rememberInstance()
     val windowInsets = localContentInsets()
@@ -131,13 +131,13 @@ internal fun SelectProxyServerPageContent(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "代理服务器列表",
+                text = "Proxy Servers",
                 modifier = Modifier.weight(1f),
                 fontSize = 18.sp,
                 color = MaterialTheme.colorScheme.onBackground,
             )
             Button(onClick = viewModel::toAddPage) {
-                Text(text = "添加服务器")
+                Text(text = "Add Server")
             }
         }
 
@@ -167,7 +167,7 @@ internal fun SelectProxyServerPageContent(
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            text = "你还没有添加服务器",
+                            text = "No servers added yet",
                             color = MaterialTheme.colorScheme.outline,
                         )
                     }
@@ -180,7 +180,7 @@ internal fun SelectProxyServerPageContent(
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            text = "下面没有了",
+                            text = "No more items",
                             color = MaterialTheme.colorScheme.outline,
                         )
                     }
@@ -207,25 +207,25 @@ internal fun SelectProxyServerPageContent(
                                 viewModel.toEditPage(selectedServerIndex)
                             },
                         ) {
-                            Text("编辑服务器")
+                            Text("Edit Server")
                         }
                     }
                 },
                 text = {
                     Column() {
                         Text(
-                            text = "服务器：${selectedServer.host}",
+                            text = "Server: ${selectedServer.host}",
                             fontSize = 16.sp,
                         )
                         if (selectedServer.isTrust) {
                             Text(
-                                text = "已信任该服务器",
+                                text = "Trusted server",
                                 color = Color.Red,
                                 fontSize = 16.sp,
                             )
                         } else {
                             Text(
-                                text = "未信任该服务器，不会提交登录信息",
+                                text = "Untrusted server (login info will not be sent)",
                                 color = Color.Gray,
                                 fontSize = 16.sp,
                             )
@@ -234,7 +234,7 @@ internal fun SelectProxyServerPageContent(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                text = "替换upos视频服务器："
+                                text = "Replace UPOS video server: "
                             )
                             Box(
                                 contentAlignment = Alignment.Center,
@@ -251,7 +251,7 @@ internal fun SelectProxyServerPageContent(
                                     )
                                     Icon(
                                         imageVector = Icons.Default.ArrowDropDown,
-                                        contentDescription = "展开upos视频服务器菜单"
+                                        contentDescription = "Expand UPOS video server menu"
                                     )
                                 }
 
@@ -280,7 +280,7 @@ internal fun SelectProxyServerPageContent(
                         onClick = viewModel::applyServer,
                     ) {
                         Text(
-                            "使用此代理",
+                            "Use This Proxy",
                             fontWeight = FontWeight.W700,
                         )
                     }
@@ -290,7 +290,7 @@ internal fun SelectProxyServerPageContent(
                         onClick = viewModel::clearServer
                     ) {
                         Text(
-                            "取消",
+                            "Cancel",
                             fontWeight = FontWeight.W700,
                         )
                     }

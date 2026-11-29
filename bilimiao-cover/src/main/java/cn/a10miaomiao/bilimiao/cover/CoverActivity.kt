@@ -81,7 +81,7 @@ class CoverActivity : ComponentActivity(), DIAware {
 
     private fun initArgument() {
         val extras = intent.extras ?: return
-        viewModel.setConfig("", "少女正在祈祷")
+        viewModel.setConfig("", "Loading...")
         if (extras.containsKey(Intent.EXTRA_TEXT)) {
             val text = extras.getString(Intent.EXTRA_TEXT)!!
             val urlInfo = BiliUrlMatcher.findIDByUrl(text)
@@ -111,7 +111,7 @@ class CoverActivity : ComponentActivity(), DIAware {
                 viewModel.setConfig("AV", id)
             }
         } else {
-            viewModel.setConfig("", "未知")
+            viewModel.setConfig("", "Unknown")
         }
     }
 

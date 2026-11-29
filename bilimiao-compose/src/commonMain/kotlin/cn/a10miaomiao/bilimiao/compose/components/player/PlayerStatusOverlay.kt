@@ -46,7 +46,7 @@ fun PlayerErrorOverlay(
 ) {
     PlayerStatusOverlay(
         title = message,
-        primaryText = "重试",
+        primaryText = "Retry",
         onPrimaryClick = onRetry,
         onCloseClick = onClose,
         modifier = modifier,
@@ -71,8 +71,8 @@ fun PlayerCompletionOverlay(
     modifier: Modifier = Modifier,
 ) {
     PlayerStatusOverlay(
-        title = "播放完成",
-        primaryText = "重新播放",
+        title = "Playback complete",
+        primaryText = "Replay",
         onPrimaryClick = onReplay,
         onCloseClick = onClose,
         modifier = modifier,
@@ -131,7 +131,7 @@ private fun PlayerStatusOverlay(
                         contentColor = Color.White.copy(alpha = 0.85f),
                     ),
                 ) {
-                    Text("关闭播放")
+                    Text("Close")
                 }
                 Button(onClick = onPrimaryClick) {
                     Text(primaryText)

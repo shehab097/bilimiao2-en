@@ -80,13 +80,13 @@ fun VideoUgcSeasonBox(
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
-                        text = "${ugcSeason.epCount}个视频>",
+                        text = "${ugcSeason.epCount} videos >",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
                 Text(
-                    text = "自动连播",
+                    text = "Auto-play",
                     style = MaterialTheme.typography.labelMedium,
                 )
                 Switch(
@@ -126,7 +126,7 @@ fun VideoUgcSeasonBox(
                                             textAlign = TextAlign.End,
                                         )
                                         Text(
-                                            text = "${s.episodes.size}个视频",
+                                            text = "${s.episodes.size} videos",
                                             style = MaterialTheme.typography.labelMedium,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             textAlign = TextAlign.End,

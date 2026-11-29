@@ -25,38 +25,38 @@ data class PlayerShortcutGroup(val title: String, val items: List<PlayerShortcut
  */
 val playerKeyboardShortcutGroups: List<PlayerShortcutGroup> = listOf(
     PlayerShortcutGroup(
-        title = "播放",
+        title = "Playback",
         items = listOf(
-            PlayerShortcutItem("Space / K", "播放 / 暂停"),
-            PlayerShortcutItem("H / ?", "显示 / 隐藏快捷键帮助"),
+            PlayerShortcutItem("Space / K", "Play / Pause"),
+            PlayerShortcutItem("H / ?", "Show / Hide shortcuts"),
         ),
     ),
     PlayerShortcutGroup(
-        title = "进度",
+        title = "Seek",
         items = listOf(
-            PlayerShortcutItem("← / →", "后退 / 前进 5 秒"),
-            PlayerShortcutItem("Shift + ← / →", "后退 / 前进 30 秒"),
-            PlayerShortcutItem("PageUp / PageDown", "前进 / 后退 30 秒"),
-            PlayerShortcutItem("Home / End", "跳到开头 / 结尾"),
-            PlayerShortcutItem("1 - 9 / 0", "跳到 10% - 90% / 0%"),
+            PlayerShortcutItem("← / →", "Seek back / forward 5s"),
+            PlayerShortcutItem("Shift + ← / →", "Seek back / forward 30s"),
+            PlayerShortcutItem("PageUp / PageDown", "Seek forward / back 30s"),
+            PlayerShortcutItem("Home / End", "Jump to start / end"),
+            PlayerShortcutItem("1 - 9 / 0", "Jump to 10% - 90% / 0%"),
         ),
     ),
     PlayerShortcutGroup(
-        title = "音量与倍速",
+        title = "Volume & Speed",
         items = listOf(
-            PlayerShortcutItem("↑ / ↓", "音量 +10% / -10%"),
-            PlayerShortcutItem("Shift + ↑ / ↓", "音量 +1% / -1%"),
-            PlayerShortcutItem("A / D", "倍速 -0.1 / +0.1"),
-            PlayerShortcutItem("S", "倍速恢复 1.0x"),
-            PlayerShortcutItem("M", "静音切换"),
+            PlayerShortcutItem("↑ / ↓", "Volume +10% / -10%"),
+            PlayerShortcutItem("Shift + ↑ / ↓", "Volume +1% / -1%"),
+            PlayerShortcutItem("A / D", "Speed -0.1x / +0.1x"),
+            PlayerShortcutItem("S", "Reset speed to 1.0x"),
+            PlayerShortcutItem("M", "Toggle mute"),
         ),
     ),
     PlayerShortcutGroup(
-        title = "画面",
+        title = "Display",
         items = listOf(
-            PlayerShortcutItem("F", "切换全屏"),
-            PlayerShortcutItem("Esc", "退出全屏"),
-            PlayerShortcutItem("B", "切换弹幕"),
+            PlayerShortcutItem("F", "Toggle fullscreen"),
+            PlayerShortcutItem("Esc", "Exit fullscreen"),
+            PlayerShortcutItem("B", "Toggle danmaku"),
         ),
     ),
 )

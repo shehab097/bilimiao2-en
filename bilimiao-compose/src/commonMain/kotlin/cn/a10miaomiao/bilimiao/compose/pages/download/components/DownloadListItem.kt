@@ -71,14 +71,14 @@ fun DownloadListItem(
                             overflow = TextOverflow.Ellipsis,
                         )
                         val status = if (item.is_completed) {
-                            "已完成下载"
+                            "Completed"
                         } else if (item.id.toString() == curDownload?.parentId){
                             curDownload.statusText
                         } else {
-                            "暂停中"
+                            "Paused"
                         }
                         Text(
-                            text = "${item.items.size}个视频 • $status",
+                            text = "${item.items.size} videos • $status",
                             maxLines = 1,
                             color = MaterialTheme.colorScheme.outline,
                             overflow = TextOverflow.Ellipsis,
@@ -113,7 +113,7 @@ fun DownloadListItemPreview() {
             is_completed = true,
             total_bytes = 0L,
             downloaded_bytes = 0L,
-            title = "标题",
+            title = "Title",
             cover = "",
             id = 0L,
             cid = 0L,

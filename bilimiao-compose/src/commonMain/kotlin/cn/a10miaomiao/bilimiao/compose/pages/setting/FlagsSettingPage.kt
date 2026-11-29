@@ -27,7 +27,7 @@ class FlagsSettingPage : ComposePage {
 @Composable
 private fun FlagsSettingPageContent() {
     PageConfig(
-        title = "实验性功能"
+        title = "Experimental Features"
     )
     val windowInsets = localContentInsets()
 
@@ -46,7 +46,7 @@ private fun FlagsSettingPageContent() {
         }
         item("empty") {
             Text(
-                text = "当前没有可用的实验性功能。",
+                text = "No experimental features available right now.",
                 modifier = Modifier.padding(16.dp),
             )
         }

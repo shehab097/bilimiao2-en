@@ -143,10 +143,10 @@ internal class LyricPageViewModel(
             source.value.clear()
             loadedSourceTitle.value=videoTitle
             if(videoTitle==""){
-                setMessage("当前无视频播放")
+                setMessage("No video currently playing")
             } else {
                 loadingSource.value = true
-                setMessage("正在加载歌词源...")
+                setMessage("Loading lyric sources...")
                 val kugouRes=async{ loadSourceFromKugou(videoTitle) }
                 val neteaseRes=async{ loadSourceFromNetease(videoTitle) }
                 //优先读取酷狗歌词，因为有双语
@@ -180,13 +180,13 @@ internal class LyricPageViewModel(
                 addSource(addList)
             } else {
                 withContext(Dispatchers.Main) {
-                    GlobalToaster.show("网易云歌词列表加载失败"+res.code.toString())
+                    GlobalToaster.show("Failed to load NetEase lyrics list: "+res.code.toString())
                 }
             }
         } catch (e: Exception) {
             e.printStackTrace()
             withContext(Dispatchers.Main) {
-                GlobalToaster.show("网易云歌词列表加载失败")
+                GlobalToaster.show("Failed to load NetEase lyrics list")
             }
         }
     }
@@ -207,13 +207,13 @@ internal class LyricPageViewModel(
                 addSource(addList)
             } else {
                 withContext(Dispatchers.Main) {
-                    GlobalToaster.show("酷狗歌词列表加载失败"+res.error)
+                    GlobalToaster.show("Failed to load Kugou lyrics list: "+res.error)
                 }
             }
         } catch (e: Exception) {
             e.printStackTrace()
             withContext(Dispatchers.Main) {
-                GlobalToaster.show("酷狗歌词列表加载失败")
+                GlobalToaster.show("Failed to load Kugou lyrics list")
             }
         }
     }
@@ -255,7 +255,7 @@ internal class LyricPageViewModel(
         lyricMutex.withLock {
             loadingLyric.value = true
             if(source.value.isEmpty()){
-                setMessage("当前无歌词源")
+                setMessage("No lyric sources available")
                 loadingLyric.value = false
                 return
             }
@@ -268,7 +268,7 @@ internal class LyricPageViewModel(
                 loadingLyric.value = false
                 return
             }
-            setMessage("正在加载歌词...")
+            setMessage("Loading lyrics...")
             try {
                 val src =source.value[index]
                 var title=""
@@ -336,11 +336,11 @@ internal class LyricPageViewModel(
 
                             } else {
                                 GlobalToaster.show(res2.info)
-                                list.add(LyricLine(0,"歌词详情获取失败"))
+                                list.add(LyricLine(0,"Failed to load lyrics"))
                             }
                         } else {
                             GlobalToaster.show(res1.errmsg)
-                            list.add(LyricLine(0,"歌词详情获取失败"))
+                            list.add(LyricLine(0,"Failed to load lyrics"))
                         }
                     }
                     NETEASE -> {
@@ -377,16 +377,16 @@ internal class LyricPageViewModel(
                                 }
                             }
                         } else {
-                            GlobalToaster.show("网易云歌词获取失败：${res.code}")
-                            list.add(LyricLine(0,"歌词详情获取失败"))
+                            GlobalToaster.show("Failed to load NetEase lyrics: ${res.code}")
+                            list.add(LyricLine(0,"Failed to load lyrics"))
                         }
                     }
                     else -> {
-                        list.add(LyricLine(0,"歌词未知类型：${src.type}"))
+                        list.add(LyricLine(0,"Unknown lyric source type: ${src.type}"))
                     }
                 }
                 if(list.isEmpty()){
-                    list.add(LyricLine(0,"歌词内容为空"))
+                    list.add(LyricLine(0,"Lyrics are empty"))
                 }
                 if(title==""){
                     //没读取到标题的，自动填充
@@ -396,8 +396,8 @@ internal class LyricPageViewModel(
             } catch (e: Exception) {
                 e.printStackTrace()
                 withContext(Dispatchers.Main) {
-                    GlobalToaster.show("歌词详情获取失败")
-                    setMessage("歌词详情获取失败")
+                    GlobalToaster.show("Failed to load lyrics")
+                    setMessage("Failed to load lyrics")
                 }
             } finally {
                 loadingLyric.value = false
@@ -409,7 +409,7 @@ internal class LyricPageViewModel(
         when (menuItem.key) {
             1 -> {
                 if(source.value.isEmpty()){
-                    GlobalToaster.show("无歌词源")
+                    GlobalToaster.show("No lyric sources")
                 } else {
                     showSourceMenu.value = true
                 }
@@ -423,9 +423,9 @@ internal class LyricPageViewModel(
 @Preview
 @Composable
 fun Preview(){
-    val test1= LyricLine(1000,"第一行","first line")
-    val test2= LyricLine(2000,"第二行","second line")
-    val test3= LyricLine(3000,"第3行")
+    val test1= LyricLine(1000,"Line 1","first line")
+    val test2= LyricLine(2000,"Line 2","second line")
+    val test3= LyricLine(3000,"Line 3")
     val lyric = MutableStateFlow<List<LyricLine>>(listOf(test1,test2,test3)).collectAsState().value
     LazyColumn(){
         items(lyric){
@@ -522,9 +522,9 @@ internal fun LyricPageContent(viewModel: LyricPageViewModel){
         ) {
             sourceList.forEachIndexed { index, lyricSource ->
                 val type = when (lyricSource.type) {
-                    LyricPageViewModel.KUGOU -> "酷狗"
-                    LyricPageViewModel.NETEASE -> "网易云"
-                    else -> "未知来源"
+                    LyricPageViewModel.KUGOU -> "Kugou"
+                    LyricPageViewModel.NETEASE -> "NetEase"
+                    else -> "Unknown"
                 }
                 val name = lyricSource.name.let {
                     if (it.length > 15) it.take(13) + "..." else it
@@ -575,9 +575,9 @@ internal fun LyricPageContent(viewModel: LyricPageViewModel){
     }
 
     val pageConfigId = PageConfig(
-        title = "歌词-"+title.let {
+        title = "Lyrics - "+title.let {
             if(it==""){
-                "暂无歌词"
+                "No lyrics"
             } else {
                 if(it.length>15) {
                     it.take(13) + "..."
@@ -591,13 +591,13 @@ internal fun LyricPageContent(viewModel: LyricPageViewModel){
             myMenu {
                 myItem {
                     key = 1
-                    this.title = "歌词源"
+                    this.title = "Lyric Sources"
                     iconVector = androidx.compose.material.icons.Icons.Default.MoreVert
                 }
                 myItem {
                     key = 2
                     this.title = if(offset==0) {
-                        "延迟"
+                        "Offset"
                     }else if (offset>0) {
                         "+${formatFloat1(offset / 1000f)}s"
                     }else {

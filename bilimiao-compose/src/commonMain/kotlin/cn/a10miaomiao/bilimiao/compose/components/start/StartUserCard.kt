@@ -138,7 +138,7 @@ fun StartUserCard(
                         Spacer(modifier = Modifier.height(2.dp))
                         if (userInfo == null) {
                             Text(
-                                text = "点这里可以登录喵！",
+                                text = "Tap here to log in",
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 style = MaterialTheme.typography.bodyMedium,
                             )
@@ -147,12 +147,12 @@ fun StartUserCard(
                                 horizontalArrangement = Arrangement.spacedBy(20.dp),
                             ) {
                                 Text(
-                                    text = "硬币: ${userInfo.coin}",
+                                    text = "Coins: ${userInfo.coin}",
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     style = MaterialTheme.typography.bodyMedium,
                                 )
                                 Text(
-                                    text ="B币: ${userInfo.bcoin}",
+                                    text = "B-Coins: ${userInfo.bcoin}",
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     style = MaterialTheme.typography.bodyMedium,
                                 )
@@ -177,7 +177,7 @@ fun StartUserCard(
                                 .padding(vertical = 10.dp)
                                 .fillMaxHeight(),
                             number = userInfo.dynamic,
-                            numberName = "动态",
+                            numberName = "Feed",
                             onClick = onUserDynamicClick,
                         )
                         VerticalDivider(
@@ -191,7 +191,7 @@ fun StartUserCard(
                                 .padding(vertical = 10.dp)
                                 .fillMaxHeight(),
                             number = userInfo.following,
-                            numberName = "关注",
+                            numberName = "Following",
                             onClick = onUserFollowingClick,
                         )
                         VerticalDivider(
@@ -205,7 +205,7 @@ fun StartUserCard(
                                 .padding(vertical = 10.dp)
                                 .fillMaxHeight(),
                             number = userInfo.follower,
-                            numberName = "粉丝",
+                            numberName = "Followers",
                             onClick = onUserFollowerClick,
                         )
                     }

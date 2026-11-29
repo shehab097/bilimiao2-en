@@ -104,7 +104,7 @@ private class FilterSettingPageViewModel(
         val date = Clock.System.now()
             .toLocalDateTime(TimeZone.currentSystemDefault())
             .date
-        return "哔哩喵屏蔽备份-$date.txt"
+        return "bilimiao-filter-backup-$date.txt"
     }
 }
 
@@ -122,7 +122,7 @@ private fun CategoryCheckRow(
             onCheckedChange = onCheckedChange,
             enabled = count > 0,
         )
-        Text(text = "$label（$count $unit）")
+        Text(text = "$label ($count $unit)")
     }
 }
 
@@ -169,12 +169,12 @@ private fun FilterSettingPageContent(
     fun handleImportClick() {
         filePicker.openText { text ->
             if (text == null) {
-                GlobalToaster.show("导入已取消")
+                GlobalToaster.show("Import cancelled")
                 return@openText
             }
             val backup = runCatching { FilterBackupInfo.parseText(text) }.getOrNull()
             if (backup == null || backup.totalCount == 0) {
-                GlobalToaster.show("不是有效的屏蔽设置备份文件")
+                GlobalToaster.show("Invalid filter backup file")
                 return@openText
             }
             // 先让用户选择导入范围并预览结果，避免误选文件直接写入
@@ -183,17 +183,17 @@ private fun FilterSettingPageContent(
     }
 
     val pageConfigId = PageConfig(
-        title = "屏蔽设置",
+        title = "Filter Settings",
         menu = remember {
             myMenu {
                 myItem {
                     key = MenuKeys.importBackup
-                    title = "导入备份"
+                    title = "Import Backup"
                     iconVector = Icons.Default.FileDownload
                 }
                 myItem {
                     key = MenuKeys.exportBackup
-                    title = "导出备份"
+                    title = "Export Backup"
                     iconVector = Icons.Default.FileUpload
                 }
             }
@@ -228,7 +228,7 @@ private fun FilterSettingPageContent(
             Tab(
                 text = {
                     Text(
-                        text = "屏蔽关键字",
+                        text = "Keywords",
                         color = if (0 == pagerState.currentPage) {
                             MaterialTheme.colorScheme.primary
                         } else {
@@ -247,7 +247,7 @@ private fun FilterSettingPageContent(
             Tab(
                 text = {
                     Text(
-                        text = "屏蔽UP主",
+                        text = "Uploaders",
                         color = if (1 == pagerState.currentPage) {
                             MaterialTheme.colorScheme.primary
                         } else {
@@ -266,7 +266,7 @@ private fun FilterSettingPageContent(
             Tab(
                 text = {
                     Text(
-                        text = "屏蔽标签",
+                        text = "Tags",
                         color = if (2 == pagerState.currentPage) {
                             MaterialTheme.colorScheme.primary
                         } else {
@@ -310,7 +310,7 @@ private fun FilterSettingPageContent(
                 .height(windowInsets.bottom),
             contentAlignment = Alignment.Center
         ) {
-            Text(text =  "可进【设置】->【帮助】查看使用方法")
+            Text(text = "Go to [Settings] -> [Help] for usage instructions")
         }
         Spacer(modifier = Modifier.height(windowInsets.bottom))
     }
@@ -321,30 +321,30 @@ private fun FilterSettingPageContent(
                 showExportDialog = false
             },
             title = {
-                Text(text = "导出屏蔽备份")
+                Text(text = "Export Filter Backup")
             },
             text = {
                 Column {
-                    Text(text = "选择要导出的内容：")
+                    Text(text = "Select items to export:")
                     Spacer(modifier = Modifier.height(8.dp))
                     CategoryCheckRow(
-                        label = "屏蔽关键字",
+                        label = "Filtered Keywords",
                         count = wordCount,
-                        unit = "条",
+                        unit = "items",
                         checked = exportWords,
                         onCheckedChange = { exportWords = it },
                     )
                     CategoryCheckRow(
-                        label = "屏蔽UP主",
+                        label = "Blocked Uploaders",
                         count = upperCount,
-                        unit = "个",
+                        unit = "items",
                         checked = exportUppers,
                         onCheckedChange = { exportUppers = it },
                     )
                     CategoryCheckRow(
-                        label = "屏蔽标签",
+                        label = "Filtered Tags",
                         count = tagCount,
-                        unit = "个",
+                        unit = "items",
                         checked = exportTags,
                         onCheckedChange = { exportTags = it },
                     )
@@ -362,29 +362,29 @@ private fun FilterSettingPageContent(
                         val backup = viewModel.buildBackup(selection)
                         showExportDialog = false
                         if (backup.totalCount == 0) {
-                            GlobalToaster.show("所选类别没有内容")
+                            GlobalToaster.show("No items in selected categories")
                         } else {
                             filePicker.saveText(
                                 suggestedName = viewModel.buildBackupFileName(),
                                 content = backup.toText(),
                             ) { success ->
                                 if (success) {
-                                    GlobalToaster.show("已导出 ${backup.totalCount} 条屏蔽设置")
+                                    GlobalToaster.show("Exported ${backup.totalCount} filter rules")
                                 } else {
-                                    GlobalToaster.show("导出已取消")
+                                    GlobalToaster.show("Export cancelled")
                                 }
                             }
                         }
                     }
                 ) {
-                    Text(text = "导出")
+                    Text(text = "Export")
                 }
             },
             dismissButton = {
                 TextButton(onClick = {
                     showExportDialog = false
                 }) {
-                    Text(text = "取消")
+                    Text(text = "Cancel")
                 }
             }
         )
@@ -423,38 +423,38 @@ private fun FilterSettingPageContent(
                 pendingBackup = null
             },
             title = {
-                Text(text = "导入屏蔽备份")
+                Text(text = "Import Filter Backup")
             },
             text = {
                 Column {
-                    Text(text = "选择要导入的内容：")
+                    Text(text = "Select items to import:")
                     Spacer(modifier = Modifier.height(8.dp))
                     CategoryCheckRow(
-                        label = "屏蔽关键字",
+                        label = "Filtered Keywords",
                         count = backup.filterWords.size,
-                        unit = "条",
+                        unit = "items",
                         checked = importWords,
                         onCheckedChange = { importWords = it },
                     )
                     CategoryCheckRow(
-                        label = "屏蔽UP主",
+                        label = "Blocked Uploaders",
                         count = backup.filterUppers.size,
-                        unit = "个",
+                        unit = "items",
                         checked = importUppers,
                         onCheckedChange = { importUppers = it },
                     )
                     CategoryCheckRow(
-                        label = "屏蔽标签",
+                        label = "Filtered Tags",
                         count = backup.filterTags.size,
-                        unit = "个",
+                        unit = "items",
                         checked = importTags,
                         onCheckedChange = { importTags = it },
                     )
                     Spacer(modifier = Modifier.height(12.dp))
-                    Text(text = preview?.summary() ?: "正在统计…")
+                    Text(text = preview?.summary() ?: "Calculating...")
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "导入会与当前设置合并，相同内容不会重复添加。",
+                        text = "Import will merge with current settings; duplicates will be skipped.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.outline,
                     )
@@ -472,20 +472,20 @@ private fun FilterSettingPageContent(
                                 if (result.total > 0 || result.skippedUppers > 0) {
                                     result.summary()
                                 } else {
-                                    "没有需要新增的屏蔽设置"
+                                    "No new filter rules to import"
                                 }
                             )
                         }
                     }
                 ) {
-                    Text(text = "导入")
+                    Text(text = "Import")
                 }
             },
             dismissButton = {
                 TextButton(onClick = {
                     pendingBackup = null
                 }) {
-                    Text(text = "取消")
+                    Text(text = "Cancel")
                 }
             }
         )

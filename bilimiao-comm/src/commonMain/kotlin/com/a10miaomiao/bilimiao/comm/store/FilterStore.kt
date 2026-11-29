@@ -86,7 +86,7 @@ class FilterStore(override val di: DI) :
     fun addWord(keyword: String) {
         runBlocking { filterWordDao.insert(com.a10miaomiao.bilimiao.comm.db.entity.FilterWordEntity(keyword = keyword)) }
         queryFilterWord()
-        GlobalToaster.show("添加成功")
+        GlobalToaster.show("Added")
     }
 
     fun setWord(oldWord: String, newWord: String) {
@@ -98,7 +98,7 @@ class FilterStore(override val di: DI) :
         val keyword = state.filterWordList[index]
         runBlocking { filterWordDao.deleteByKeyword(keyword) }
         queryFilterWord()
-        GlobalToaster.show("删除成功")
+        GlobalToaster.show("Deleted")
     }
 
     fun deleteWord(keywordList: List<String>) {
@@ -106,19 +106,19 @@ class FilterStore(override val di: DI) :
             runBlocking { filterWordDao.deleteByKeyword(it) }
         }
         queryFilterWord()
-        GlobalToaster.show("删除成功")
+        GlobalToaster.show("Deleted")
     }
 
     fun addUpper(mid: Long, name: String) {
         runBlocking { filterUpperDao.insert(FilterUpperEntity(mid = mid, name = name)) }
         queryFilterUpper()
-        GlobalToaster.show("已添加屏蔽")
+        GlobalToaster.show("Blocked")
     }
 
     fun deleteUpper(mid: Long) {
         runBlocking { filterUpperDao.deleteByMid(mid) }
         queryFilterUpper()
-        GlobalToaster.show("已取消屏蔽")
+        GlobalToaster.show("Unblocked")
     }
 
     fun deleteUpper(midList: List<Long>) {
@@ -126,7 +126,7 @@ class FilterStore(override val di: DI) :
             runBlocking { filterUpperDao.deleteByMid(it) }
         }
         queryFilterUpper()
-        GlobalToaster.show("删除成功")
+        GlobalToaster.show("Deleted")
     }
 
     fun filterUpper(mid: String) = filterUpper(mid.toLong())
@@ -180,7 +180,7 @@ class FilterStore(override val di: DI) :
     fun addTag(name: String) {
         runBlocking { filterTagDao.insert(com.a10miaomiao.bilimiao.comm.db.entity.FilterTagEntity(name = name)) }
         queryFilterTag()
-        GlobalToaster.show("添加成功")
+        GlobalToaster.show("Added")
     }
 
     fun setTag(old: String, new: String) {
@@ -192,7 +192,7 @@ class FilterStore(override val di: DI) :
         val name = state.filterTagList[index]
         runBlocking { filterTagDao.deleteByTagName(name) }
         queryFilterTag()
-        GlobalToaster.show("删除成功")
+        GlobalToaster.show("Deleted")
     }
 
     fun deleteTag(tagList: List<String>) {
@@ -200,7 +200,7 @@ class FilterStore(override val di: DI) :
             runBlocking { filterTagDao.deleteByTagName(it) }
         }
         queryFilterTag()
-        GlobalToaster.show("删除成功")
+        GlobalToaster.show("Deleted")
     }
 
     fun filterTagListIsEmpty() = state.filterTagList.isEmpty()

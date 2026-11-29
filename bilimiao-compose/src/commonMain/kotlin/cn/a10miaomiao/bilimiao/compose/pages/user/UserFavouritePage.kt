@@ -96,12 +96,8 @@ private fun UserFavouritePageContent(
         initialPage = if (type == "created") 0 else 1,
         pageCount = { 2 }
     )
-    val callName = remember(viewModel.mid) {
-        if (userStore.isSelf(viewModel.mid)) {
-            "我"
-        } else {
-            "Ta"
-        }
+    val isSelf = remember(viewModel.mid) {
+        userStore.isSelf(viewModel.mid)
     }
 
     fun menuItemClick(item: MenuItemPropInfo) {
@@ -111,16 +107,16 @@ private fun UserFavouritePageContent(
     }
 
     val pageConfigId = PageConfig(
-        title = "${callName}的收藏",
+        title = if (isSelf) "My Favorites" else "Favorites",
         menu = rememberMyMenu {
             myItem {
                 key = MenuKeys.more
                 iconVector = androidx.compose.material.icons.Icons.Default.MoreVert
-                title = "更多"
+                title = "More"
                 childMenu = myMenu {
                     myItem {
                         key = MenuKeys.add
-                        title = "新建收藏夹"
+                        title = "New Folder"
                         iconVector = androidx.compose.material.icons.Icons.Default.Add
                     }
                 }
@@ -169,7 +165,7 @@ private fun UserFavouritePageContent(
                     Tab(
                         text = {
                             Text(
-                                text = "${callName}创建的",
+                                text = "Created",
                                 color = if (0 == pagerState.currentPage) {
                                     MaterialTheme.colorScheme.primary
                                 } else {
@@ -188,7 +184,7 @@ private fun UserFavouritePageContent(
                     Tab(
                         text = {
                             Text(
-                                text = "${callName}订阅的",
+                                text = "Subscribed",
                                 color = if (1 == pagerState.currentPage) {
                                     MaterialTheme.colorScheme.primary
                                 } else {
@@ -306,7 +302,7 @@ private fun UserFavouritePageContent(
                         privacy = formState.privacy,
                     )
                 }.onSuccess {
-                    GlobalToaster.show("创建成功")
+                    GlobalToaster.show("Created successfully")
                     showAddDialog = false
                 }.onFailure {
                     GlobalToaster.show(it.message ?: it.toString())
@@ -320,7 +316,7 @@ private fun UserFavouritePageContent(
             },
             title = {
                 Text(
-                    text = "新建收藏夹",
+                    text = "New Folder",
                     fontWeight = FontWeight.W700,
                     style = MaterialTheme.typography.titleSmall
                 )
@@ -333,7 +329,7 @@ private fun UserFavouritePageContent(
                     enabled = !loading,
                     onClick = ::handleSubmit,
                 ) {
-                    Text(text = "添加")
+                    Text(text = "Add")
                 }
             },
             dismissButton = {
@@ -342,7 +338,7 @@ private fun UserFavouritePageContent(
                         showAddDialog = false
                     },
                 ) {
-                    Text(text = "取消")
+                    Text(text = "Cancel")
                 }
             }
         )

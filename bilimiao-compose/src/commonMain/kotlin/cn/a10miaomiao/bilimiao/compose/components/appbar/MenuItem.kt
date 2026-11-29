@@ -210,8 +210,8 @@ fun NavigationIcon(
         Icon(
             imageVector = iconVector,
             contentDescription = when (icon) {
-                AppBarNavigationIcon.Back -> "返回"
-                AppBarNavigationIcon.Menu -> "菜单"
+                AppBarNavigationIcon.Back -> "Back"
+                AppBarNavigationIcon.Menu -> "Menu"
             },
             tint = contentColor,
             modifier = Modifier.size(AppBarNavButtonIconSize),

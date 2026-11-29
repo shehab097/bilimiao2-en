@@ -68,8 +68,8 @@ private class VideoSettingPageViewModel(
     private val pageNavigation by instance<PageNavigator>()
 
     private val fnvalSelection = mapOf(
-        SettingConstants.PLAYER_FNVAL_DASH to AnnotatedString("dash(支持4K)"),
-        SettingConstants.PLAYER_FNVAL_MP4 to AnnotatedString("mp4(不支持2K及以上)"),
+        SettingConstants.PLAYER_FNVAL_DASH to AnnotatedString("DASH (4K supported)"),
+        SettingConstants.PLAYER_FNVAL_MP4 to AnnotatedString("MP4 (up to 1080p)"),
     )
 
     fun fnvalSelectionName(value: Int) = fnvalSelection[value] ?: AnnotatedString(value.toString())
@@ -77,7 +77,7 @@ private class VideoSettingPageViewModel(
 
     // 视频解码器（编码流）选择：默认强制 AVC 以避免老旧设备播放 HEVC/AV1 绿屏
     private val decoderSelection = mapOf(
-        SettingConstants.PLAYER_DECODER_AUTO to AnnotatedString("自动"),
+        SettingConstants.PLAYER_DECODER_AUTO to AnnotatedString("Auto"),
         SettingConstants.PLAYER_DECODER_AVC to AnnotatedString("AVC (H.264)"),
         SettingConstants.PLAYER_DECODER_HEVC to AnnotatedString("HEVC (H.265)"),
         SettingConstants.PLAYER_DECODER_AV1 to AnnotatedString("AV1"),
@@ -89,8 +89,8 @@ private class VideoSettingPageViewModel(
     val decoderSelectionList = decoderSelection.keys.toList()
 
     private val smartSourceSelection = mapOf(
-        SettingConstants.PLAYER_SMART_SOURCE_OFF to AnnotatedString("关闭"),
-        SettingConstants.PLAYER_SMART_SOURCE_BACKGROUND to AnnotatedString("开启"),
+        SettingConstants.PLAYER_SMART_SOURCE_OFF to AnnotatedString("Off"),
+        SettingConstants.PLAYER_SMART_SOURCE_BACKGROUND to AnnotatedString("On"),
         // 「起播前测速」暂不放出入口：它会让每次起播最多多等 2.5 秒，先用后台测速把线路分数攒起来。
         // 仅隐藏了这里的选项，常量与 SmartSourceSelector 里的逻辑都还在，需要时放开这一行即可。
         // SettingConstants.PLAYER_SMART_SOURCE_BEFORE_PLAY to AnnotatedString("起播前测速（本次播放要多等一会儿）"),
@@ -125,13 +125,13 @@ private class VideoSettingPageViewModel(
 
 
     private val openModeSelection = mapOf(
-        SettingConstants.PLAYER_OPEN_MODE_AUTO_PLAY to AnnotatedString("无视频播放时，自动播放"),
-        SettingConstants.PLAYER_OPEN_MODE_AUTO_REPLACE to AnnotatedString("正在播放时，自动替换播放"),
-        SettingConstants.PLAYER_OPEN_MODE_AUTO_REPLACE_PAUSE to AnnotatedString("暂停播放时，自动替换播放"),
-        SettingConstants.PLAYER_OPEN_MODE_AUTO_REPLACE_COMPLETE to AnnotatedString("完成播放时，自动替换播放"),
-        SettingConstants.PLAYER_OPEN_MODE_AUTO_CLOSE to AnnotatedString("退出详情页时，自动关闭"),
-        SettingConstants.PLAYER_OPEN_MODE_AUTO_FULL_SCREEN to AnnotatedString("设备竖屏状态时，自动全屏播放"),
-        SettingConstants.PLAYER_OPEN_MODE_AUTO_FULL_SCREEN_LANDSCAPE to AnnotatedString("设备横屏状态时，自动全屏播放"),
+        SettingConstants.PLAYER_OPEN_MODE_AUTO_PLAY to AnnotatedString("Auto-play when no video is playing"),
+        SettingConstants.PLAYER_OPEN_MODE_AUTO_REPLACE to AnnotatedString("Auto-replace when playing"),
+        SettingConstants.PLAYER_OPEN_MODE_AUTO_REPLACE_PAUSE to AnnotatedString("Auto-replace when paused"),
+        SettingConstants.PLAYER_OPEN_MODE_AUTO_REPLACE_COMPLETE to AnnotatedString("Auto-replace when playback finishes"),
+        SettingConstants.PLAYER_OPEN_MODE_AUTO_CLOSE to AnnotatedString("Auto-close when leaving detail page"),
+        SettingConstants.PLAYER_OPEN_MODE_AUTO_FULL_SCREEN to AnnotatedString("Auto-fullscreen in portrait mode"),
+        SettingConstants.PLAYER_OPEN_MODE_AUTO_FULL_SCREEN_LANDSCAPE to AnnotatedString("Auto-fullscreen in landscape mode"),
     )
 
     fun openModeSelectionName(value: Int) =
@@ -140,10 +140,10 @@ private class VideoSettingPageViewModel(
     val openModeSelectionList = openModeSelection.keys.toList()
 
     private val orderSelection = mapOf(
-        SettingConstants.PLAYER_ORDER_LOOP to AnnotatedString("循环播放（有勾选下列选项时为列表循环，无勾选时为单个循环）"),
-        SettingConstants.PLAYER_ORDER_NEXT_P to AnnotatedString("自动下一P"),
-        SettingConstants.PLAYER_ORDER_NEXT_VIDEO to AnnotatedString("自动下一个视频"),
-        SettingConstants.PLAYER_ORDER_NEXT_EPISODE to AnnotatedString("自动下一集（番剧）"),
+        SettingConstants.PLAYER_ORDER_LOOP to AnnotatedString("Loop playback (loops playlist if options below are checked, otherwise loops single video)"),
+        SettingConstants.PLAYER_ORDER_NEXT_P to AnnotatedString("Auto-play next part"),
+        SettingConstants.PLAYER_ORDER_NEXT_VIDEO to AnnotatedString("Auto-play next video"),
+        SettingConstants.PLAYER_ORDER_NEXT_EPISODE to AnnotatedString("Auto-play next episode (Anime)"),
     )
 
     fun orderSelectionName(value: Int) = orderSelection[value] ?: AnnotatedString(value.toString())
@@ -151,11 +151,11 @@ private class VideoSettingPageViewModel(
 
     private val bottomProgressBarShowSelection = mapOf(
         SettingConstants.PLAYER_BOTTOM_PROGRESS_BAR_SHOW_IN_SMALL
-                to AnnotatedString("小屏播放时，显示底部进度条"),
+                to AnnotatedString("Show bottom progress bar in small player"),
         SettingConstants.PLAYER_BOTTOM_PROGRESS_BAR_SHOW_IN_FULL
-                to AnnotatedString("全屏播放时，显示底部进度条"),
+                to AnnotatedString("Show bottom progress bar in fullscreen"),
         SettingConstants.PLAYER_BOTTOM_PROGRESS_BAR_SHOW_IN_PIP
-                to AnnotatedString("画中画(应用外小窗)模式，显示底部进度条"),
+                to AnnotatedString("Show bottom progress bar in PiP mode"),
     )
 
     fun bottomProgressBarShowName(value: Int) = bottomProgressBarShowSelection[value]
@@ -183,7 +183,7 @@ private fun VideoSettingPageContent(
     viewModel: VideoSettingPageViewModel
 ) {
     PageConfig(
-        title = "播放设置"
+        title = "Playback Settings"
     )
     val windowInsets = localContentInsets()
     val playerStore: PlayerStore by rememberInstance()
@@ -211,36 +211,36 @@ private fun VideoSettingPageContent(
             preferenceCategory(
                 key = "player",
                 title = {
-                    Text("播放器设置")
+                    Text("Player")
                 }
             )
             switchPreference(
                 key = SettingPreferences.PlayerBackground.name,
                 title = {
-                    Text("后台播放")
+                    Text("Background playback")
                 },
                 summary = {
-                    Text("遇到困难时，不要停下来.")
+                    Text("Keep playing even when you leave the app.")
                 },
                 defaultValue = true,
             )
             switchPreference(
                 key = SettingPreferences.PlayerAudioFocus.name,
                 title = {
-                    Text("占用音频焦点")
+                    Text("Audio focus")
                 },
                 summary = {
-                    Text("关闭后可以与其它APP同时播放")
+                    Text("Disable to allow simultaneous playback with other apps")
                 },
                 defaultValue = true,
             )
             listPreference(
                 key = SettingPreferences.PlayerDecoder.name,
                 title = {
-                    Text("视频解码器")
+                    Text("Video decoder")
                 },
                 summary = {
-                    Text("指定播放的视频编码流；老旧设备播 HEVC/AV1 容易绿屏，默认强制 AVC")
+                    Text("Select preferred video codec; older devices may show green screen with HEVC/AV1, so AVC is forced by default")
                 },
                 defaultValue = SettingConstants.PLAYER_DECODER_DEFAULT,
                 values = viewModel.decoderSelectionList,
@@ -250,16 +250,16 @@ private fun VideoSettingPageContent(
             preferenceCategory(
                 key = "source",
                 title = {
-                    Text("视频源设置")
+                    Text("Video Source")
                 }
             )
             listPreference(
                 key = SettingPreferences.PlayerFnval.name,
                 title = {
-                    Text("视频格式选择")
+                    Text("Video format")
                 },
                 summary = {
-                    Text("不能播放时，换个格式试试吧")
+                    Text("Try switching formats if playback fails")
                 },
                 defaultValue = SettingConstants.PLAYER_FNVAL_DASH,
                 values = viewModel.fnvalSelectionList,
@@ -268,10 +268,10 @@ private fun VideoSettingPageContent(
             listPreference(
                 key = SettingPreferences.PlayerSmartSourceMode.name,
                 title = {
-                    Text("智能换源")
+                    Text("Smart source selection")
                 },
                 summary = {
-                    Text("实测各条视频线路的速度，优先使用较快的一条")
+                    Text("Benchmark video CDN routes and prioritize the fastest one")
                 },
                 defaultValue = SettingConstants.PLAYER_SMART_SOURCE_DEFAULT,
                 values = viewModel.smartSourceSelectionList,
@@ -280,10 +280,10 @@ private fun VideoSettingPageContent(
             preference(
                 key = SettingPreferences.PlayerProxy.name,
                 title = {
-                    Text("区域限制设置")
+                    Text("Region restriction")
                 },
                 summary = {
-                    Text("滴，出差卡")
+                    Text("Proxy settings for region-locked content")
                 },
                 onClick = viewModel::proxyClick
             )
@@ -291,19 +291,19 @@ private fun VideoSettingPageContent(
             preferenceCategory(
                 key = "control",
                 title = {
-                    Text("播放控制设置")
+                    Text("Playback Controls")
                 }
             )
             switchPreference(
                 key = SettingPreferences.PlayerNotification.name,
                 title = {
-                    Text("显示通知栏播放器控制器")
+                    Text("Media notification controls")
                 },
                 summary = {
                     if (it) {
-                        Text(text = "播放时才会显示")
+                        Text(text = "Shown only while playing")
                     } else {
-                        Text(text = "这个家里已经没有你的位置啦！")
+                        Text(text = "Hidden from notification shade")
                     }
                 },
                 defaultValue = true,
@@ -311,10 +311,10 @@ private fun VideoSettingPageContent(
             multiSelectIntPreference(
                 key = SettingPreferences.PlayerOpenMode.name,
                 title = {
-                    Text("播放器自动控制")
+                    Text("Auto playback behavior")
                 },
                 summary = {
-                    Text("打开或关闭视频详情时自动进行的操作")
+                    Text("Automatic actions when opening or leaving a video page")
                 },
                 values = viewModel.openModeSelectionList,
                 defaultValue = SettingConstants.PLAYER_OPEN_MODE_DEFAULT,
@@ -323,10 +323,10 @@ private fun VideoSettingPageContent(
             multiSelectIntPreference(
                 key = SettingPreferences.PlayerOrder.name,
                 title = {
-                    Text("播放器播放顺序")
+                    Text("Playback order")
                 },
                 summary = {
-                    Text("可以多个选项组合选择")
+                    Text("Multiple options can be combined")
                 },
                 defaultValue = SettingConstants.PLAYER_ORDER_DEFAULT,
                 values = viewModel.orderSelectionList,
@@ -335,10 +335,10 @@ private fun VideoSettingPageContent(
             switchPreference(
                 key = SettingPreferences.PlayerOrderRandom.name,
                 title = {
-                    Text("随机播放")
+                    Text("Shuffle playback")
                 },
                 summary = {
-                    Text("播放完一个视频后，随机播放下一个视频，单个视频循环时无效")
+                    Text("Play a random next video when finished (ignored when looping a single video)")
                 },
                 defaultValue = false,
             )
@@ -348,10 +348,10 @@ private fun VideoSettingPageContent(
                 listPreference(
                     key = SettingPreferences.PlayerFullMode.name,
                     title = {
-                        Text("全屏播放方式")
+                        Text("Fullscreen mode")
                     },
                     summary = {
-                        Text("铺满屏幕：窗口进入全屏；铺满窗口：窗口保持不变。也可以在播放器长按或右键全屏按钮召唤此选项")
+                        Text("Fill screen: enters window fullscreen; Fill window: keeps window size. Also accessible by long-pressing or right-clicking the fullscreen button")
                     },
                     defaultValue = SettingConstants.PLAYER_DESKTOP_FULL_MODE_SCREEN,
                     values = viewModel.desktopFullModeSelectionList,
@@ -361,10 +361,10 @@ private fun VideoSettingPageContent(
                 listPreference(
                     key = SettingPreferences.PlayerFullMode.name,
                     title = {
-                        Text("全屏播放屏幕方向")
+                        Text("Fullscreen orientation")
                     },
                     summary = {
-                        Text("可以在播放器长按全屏按钮召唤此选项")
+                        Text("Also accessible by long-pressing the fullscreen button in the player")
                     },
                     defaultValue = SettingConstants.PLAYER_FULL_MODE_AUTO,
                     values = viewModel.fullModeSelectionList,
@@ -374,13 +374,13 @@ private fun VideoSettingPageContent(
             multiSelectIntPreference(
                 key = SettingPreferences.PlayerBottomProgressBarShow.name,
                 title = {
-                    Text("底部进度条显示控制")
+                    Text("Bottom progress bar")
                 },
                 summary = { value ->
                     if (value != 0) {
-                        Text("帘幕落下，时间在底边悄悄流淌")
+                        Text("Visible along the bottom edge")
                     } else {
-                        Text("封印之中，底边一片寂静")
+                        Text("Hidden")
                     }
                 },
                 defaultValue = 0,
@@ -390,12 +390,12 @@ private fun VideoSettingPageContent(
             customSetsPreference(
                 key = SettingPreferences.PlayerSpeedValues.name,
                 title = {
-                    Text("自定义倍速菜单")
+                    Text("Custom playback speeds")
                 },
                 defaultValue = SettingConstants.PLAYER_SPEED_SETS,
                 valueText = {
                     Text(
-                        text = it + "倍速",
+                        text = it + "x",
                         modifier = Modifier.widthIn(min = 48.dp),
                         textAlign = TextAlign.Center,
                     )
@@ -410,10 +410,10 @@ private fun VideoSettingPageContent(
             preference(
                 key = "auto_stop_duration",
                 title = {
-                    Text("播放器定时关闭")
+                    Text("Sleep timer")
                 },
                 summary = {
-                    Text("视频播放的时长，而不是实际经过的时间")
+                    Text("Based on video playback duration rather than wall-clock time")
                 },
                 onClick = viewModel::autoStopTimerClick
             )
@@ -464,19 +464,19 @@ private fun VideoSettingPageContent(
             preferenceCategory(
                 key = "subtitle",
                 title = {
-                    Text("字幕设置")
+                    Text("Subtitles")
                 }
             )
             switchPreference(
                 key = SettingPreferences.PlayerSubtitleShow.name,
                 title = {
-                    Text("字幕显示")
+                    Text("Show subtitles")
                 },
                 summary = {
                     if (it) {
-                        Text("字幕功能已打开")
+                        Text("Subtitles enabled")
                     } else {
-                        Text("字幕功能已关闭")
+                        Text("Subtitles disabled")
                     }
                 },
                 defaultValue = true,
@@ -484,10 +484,10 @@ private fun VideoSettingPageContent(
             switchPreference(
                 key = SettingPreferences.PlayerAiSubtitleShow.name,
                 title = {
-                    Text("AI字幕显示")
+                    Text("Show AI subtitles")
                 },
                 summary = {
-                    Text("此AI字幕是指UP主手动生成的AI字幕，并非每个视频都有")
+                    Text("Refers to AI subtitles generated by the Uploader; not available on all videos")
                 },
                 defaultValue = false,
             )
@@ -495,7 +495,7 @@ private fun VideoSettingPageContent(
             preference(
                 key = "subtitle_style",
                 title = {
-                    Text("字幕样式")
+                    Text("Subtitle style")
                 },
                 summary = {
                     // 摘要取真实当前值：与字幕样式页预览读的是同一份数据
@@ -504,7 +504,7 @@ private fun VideoSettingPageContent(
                     }.collectAsState(initial = SubtitleStyleSpec.Default).value
                     Text(
                         "${subtitleSpec.fontSizeDescription()} · " +
-                                "距底部 ${subtitleSpec.bottomMarginDescription()}"
+                                "Bottom margin ${subtitleSpec.bottomMarginDescription()}"
                     )
                 },
                 onClick = viewModel::subtitleStyleClick

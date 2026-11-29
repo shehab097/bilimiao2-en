@@ -98,7 +98,7 @@ fun VideoUpperBox(
                 if (ownerExt != null) {
 //                    Row {
                     Text(
-                        "${NumberUtil.converString(ownerExt.fans)}粉丝",
+                        "${NumberUtil.converString(ownerExt.fans)} followers",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.outline,
                     )

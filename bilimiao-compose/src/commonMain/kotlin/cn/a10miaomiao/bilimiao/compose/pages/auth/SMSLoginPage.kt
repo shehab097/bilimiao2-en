@@ -147,15 +147,15 @@ private class SMSLoginPageViewModel(
             val tel = telNumber.value
             val code = verifyCode.value
             if (captchaKey.isBlank()) {
-                messageDialog.alert("请先获取验证码")
+                messageDialog.alert("Please get a verification code first")
                 return@launch
             }
             if (tel.isBlank()) {
-                messageDialog.alert("请输入手机号")
+                messageDialog.alert("Please enter your phone number")
                 return@launch
             }
             if (code.isBlank()) {
-                messageDialog.alert("请输入验证码")
+                messageDialog.alert("Please enter the verification code")
                 return@launch
             }
             loading.value = true
@@ -191,7 +191,7 @@ private class SMSLoginPageViewModel(
             }
             loading.value = false
         } catch (e: Exception) {
-            GlobalToaster.show("网络错误：$e")
+            GlobalToaster.show("Network error: $e")
             e.printStackTrace()
             loading.value = false
         }
@@ -214,7 +214,7 @@ private class SMSLoginPageViewModel(
 
     fun sendClick() {
         if (telNumber.value.isBlank()) {
-            messageDialog.alert("请输入手机号")
+            messageDialog.alert("Please enter your phone number")
             return
         }
         viewModelScope.launch {
@@ -256,7 +256,7 @@ private class SMSLoginPageViewModel(
             }
             captchaKey = res.requireData().captcha_key!!
             startCountdown(60)
-            GlobalToaster.show("已发送短信验证码")
+            GlobalToaster.show("SMS verification code sent")
             return true
         } else if (res.code == -105 && gt3Result == null) {
             recaptchaUrl = res.requireData().recaptcha_url!!
@@ -287,7 +287,7 @@ private class SMSLoginPageViewModel(
                 put("gt", queryMap["gee_gt"] ?: "")
             }
         } else {
-            messageDialog.alert("加载验证码出现错误")
+            messageDialog.alert("Failed to load CAPTCHA")
             return null
         }
     }
@@ -298,7 +298,7 @@ private class SMSLoginPageViewModel(
 private fun SMSLoginPageCompose(
     viewModel: SMSLoginPageViewModel
 ) {
-    PageConfig(title = "手机号登录")
+    PageConfig(title = "Phone Login")
 
     val windowInsets = localContentInsets()
 
@@ -345,14 +345,14 @@ private fun SMSLoginPageCompose(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "手机号登录",
+                    text = "Phone Login",
                     fontSize = 20.sp,
                     color = MaterialTheme.colorScheme.onBackground
                 )
             }
             TextField(
                 label = {
-                    Text(text = "手机号")
+                    Text(text = "Phone Number")
                 },
                 value = telNumber,
                 onValueChange = viewModel::setTelNumber,
@@ -373,7 +373,7 @@ private fun SMSLoginPageCompose(
             Spacer(modifier = Modifier.height(10.dp))
             TextField(
                 label = {
-                    Text(text = "验证码")
+                    Text(text = "Verification Code")
                 },
                 value = verifyCode,
                 onValueChange = viewModel::setVerifyCode,
@@ -388,9 +388,9 @@ private fun SMSLoginPageCompose(
                             modifier = Modifier.width(120.dp)
                         ) {
                             if (countdown == 0) {
-                                Text(text = "获取验证码")
+                                Text(text = "Get Code")
                             } else {
-                                Text(text = countdown.toString() + "秒")
+                                Text(text = countdown.toString() + "s")
                             }
                         }
                     }
@@ -418,7 +418,7 @@ private fun SMSLoginPageCompose(
                 }
                 Text(
                     modifier = Modifier.padding(horizontal = 5.dp),
-                    text = "登录"
+                    text = "Log In"
                 )
             }
             Spacer(modifier = Modifier.height(windowInsets.bottom))

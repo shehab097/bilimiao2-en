@@ -47,9 +47,9 @@ private class HomeSettingPageViewModel(
 ) : ViewModel(), DIAware {
 
     val entryViews = mapOf(
-        SettingConstants.HOME_ENTRY_VIEW_DEFAULT to "默认",
-        SettingConstants.HOME_ENTRY_VIEW_RECOMMEND to "推荐",
-        SettingConstants.HOME_ENTRY_VIEW_POPULAR to "热门",
+        SettingConstants.HOME_ENTRY_VIEW_DEFAULT to "Default",
+        SettingConstants.HOME_ENTRY_VIEW_RECOMMEND to "Recommended",
+        SettingConstants.HOME_ENTRY_VIEW_POPULAR to "Popular",
     )
 
 }
@@ -60,7 +60,7 @@ private fun HomeSettingPageContent(
     viewModel: HomeSettingPageViewModel
 ) {
     PageConfig(
-        title = "首页设置"
+        title = "Home Settings"
     )
     val windowInsets = localContentInsets()
 
@@ -87,7 +87,7 @@ private fun HomeSettingPageContent(
             preferenceCategory(
                 key = "top_nav",
                 title = {
-                    Text("首页顶部设置")
+                    Text("Home Top Bar")
                 }
             )
             listPreference(
@@ -95,28 +95,28 @@ private fun HomeSettingPageContent(
                 defaultValue = SettingConstants.HOME_ENTRY_VIEW_DEFAULT,
                 type = ListPreferenceType.DROPDOWN_MENU,
                 title = {
-                    Text("首页入口")
+                    Text("Default Home Tab")
                 },
                 summary = {
-                    Text(text = "当前: " + viewModel.entryViews[it])
+                    Text(text = "Current: " + viewModel.entryViews[it])
                 },
                 values = viewModel.entryViews.keys.toList(),
                 valueToText = {
                     val text = viewModel.entryViews[it]
-                    AnnotatedString(text ?: "未知")
+                    AnnotatedString(text ?: "Unknown")
                 },
             )
             switchPreference(
                 key = SettingPreferences.HomeRecommendShow.name,
                 title = {
-                    Text("显示推荐")
+                    Text("Show Recommended")
                 },
                 defaultValue = true,
             )
             switchPreference(
                 key = SettingPreferences.HomePopularShow.name,
                 title = {
-                    Text("显示热门")
+                    Text("Show Popular")
                 },
                 defaultValue = true,
             )
@@ -124,16 +124,16 @@ private fun HomeSettingPageContent(
             preferenceCategory(
                 key = "popular",
                 title = {
-                    Text("热门设置")
+                    Text("Popular Settings")
                 }
             )
             switchPreference(
                 key = SettingPreferences.HomePopularCarryToken.name,
                 title = {
-                    Text("个性化热门列表")
+                    Text("Personalized Popular Feed")
                 },
                 summary = {
-                    Text("修改后需手动刷新列表")
+                    Text("Manual refresh required after changing")
                 },
                 defaultValue = true,
             )
@@ -141,7 +141,7 @@ private fun HomeSettingPageContent(
             preferenceCategory(
                 key = "recommend",
                 title = {
-                    Text("推荐设置")
+                    Text("Recommended Settings")
                 }
             )
             listStylePreference(

@@ -153,10 +153,10 @@ class VideoAspectRatioControllerState(
  * 替换自 animeko 的 renderAspectRatioMode.
  */
 fun renderAspectRatioMode(mode: Int): String = when (mode) {
-    0 -> "适应"
-    1 -> "拉伸"
-    2 -> "裁剪"
-    else -> "适应"
+    0 -> "Fit"
+    1 -> "Stretch"
+    2 -> "Crop"
+    else -> "Fit"
 }
 
 /**
@@ -193,9 +193,9 @@ object PlayerControllerDefaults {
             modifier,
         ) {
             if (isPlaying()) {
-                Icon(Icons.Rounded.Pause, contentDescription = "暂停", Modifier.size(36.dp))
+                Icon(Icons.Rounded.Pause, contentDescription = "Pause", Modifier.size(36.dp))
             } else {
-                Icon(Icons.Rounded.PlayArrow, contentDescription = "播放", Modifier.size(36.dp))
+                Icon(Icons.Rounded.PlayArrow, contentDescription = "Play", Modifier.size(36.dp))
             }
         }
     }
@@ -214,9 +214,9 @@ object PlayerControllerDefaults {
             modifier.testTag(TAG_DANMAKU_ICON_BUTTON),
         ) {
             if (danmakuEnabled) {
-                Icon(Icons.Rounded.Subtitles, contentDescription = "关闭弹幕")
+                Icon(Icons.Rounded.Subtitles, contentDescription = "Disable danmaku")
             } else {
-                Icon(Icons.Rounded.SubtitlesOff, contentDescription = "开启弹幕")
+                Icon(Icons.Rounded.SubtitlesOff, contentDescription = "Enable danmaku")
             }
         }
     }
@@ -255,28 +255,28 @@ object PlayerControllerDefaults {
                         isMute -> {
                             Icon(
                                 Icons.AutoMirrored.Rounded.VolumeOff,
-                                contentDescription = "静音",
+                                contentDescription = "Muted",
                             )
                         }
 
                         volume < 0.33f -> {
                             Icon(
                                 Icons.AutoMirrored.Rounded.VolumeMute,
-                                contentDescription = "音量",
+                                contentDescription = "Volume",
                             )
                         }
 
                         volume < 0.66f -> {
                             Icon(
                                 Icons.AutoMirrored.Rounded.VolumeDown,
-                                contentDescription = "音量",
+                                contentDescription = "Volume",
                             )
                         }
 
                         else -> {
                             Icon(
                                 Icons.AutoMirrored.Rounded.VolumeUp,
-                                contentDescription = "音量",
+                                contentDescription = "Volume",
                             )
                         }
                     }
@@ -355,7 +355,7 @@ object PlayerControllerDefaults {
             onClick,
             modifier,
         ) {
-            Icon(Icons.Rounded.SkipNext, "下一集", Modifier.size(36.dp))
+            Icon(Icons.Rounded.SkipNext, "Next episode", Modifier.size(36.dp))
         }
     }
 
@@ -393,26 +393,26 @@ object PlayerControllerDefaults {
      * 弹幕输入框占位文本列表.
      */
     private val danmakuPlaceholders: List<String> = listOf(
-        "弹幕护体",
-        "前方高能",
-        "哈哈哈哈",
-        "泪目了",
-        "好家伙",
-        "名场面",
-        "草(中日双语)",
-        "快进到...",
-        "此处应有弹幕",
-        "悠悠球",
-        "awsl",
-        "爷青回",
-        "好活当赏",
-        "妙啊",
-        "太强了",
-        "学到了",
-        "下次一定",
-        "催更催更",
-        "沙发",
-        "第一",
+        "Danmaku shield!",
+        "Epic moment ahead!",
+        "Hahaha",
+        "I'm not crying",
+        "Whoa",
+        "Iconic scene",
+        "LOL",
+        "Fast forward to...",
+        "Danmaku belongs here",
+        "Peak!",
+        "Too cute!",
+        "Childhood memories!",
+        "Great work!",
+        "Brilliant!",
+        "So good!",
+        "Learned something new",
+        "Next time for sure",
+        "More episodes please!",
+        "First!",
+        "Early squad!",
     )
 
     fun randomDanmakuPlaceholder(placeholders: List<String> = danmakuPlaceholders): String = placeholders.random()
@@ -432,7 +432,7 @@ object PlayerControllerDefaults {
         modifier: Modifier = Modifier,
     ) {
         IconButton(onClick = onClick, enabled = enabled, modifier = modifier) {
-            Icon(Icons.AutoMirrored.Rounded.Send, contentDescription = "发送")
+            Icon(Icons.AutoMirrored.Rounded.Send, contentDescription = "Send")
         }
     }
 
@@ -465,7 +465,7 @@ object PlayerControllerDefaults {
                 LocalContentColor provides Color.White.copy(alpha = 0.85f),
             ) {
                 Text(
-                    "发送弹幕",
+                    "Send danmaku",
                     style = MaterialTheme.typography.labelLarge,
                 )
                 Icon(Icons.AutoMirrored.Rounded.Send, null)
@@ -650,9 +650,9 @@ object PlayerControllerDefaults {
             contentAlignment = Alignment.Center,
         ) {
             if (isFullscreen) {
-                Icon(Icons.Rounded.FullscreenExit, contentDescription = "退出全屏", Modifier.size(32.dp))
+                Icon(Icons.Rounded.FullscreenExit, contentDescription = "Exit fullscreen", Modifier.size(32.dp))
             } else {
-                Icon(Icons.Rounded.Fullscreen, contentDescription = "全屏", Modifier.size(32.dp))
+                Icon(Icons.Rounded.Fullscreen, contentDescription = "Fullscreen", Modifier.size(32.dp))
             }
             if (menuEnabled) {
                 DropdownMenu(
@@ -677,7 +677,7 @@ object PlayerControllerDefaults {
                                 {
                                     Icon(
                                         Icons.Rounded.Check,
-                                        "已选择",
+                                        "Selected",
                                         Modifier.size(18.dp),
                                     )
                                 }
@@ -761,7 +761,7 @@ object PlayerControllerDefaults {
             modifier = Modifier.testTag(TAG_SPEED_SWITCHER_TEXT_BUTTON),
         ) {
             // formatSpeedValue 简化为 "${speed}x"
-            Text(remember(speed) { if (speed == 1.0f) "倍速" else formatSpeedValue(speed) })
+            Text(remember(speed) { if (speed == 1.0f) "Speed" else formatSpeedValue(speed) })
         }
     }
 
@@ -837,7 +837,7 @@ object PlayerControllerDefaults {
             renderValue = { Text(formatSpeedValue(it)) },
             renderValueExposed = {
                 Text(
-                    if (currentSpeed == 1.0f) "倍速" else formatSpeedValue(currentSpeed),
+                    if (currentSpeed == 1.0f) "Speed" else formatSpeedValue(currentSpeed),
                     maxLines = 1,
                 )
             },
@@ -868,7 +868,7 @@ object PlayerControllerDefaults {
                 ),
                 modifier = Modifier.testTag(TAG_SUBTITLE_SWITCHER_TEXT_BUTTON),
             ) {
-                val label = currentSubtitle?.lan_doc ?: "字幕"
+                val label = currentSubtitle?.lan_doc ?: "Subtitles"
                 Text(
                     label,
                     Modifier.widthIn(max = 64.dp),
@@ -979,7 +979,7 @@ object PlayerControllerDefaults {
                     {
                         Icon(
                             Icons.Rounded.Check,
-                            "已选择",
+                            "Selected",
                             Modifier.size(18.dp),
                         )
                     }
@@ -989,7 +989,7 @@ object PlayerControllerDefaults {
                     {
                         Icon(
                             Icons.Rounded.Lock,
-                            "不可用",
+                            "Unavailable",
                             Modifier.size(18.dp),
                         )
                     }
@@ -1053,7 +1053,7 @@ object PlayerControllerDefaults {
                     {
                         Icon(
                             Icons.Rounded.Check,
-                            "已选择",
+                            "Selected",
                             Modifier.size(18.dp),
                         )
                     }
@@ -1083,7 +1083,7 @@ object PlayerControllerDefaults {
             text = {
                 CompositionLocalProvider(LocalContentColor provides color) {
                     Text(
-                        option?.lan_doc ?: "关闭",
+                        option?.lan_doc ?: "Off",
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -1260,9 +1260,9 @@ object PlayerControllerDefaults {
                     modifier = Modifier.padding(horizontal = 16.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("跳过 OP/ED")
+                    Text("Skip OP/ED")
                     TextButton(onClick = onClick) {
-                        Text("取消")
+                        Text("Cancel")
                     }
                 }
             }

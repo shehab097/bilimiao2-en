@@ -41,7 +41,7 @@ actual fun rememberTextFilePicker(): TextFilePicker {
                 runCatching {
                     context.contentResolver.openOutputStream(uri)?.use {
                         it.write(content.toByteArray())
-                    } ?: error("无法打开输出流")
+                    } ?: error("Failed to open output stream")
                 }.isSuccess
             }
             callback?.invoke(success)

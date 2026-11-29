@@ -310,7 +310,7 @@ class PlayerSession {
                         MediampPlaybackState.ERROR -> playbackStateFlow.update {
                             it.copy(
                                 status = PlaybackStatus.Error,
-                                errorMessage = it.errorMessage ?: "播放出错",
+                                errorMessage = it.errorMessage ?: "Playback error",
                             )
                         }
                         else -> Unit

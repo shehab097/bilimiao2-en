@@ -123,7 +123,7 @@ private sealed class HomePageTab(
 
     data object TimeMachine: HomePageTab(
         id = PageTabIds.HomeTimeMachine,
-        name = "时光姬",
+        name = "Time Machine",
     ) {
         @Composable
         override fun PageContent(pageState: HomePageState) {
@@ -133,7 +133,7 @@ private sealed class HomePageTab(
 
     data object Recommend : HomePageTab(
         id = PageTabIds.HomeRecommend,
-        name = "推荐"
+        name = "Recommended"
     ) {
         @Composable
         override fun PageContent(pageState: HomePageState) {
@@ -143,7 +143,7 @@ private sealed class HomePageTab(
 
     data object Popular : HomePageTab(
         id = PageTabIds.HomePopular,
-        name = "热门"
+        name = "Popular"
     ) {
         @Composable
         override fun PageContent(pageState: HomePageState) {
@@ -309,23 +309,23 @@ private fun HomePageContent(
     viewModel: HomePageViewModel
 ) {
     val pageConfigId = PageConfig(
-        title = "bilimiao\n-\n首页",
+        title = "bilimiao\n-\nHome",
         menu = rememberMyMenu {
             checkable = true
             checkedKey = MenuKeys.home
             myItem {
                 key = MenuKeys.home
-                title = "首页"
+                title = "Home"
                 iconVector = Icons.Filled.Home
             }
             myItem {
                 key = MenuKeys.dynamic
-                title = "动态"
+                title = "Feed"
                 iconVector = Icons.Filled.Icecream
             }
             myItem {
                 key = MenuKeys.searchInHome
-                title = "搜索"
+                title = "Search"
                 iconVector = Icons.Filled.Search
                 action = MenuActions.search
             }
@@ -417,7 +417,7 @@ private fun HomePageContent(
                 }
             },
             title = {
-                Text(text = "有新版本：" + version.versionName)
+                Text(text = "New Version: " + version.versionName)
             },
             text = {
                 // 对齐 bbmiao 的 setMessage：更新内容可能很长，限制最大高度后允许滚动查看，
@@ -442,7 +442,7 @@ private fun HomePageContent(
                         }
                     }
                 ) {
-                    Text(text = "去更新")
+                    Text(text = "Update")
                 }
             },
             dismissButton = if (updateState.isForceUpdate) null else {
@@ -461,12 +461,12 @@ private fun HomePageContent(
                                 updateState.dismiss()
                             }
                         ) {
-                            Text(text = "不再提醒此版本")
+                            Text(text = "Ignore This Version")
                         }
                         TextButton(
                             onClick = { updateState.dismiss() }
                         ) {
-                            Text(text = "取消")
+                            Text(text = "Cancel")
                         }
                     }
                 }

@@ -32,22 +32,22 @@ actual suspend fun saveImageBytes(fileName: String, bytes: ByteArray): SaveImage
                 // Android 10 起通过 MediaStore 写入，不需要任何存储权限
                 SaveImageResult.Success(
                     fileName = saveImageToAlbumQ(context, fileName, bytes),
-                    location = "系统相册",
+                    location = "Gallery",
                 )
             } else {
                 // Android 9 及以下写公共目录仍需要存储权限
                 if (!hasWriteStoragePermission(context)) {
-                    SaveImageResult.Failure("需要存储权限才能保存图片，请在系统设置中授予后重试")
+                    SaveImageResult.Failure("Storage permission is required to save images. Please grant it in system settings and try again.")
                 } else {
                     SaveImageResult.Success(
                         fileName = saveImageToPictures(context, fileName, bytes),
-                        location = "系统相册",
+                        location = "Gallery",
                     )
                 }
             }
         } catch (e: Exception) {
             e.printStackTrace()
-            SaveImageResult.Failure("保存失败：${e.message}")
+            SaveImageResult.Failure("Save failed: ${e.message}")
         }
     }
 
@@ -136,9 +136,9 @@ private fun saveImageToAlbumQ(context: Context, fileName: String, bytes: ByteArr
         put(MediaStore.Images.Media.IS_PENDING, 1)
     }
     val uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, contentValues)
-        ?: throw IOException("无法创建媒体库记录")
+        ?: throw IOException("Failed to create MediaStore entry")
     try {
-        val output = resolver.openOutputStream(uri) ?: throw IOException("无法打开输出流")
+        val output = resolver.openOutputStream(uri) ?: throw IOException("Failed to open output stream")
         output.use {
             it.write(bytes)
             it.flush()
@@ -170,13 +170,13 @@ private fun queryDisplayName(resolver: ContentResolver, uri: Uri): String? = run
 @Suppress("DEPRECATION")
 private fun saveImageToPictures(context: Context, fileName: String, bytes: ByteArray): String {
     if (Environment.getExternalStorageState() != Environment.MEDIA_MOUNTED) {
-        throw IOException("外部存储不可用")
+        throw IOException("External storage unavailable")
     }
     val dir = File(
         Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES),
         ALBUM_DIR_NAME,
     )
-    if (!dir.exists() && !dir.mkdirs()) throw IOException("无法创建目录：${dir.absolutePath}")
+    if (!dir.exists() && !dir.mkdirs()) throw IOException("Failed to create directory: ${dir.absolutePath}")
     val (_, safeName) = resolveImageMeta(fileName, bytes)
     val file = uniqueFile(dir, safeName)
     FileOutputStream(file).use { it.write(bytes) }

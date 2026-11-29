@@ -70,7 +70,7 @@ private sealed class UserSpaceSearchPageTab(
 
     data object Archive: UserSpaceSearchPageTab(
         id = PageTabIds.UserSearchArchive,
-        name = "视频",
+        name = "Videos",
     ) {
         @Composable
         override fun PageContent(mid: Long, keyword: String) {
@@ -80,7 +80,7 @@ private sealed class UserSpaceSearchPageTab(
 
     data object Dynamic : UserSpaceSearchPageTab(
         id = PageTabIds.UserSearchDynamic,
-        name = "动态"
+        name = "Feed"
     ) {
         @Composable
         override fun PageContent(mid: Long, keyword: String) {
@@ -111,16 +111,16 @@ private fun UserSpaceSearchPageContent(
     keyword: String
 ) {
     PageConfig(
-        title = "搜索投稿\n-\n${keyword}",
+        title = "Search Videos\n-\n${keyword}",
         menu = rememberMyMenu {
             myItem {
                 key = MenuKeys.search
-                title = "继续搜索"
+                title = "Search again"
                 iconVector = androidx.compose.material.icons.Icons.Default.Search
             }
         },
         search = SearchConfigInfo(
-            name = "搜索投稿",
+            name = "Search Videos",
             keyword = keyword,
         )
     )

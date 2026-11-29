@@ -118,9 +118,9 @@ internal fun UserFavouriteListContent(
                             )
                             Text(
                                 text = if (folderType == UserFavouriteFolderType.Created) {
-                                    "${it.media_count}个视频 · ${if (it.privacy == 1) "私密" else "公开"}"
+                                    "${it.media_count} videos · ${if (it.privacy == 1) "Private" else "Public"}"
                                 } else {
-                                    "${it.media_count}个视频"
+                                    "${it.media_count} videos"
                                 },
                                 maxLines = 1,
                                 color = MaterialTheme.colorScheme.outline,

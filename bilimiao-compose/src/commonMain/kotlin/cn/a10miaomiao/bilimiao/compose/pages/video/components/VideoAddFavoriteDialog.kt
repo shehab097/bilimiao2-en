@@ -155,7 +155,7 @@ class VideoAddFavoriteDialogState(
                         onChanged(1)
                     }
                     aid = ""
-                    GlobalToaster.show("操作成功")
+                    GlobalToaster.show("Success")
                     dismiss()
                 } else {
                     snackbar.showSnackbar(res.message)
@@ -245,7 +245,7 @@ private fun VideoFavoriteItem(
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     Text(
-                        text = "${count}个内容",
+                        text = "$count items",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -272,7 +272,7 @@ fun VideoAddFavoriteDialog(
                 modifier = Modifier.fillMaxSize()
             ) {
                 Text(
-                    text = "请选择收藏夹",
+                    text = "Select Favorite Folder",
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier
@@ -314,7 +314,7 @@ fun VideoAddFavoriteDialog(
                                     strokeWidth = 3.dp,
                                 )
                                 Text(
-                                    "加载中",
+                                    "Loading...",
                                     modifier = Modifier.padding(start = 5.dp),
                                     color = MaterialTheme.colorScheme.outline,
                                     fontSize = 14.sp,
@@ -355,7 +355,7 @@ fun VideoAddFavoriteDialog(
                                     strokeWidth = 2.dp,
                                 )
                             }
-                            Text(text = "完成")
+                            Text(text = "Done")
                         }
                     }
                 }

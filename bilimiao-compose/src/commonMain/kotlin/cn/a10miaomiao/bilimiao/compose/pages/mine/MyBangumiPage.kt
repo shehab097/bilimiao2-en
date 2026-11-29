@@ -63,7 +63,7 @@ private sealed class MyBangumiPageTab(
 
     data object Bangumi: MyBangumiPageTab(
         id = PageTabIds.MyBangumi["bangumi"],
-        name = "我的追番",
+        name = "My Anime",
     ) {
         @Composable
         override fun PageContent(isActive: Boolean) {
@@ -73,7 +73,7 @@ private sealed class MyBangumiPageTab(
 
     data object Cinema : MyBangumiPageTab(
         id = PageTabIds.MyBangumi["cinema"],
-        name = "我的追剧"
+        name = "My Shows"
     ) {
         @Composable
         override fun PageContent(isActive: Boolean) {
@@ -104,7 +104,7 @@ private fun MyBangumiPageContent(
     type: String = "bangumi",
 ) {
     PageConfig(
-        title = "搜索"
+        title = "Search"
     )
     val windowInsets = localContentInsets()
 

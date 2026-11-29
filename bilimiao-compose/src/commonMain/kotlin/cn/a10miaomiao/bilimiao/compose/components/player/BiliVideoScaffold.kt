@@ -223,8 +223,8 @@ fun BiliVideoScaffold(
     // 对齐旧版逻辑，只有 1 P / 1 集时没有选集的意义，不显示入口。
     // 这里每次重组都重新判断（不做 remember），避免分P/剧集列表在播放源创建后才写入时取到旧值。
     val episodeEntryText = when (val source = currentSource) {
-        is BangumiPlayerSource -> if (source.episodes.size > 1) "剧集" else null
-        is VideoPlayerSource -> if (source.pages.size > 1) "分P" else null
+        is BangumiPlayerSource -> if (source.episodes.size > 1) "Episodes" else null
+        is VideoPlayerSource -> if (source.pages.size > 1) "Parts" else null
         else -> null
     }
 
@@ -272,7 +272,7 @@ fun BiliVideoScaffold(
         if (qualityOptions.isNotEmpty()) {
             add(
                 PlayerMenuSubMenu(
-                    title = "清晰度",
+                    title = "Quality",
                     value = qualityOptions.find { it.quality == currentQuality }?.description
                         ?: qualityOptions.last().description,
                 ) { dismiss ->
@@ -291,7 +291,7 @@ fun BiliVideoScaffold(
         if (speedOptions.isNotEmpty()) {
             add(
                 PlayerMenuSubMenu(
-                    title = "倍速",
+                    title = "Speed",
                     value = formatSpeedValue(playbackSpeed),
                 ) { dismiss ->
                     PlayerControllerDefaults.SpeedMenuItems(
@@ -309,8 +309,8 @@ fun BiliVideoScaffold(
         if (subtitleOptions.size > 1) {
             add(
                 PlayerMenuSubMenu(
-                    title = "字幕",
-                    value = currentSubtitle?.lan_doc ?: "关闭",
+                    title = "Subtitles",
+                    value = currentSubtitle?.lan_doc ?: "Off",
                 ) { dismiss ->
                     PlayerControllerDefaults.SubtitleMenuItems(
                         currentSubtitle = currentSubtitle,
@@ -636,13 +636,13 @@ fun BiliVideoScaffold(
                                     val height = info?.height ?: 9
                                     // 初始动作按钮按当前播放状态给出「暂停」或「播放」
                                     if (!platformContext.enterPictureInPictureMode(width, height, isPlaying)) {
-                                        GlobalToaster.show("此设备不支持小窗播放")
+                                        GlobalToaster.show("Picture-in-picture is not supported on this device")
                                     }
                                 },
                             ) {
                                 Icon(
                                     Icons.Rounded.PictureInPicture,
-                                    "画中画",
+                                    "Picture-in-picture",
                                     tint = LocalContentColor.current,
                                 )
                             }
@@ -793,7 +793,7 @@ fun BiliVideoScaffold(
                     ) {
                         FastForwardIndicator(
                             modifier = Modifier.align(Alignment.TopCenter),
-                            text = "${formatSpeedNumber(fastForwardSpeed)}倍速播放中",
+                            text = "Playing at ${formatSpeedNumber(fastForwardSpeed)}x",
                         )
                     }
                 }
@@ -839,7 +839,7 @@ fun BiliVideoScaffold(
                         PlayerControllerDefaults.DanmakuSendEntry(
                             onClick = {
                                 if (!userStore.isLogin()) {
-                                    GlobalToaster.show("请先登录")
+                                    GlobalToaster.show("Please log in first")
                                 } else {
                                     // 全屏播放时暂停并隐藏控制器，便于输入弹幕
                                     if (isFullscreen && isPlaying) {
@@ -938,7 +938,7 @@ fun BiliVideoScaffold(
                     SmallScreenDanmakuSendButton(
                         onClick = {
                             if (!userStore.isLogin()) {
-                                GlobalToaster.show("请先登录")
+                                GlobalToaster.show("Please log in first")
                             } else {
                                 bottomSheetState.open(SendDanmakuPage())
                             }
@@ -960,7 +960,7 @@ fun BiliVideoScaffold(
                 if (showStatusOverlay && !inPictureInPicture) {
                     if (showErrorOverlay) {
                         PlayerErrorOverlay(
-                            message = errorMessage ?: "播放出错",
+                            message = errorMessage ?: "Playback error",
                             onRetry = { playerDelegate.retry() },
                             onClose = onBack,
                             modifier = Modifier.matchParentSize(),
@@ -1002,7 +1002,7 @@ private fun SmallScreenDanmakuSendButton(
             CompositionLocalProvider(LocalContentColor provides Color.White) {
                 Icon(
                     Icons.AutoMirrored.Rounded.Send,
-                    contentDescription = "发送弹幕",
+                    contentDescription = "Send danmaku",
                 )
             }
         }

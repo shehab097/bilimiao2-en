@@ -108,7 +108,7 @@ fun AppBarHorizontal(
             if (showPointer) {
                 AppBarHorizontalIconButton(
                     icon = Icons.Default.Tune,
-                    contentDescription = "指针",
+                    contentDescription = "Pointer",
                     rotation = if (pointerOrientation) 0f else 180f,
                     onClick = onPointerClick,
                 )
@@ -117,7 +117,7 @@ fun AppBarHorizontal(
             if (showExchange) {
                 AppBarHorizontalIconButton(
                     icon = Icons.Default.SwapVert,
-                    contentDescription = "交换",
+                    contentDescription = "Swap",
                     onClick = onExchangeClick,
                 )
             }

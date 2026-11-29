@@ -128,7 +128,7 @@ fun DynamicModuleDynamicBox(
                     .padding(5.dp)
             ) {
                 Text(
-                    "暂不支持的模块: ${moduleItem::class.simpleName}",
+                    "Unsupported module: ${moduleItem::class.simpleName}",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     style = MaterialTheme.typography.labelSmall,
                 )

@@ -145,7 +145,7 @@ internal fun HomeTimeMachineTimeCard(
     }
     HomeTimeMachineCard(
         iconModel = Res.drawable.ic_time,
-        cardName = "当前时间线",
+        cardName = "Current Timeline",
         onClick = onClick
     ) {
         Column {

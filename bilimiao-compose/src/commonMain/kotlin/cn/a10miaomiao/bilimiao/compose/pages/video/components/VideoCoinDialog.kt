@@ -82,7 +82,7 @@ class VideoCoinDialogState(
                 .json<MessageInfo>()
             withContext(Dispatchers.Main) {
                 if (res.isSuccess) {
-                    GlobalToaster.show("感谢投币")
+                    GlobalToaster.show("Thanks for the coins")
                     dismiss()
                     onChanged(num)
                 } else {
@@ -139,7 +139,7 @@ fun VideoCoinRadioButton(
             ) {
                 Text(
                     text = buildAnnotatedString {
-                        append("给UP主投上 ")
+                        append("Give uploader ")
                         withStyle(
                             style = SpanStyle(
                                 fontSize = 24.sp,
@@ -148,7 +148,7 @@ fun VideoCoinRadioButton(
                         ) {
                             append(num.toString())
                         }
-                        append(" 枚硬币")
+                        append(if (num == 1) " coin" else " coins")
                     },
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -177,7 +177,7 @@ fun VideoCoinDialog(
                 modifier = Modifier.fillMaxSize()
             ) {
                 Text(
-                    text = "请选择投币",
+                    text = "Select Coins",
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier
@@ -236,7 +236,7 @@ fun VideoCoinDialog(
                                     strokeWidth = 2.dp,
                                 )
                             }
-                            Text(text = "确定")
+                            Text(text = "Confirm")
                         }
                     }
                 }

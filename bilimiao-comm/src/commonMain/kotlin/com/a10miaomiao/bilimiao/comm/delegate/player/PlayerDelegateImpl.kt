@@ -200,8 +200,8 @@ class PlayerDelegateImpl(
         if (speed != 1f) {
             val speedText = speed.toString().removeSuffix(".0")
             GlobalToaster.showWithAction(
-                message = "注意，当前为${speedText}倍速",
-                actionLabel = "恢复1倍速",
+                message = "Playing at ${speedText}x speed",
+                actionLabel = "Reset to 1x",
                 // 播放器相关提示走顶部，避免被底部播放控制栏遮挡
                 position = ToastPosition.Top,
                 onAction = { setPlaybackSpeed(1f) },
@@ -238,7 +238,7 @@ class PlayerDelegateImpl(
                 it.copy(
                     status = PlaybackStatus.Loading,
                     errorMessage = null,
-                    loadingMessage = "正在加载弹幕...",
+                    loadingMessage = "Loading danmaku...",
                 )
             }
             segmentUrls = emptyList()
@@ -289,7 +289,7 @@ class PlayerDelegateImpl(
             }
 
                 // 获取播放地址
-                _playbackState.update { it.copy(loadingMessage = "正在获取播放地址...") }
+                _playbackState.update { it.copy(loadingMessage = "Fetching video URL...") }
                 // 「区域限制」设置里手动指定的代理与 upos 服务器：交给播放源决定实际使用的线路
                 session.ensureUposConfigLoaded()
                 // 读取播放参数：清晰度会话内首次从磁盘恢复，视频格式每次按最新设置
@@ -308,7 +308,7 @@ class PlayerDelegateImpl(
                 _playbackState.update {
                     it.copy(
                         duration = sourceInfo.duration,
-                        loadingMessage = "正在启动播放...",
+                        loadingMessage = "Starting playback...",
                     )
                 }
 
@@ -394,7 +394,7 @@ class PlayerDelegateImpl(
                     seekTo(sourceInfo.lastPlayTime)
                     // 播放器相关提示走顶部，避免被底部播放控制栏遮挡
                     GlobalToaster.show(
-                        "自动恢复: ${formatTime(sourceInfo.lastPlayTime)}",
+                        "Resumed from ${formatTime(sourceInfo.lastPlayTime)}",
                         position = ToastPosition.Top,
                     )
                 }
@@ -406,7 +406,7 @@ class PlayerDelegateImpl(
                 _playbackState.update {
                     it.copy(
                         status = PlaybackStatus.Error,
-                        errorMessage = "抱歉您所在地区不可观看！",
+                        errorMessage = "Sorry, this video is not available in your region!",
                     )
                 }
             } catch (e: Exception) {
@@ -414,7 +414,7 @@ class PlayerDelegateImpl(
                 _playbackState.update {
                     it.copy(
                         status = PlaybackStatus.Error,
-                        errorMessage = e.message ?: "播放失败",
+                        errorMessage = e.message ?: "Playback failed",
                     )
                 }
             } finally {
@@ -444,7 +444,7 @@ class PlayerDelegateImpl(
                     .lines()
                     .map { it.trim() }
                     .filter { it.isNotBlank() }
-                val videoUrl = urls.firstOrNull() ?: throw Exception("未找到视频流地址")
+                val videoUrl = urls.firstOrNull() ?: throw Exception("Video stream URL not found")
                 val audioUrl = urls.getOrNull(1)
                 ResolvedPlayback(
                     videoUrl = videoUrl,
@@ -457,7 +457,7 @@ class PlayerDelegateImpl(
                     .lines()
                     .map { it.trim() }
                     .filter { it.isNotBlank() }
-                if (urls.isEmpty()) throw Exception("未找到视频分段地址")
+                if (urls.isEmpty()) throw Exception("Video segment URLs not found")
                 ResolvedPlayback(
                     videoUrl = urls.first(),
                     format = PlaybackFormat.SEGMENTED,
@@ -469,7 +469,7 @@ class PlayerDelegateImpl(
                 // [dash-mpd] 格式: [dash-mpd]\n<videoUrl>\n<mpdXml>
                 val content = trimmed.removePrefix("[dash-mpd]").trim()
                 val lines = content.lines().filter { it.isNotBlank() }
-                val videoUrl = lines.firstOrNull() ?: throw Exception("未找到视频流地址")
+                val videoUrl = lines.firstOrNull() ?: throw Exception("Video stream URL not found")
                 val mpdXml = lines.drop(1).joinToString("\n").trim()
                 if (mpdXml.isNotBlank()) {
                     ResolvedPlayback(

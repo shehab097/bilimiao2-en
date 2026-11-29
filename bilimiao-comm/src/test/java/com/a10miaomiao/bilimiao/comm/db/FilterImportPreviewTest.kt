@@ -17,7 +17,7 @@ class FilterImportPreviewTest {
             duplicated = 3,
             existCount = 2,
         )
-        assertEquals("共 20 条，可导入 15 条，3 条重复，2 条已存在", preview.summary())
+        assertEquals("20 total, 15 importable, 3 duplicate, 2 already exist", preview.summary())
     }
 
     @Test
@@ -29,14 +29,14 @@ class FilterImportPreviewTest {
             existCount = 0,
         )
         val text = preview.summary()
-        assertEquals("共 10 条，可导入 10 条", text)
-        assertTrue("为 0 的项不该出现", "重复" !in text)
-        assertTrue("为 0 的项不该出现", "已存在" !in text)
+        assertEquals("10 total, 10 importable", text)
+        assertTrue("Zero items should not appear", "duplicate" !in text)
+        assertTrue("Zero items should not appear", "already exist" !in text)
     }
 
     @Test
     fun summaryWhenNothingSelectable() {
-        assertEquals("没有可导入的内容", FilterImportPreview().summary())
+        assertEquals("Nothing to import", FilterImportPreview().summary())
     }
 
     @Test
@@ -46,7 +46,7 @@ class FilterImportPreviewTest {
             importable = 5,
             skippedUppers = 2,
         )
-        assertEquals("共 5 条，可导入 5 条，2 条缺少 uid 无法导入", preview.summary())
+        assertEquals("5 total, 5 importable, 2 missing UID (skipped)", preview.summary())
     }
 
     @Test

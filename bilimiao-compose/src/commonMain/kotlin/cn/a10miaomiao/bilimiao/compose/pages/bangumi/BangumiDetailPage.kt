@@ -170,7 +170,7 @@ private class BangumiDetailPageViewModel(
         } catch (e: Exception) {
             e.printStackTrace()
             withContext(Dispatchers.Main) {
-                GlobalToaster.show("无法连接到御坂网络")
+                GlobalToaster.show("Unable to connect to network")
             }
         } finally {
             loading.value = false
@@ -208,7 +208,7 @@ private class BangumiDetailPageViewModel(
         } catch (e: Exception) {
             e.printStackTrace()
             withContext(Dispatchers.Main) {
-                GlobalToaster.show("无法连接到御坂网络")
+                GlobalToaster.show("Unable to connect to network")
             }
         } finally {
             sectionLoading.value = false
@@ -234,9 +234,9 @@ private class BangumiDetailPageViewModel(
                 withContext(Dispatchers.Main) {
                     GlobalToaster.show(
                         if (mode == 1) {
-                            res.result?.toast ?: "追番成功"
+                            res.result?.toast ?: "Followed"
                         } else {
-                            res.result?.toast ?: "已取消追番"
+                            res.result?.toast ?: "Unfollowed"
                         }
                     )
                 }
@@ -247,7 +247,7 @@ private class BangumiDetailPageViewModel(
             }
         } catch (e: Exception) {
             withContext(Dispatchers.Main) {
-                GlobalToaster.show("网络错误")
+                GlobalToaster.show("Network error")
             }
             e.printStackTrace()
         }
@@ -329,7 +329,7 @@ private class BangumiDetailPageViewModel(
                     val url = "https://www.bilibili.com/bangumi/play/ss$id"
                     openUrl(url)
                 } else {
-                    GlobalToaster.show("请等待信息加载完成")
+                    GlobalToaster.show("Please wait for info to finish loading")
                 }
             }
             2 -> {
@@ -338,7 +338,7 @@ private class BangumiDetailPageViewModel(
                 if (info != null) {
                     shareText("${info.season_title} https://www.bilibili.com/bangumi/play/ss${info.season_id}")
                 } else {
-                    GlobalToaster.show("请等待信息加载完成")
+                    GlobalToaster.show("Please wait for info to finish loading")
                 }
             }
             3 -> {
@@ -347,9 +347,9 @@ private class BangumiDetailPageViewModel(
                 if (info != null) {
                     val text = "https://www.bilibili.com/bangumi/play/ss${info.season_id}"
                     copyToClipboard(text)
-                    GlobalToaster.show("已复制：$text")
+                    GlobalToaster.show("Copied: $text")
                 } else {
-                    GlobalToaster.show("请等待信息加载完成")
+                    GlobalToaster.show("Please wait for info to finish loading")
                 }
             }
             4 -> {
@@ -358,7 +358,7 @@ private class BangumiDetailPageViewModel(
                 if (info != null) {
                     bottomSheetState.open(DownloadBangumiCreatePage(info.season_id))
                 } else {
-                    GlobalToaster.show("请等待信息加载完成")
+                    GlobalToaster.show("Please wait for info to finish loading")
                 }
             }
 
@@ -469,40 +469,40 @@ private fun BangumiDetailPageContent(
                     GlobalToaster.show(res.message)
                 }
             } catch (e: Exception) {
-                GlobalToaster.show("网络错误")
+                GlobalToaster.show("Network error")
             }
         }
     }
 
     val pageConfigId = PageConfig(
-        title = detailInfo?.season_title ?: "番剧详情",
+        title = detailInfo?.season_title ?: "Anime Details",
         menu = remember(isFollow) {
             myMenu {
                 myItem {
                     key = MenuKeys.more
                     iconVector = androidx.compose.material.icons.Icons.Default.MoreVert
-                    title = "更多"
+                    title = "More"
 
                     childMenu = myMenu {
                         myItem {
                             key = 1
-                            title = "用浏览器打开"
+                            title = "Open in Browser"
                         }
                         myItem {
                             key = 2
                             title = if (detailInfo != null) {
-                                "分享番剧(${detailInfo.stat.share})"
+                                "Share Anime (${detailInfo.stat.share})"
                             } else {
-                                "分享番剧"
+                                "Share Anime"
                             }
                         }
                         myItem {
                             key = 3
-                            title = "复制链接"
+                            title = "Copy Link"
                         }
                         myItem {
                             key = 4
-                            title = "下载番剧"
+                            title = "Download Anime"
                         }
                     }
                 }
@@ -510,10 +510,10 @@ private fun BangumiDetailPageContent(
                     key = MenuKeys.follow
                     if (isFollow) {
                         iconVector = androidx.compose.material.icons.Icons.Default.Favorite
-                        title = "已追番"
+                        title = "Following"
                     } else {
                         iconVector = androidx.compose.material.icons.Icons.Outlined.FavoriteBorder
-                        title = "追番"
+                        title = "Follow"
                     }
                 }
             }
@@ -629,7 +629,7 @@ private fun BangumiDetailPageContent(
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
                                     Text(
-                                        text = "选择系列：",
+                                        text = "Series: ",
                                         color = MaterialTheme.colorScheme.onSurface,
                                     )
                                     LazyRow(
@@ -699,7 +699,7 @@ private fun BangumiDetailPageContent(
                         item = item,
                         desc = if (item.id == userProgress?.last_ep_id) {
                             val time = NumberUtil.converDuration(userProgress.last_time)
-                            "上次看到 $time"
+                            "Last watched $time"
                         } else null,
                         playerState = playerState,
                         onClick = {
@@ -758,10 +758,10 @@ private fun BangumiDetailPageContent(
                     modifier = Modifier.padding(horizontal = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
-                    Text(text = "上次看到")
+                    Text(text = "Last watched")
                     Text(
                         text = "${if (NumberUtil.isNumber(lastEpIndex)) {
-                            "第${lastEpIndex}话"
+                            "Ep. ${lastEpIndex}"
                         } else {
                             lastEpIndex
                         }} ${NumberUtil.converDuration(it.last_time)}"

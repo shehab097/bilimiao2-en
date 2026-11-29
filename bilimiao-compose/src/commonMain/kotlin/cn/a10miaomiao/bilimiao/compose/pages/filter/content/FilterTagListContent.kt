@@ -64,7 +64,7 @@ internal class FilterTagListContentModel(
         if (filterTagList.indexOf(text) == -1) {
             filterStore.addTag(text)
         } else {
-            GlobalToaster.show("该标签已存在")
+            GlobalToaster.show("Tag already exists")
         }
     }
 
@@ -75,7 +75,7 @@ internal class FilterTagListContentModel(
     fun deleteSelected(selectedMap: Map<String, Int>) {
         val tagList = selectedMap.keys.toList()
         if (tagList.isEmpty()) {
-            GlobalToaster.show("未选择标签")
+            GlobalToaster.show("No tags selected")
         }
         filterStore.deleteTag(tagList)
     }
@@ -109,7 +109,7 @@ internal fun FilterTagListContent() {
     ) {
 
         Text(
-            text = "此功能为实验性功能，仅对首页推荐和热门列表生效，开启标签屏蔽后列表加载可能有性能问题",
+            text = "Experimental: Only applies to Home Recommendations and Popular lists. Enabling tag filtering may affect loading performance.",
             textAlign = TextAlign.Center,
             color = Color.Red,
             modifier = Modifier.padding(bottom = 10.dp)
@@ -134,7 +134,7 @@ internal fun FilterTagListContent() {
                     TextButton(onClick = {
                         selectedMap.clear()
                     }) {
-                        Text(text = "取消全选")
+                        Text(text = "Deselect All")
                     }
                 } else {
                     TextButton(
@@ -145,7 +145,7 @@ internal fun FilterTagListContent() {
                         },
                         enabled = filterTagList.size > 0,
                     ) {
-                        Text(text = "全选")
+                        Text(text = "Select All")
                     }
                 }
 
@@ -159,13 +159,13 @@ internal fun FilterTagListContent() {
                     ),
                     enabled = selectedMap.size > 0
                 ) {
-                    Text(text = "删除选中")
+                    Text(text = "Delete Selected")
                 }
                 Spacer(modifier = Modifier.weight(1f))
                 Button(onClick = {
                     inputMode = -1
                 }) {
-                    Text(text = "添加")
+                    Text(text = "Add")
                 }
             }
 
@@ -209,7 +209,7 @@ internal fun FilterTagListContent() {
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
-                                text = "空空如也\n去添加标签吧\n屏蔽标签会导致加载变慢!",
+                                text = "Nothing here\nAdd a tag to filter\nNote: Tag filtering may slow down loading!",
                                 color = MaterialTheme.colorScheme.outline,
                                 textAlign = TextAlign.Center,
                             )
@@ -240,7 +240,7 @@ internal fun FilterTagListContent() {
 
     fun handleConfirm() {
         if (inputText.isBlank()) {
-            errorText = "请输入标签"
+            errorText = "Please enter a tag"
             return
         }
         if (inputMode < 0) {
@@ -257,16 +257,16 @@ internal fun FilterTagListContent() {
             onDismissRequest = ::handleDismiss,
             title = {
                 if (inputMode < 0) {
-                    Text(text = "添加屏蔽标签")
+                    Text(text = "Add Filtered Tag")
                 } else {
-                    Text(text = "编辑屏蔽标签")
+                    Text(text = "Edit Filtered Tag")
                 }
             },
             text = {
                 Column {
                     TextField(
                         label = {
-                            Text(text = "标签")
+                            Text(text = "Tag")
                         },
                         isError = errorText.isNotBlank(),
                         value = inputText,
@@ -290,14 +290,14 @@ internal fun FilterTagListContent() {
                 TextButton(
                     onClick = ::handleConfirm,
                 ) {
-                    Text("确认添加")
+                    Text("Confirm")
                 }
             },
             dismissButton = {
                 TextButton(
                     onClick = ::handleDismiss,
                 ) {
-                    Text("取消")
+                    Text("Cancel")
                 }
             }
         )

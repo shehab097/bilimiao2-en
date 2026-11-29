@@ -65,7 +65,7 @@ private sealed class MessagePageTab(
     abstract fun PageContent()
     data object Reply : MessagePageTab(
         id = 0,
-        name = "回复我的"
+        name = "Replies"
     ) {
         @Composable
         override fun PageContent() {
@@ -75,7 +75,7 @@ private sealed class MessagePageTab(
 
     data object At : MessagePageTab(
         id = 1,
-        name = "@我的"
+        name = "Mentions"
     ) {
         @Composable
         override fun PageContent() {
@@ -85,7 +85,7 @@ private sealed class MessagePageTab(
 
     data object Like : MessagePageTab(
         id = 2,
-        name = "收到的赞"
+        name = "Likes"
     ) {
         @Composable
         override fun PageContent() {
@@ -119,7 +119,7 @@ private fun MessagePageContent(
     viewModel: MessagePageViewModel
 ) {
     PageConfig(
-        title = "消息通知"
+        title = "Notifications"
     )
     val scope = rememberCoroutineScope()
 

@@ -152,7 +152,7 @@ private fun VideoPagesPageContent(
     viewModel: VideoPagesPageViewModel
 ) {
     PageConfig(
-        title = "视频分P"
+        title = "Video Parts"
     )
     val windowInsets = localContentInsets()
 
@@ -229,7 +229,7 @@ private fun VideoPagesPageContent(
                             )
                             if (isCurrentPlay) {
                                 Text(
-                                    text = "正在播放",
+                                    text = "Playing",
                                     fontSize = 14.sp,
                                     modifier = Modifier.padding(end = 5.dp),
                                     color = MaterialTheme.colorScheme.outline,
@@ -280,7 +280,7 @@ private fun VideoPagesPageContent(
                     modifier = Modifier.padding(horizontal = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
-                    Text(text = "当前播放：")
+                    Text(text = "Now playing:")
                     Text(
                         text = currentPlay.title
                     )

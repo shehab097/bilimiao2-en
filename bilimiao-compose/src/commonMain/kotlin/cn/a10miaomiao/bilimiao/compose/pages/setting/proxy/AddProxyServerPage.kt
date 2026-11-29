@@ -49,11 +49,11 @@ internal class AddProxyServerPageViewModel(
         formState: ProxyServerFormState
     ) {
         if (formState.name.isBlank()) {
-            GlobalToaster.show("请填写服务器名称")
+            GlobalToaster.show("Please enter a server name")
             return
         }
         if (formState.host.isBlank()) {
-            GlobalToaster.show("请填写服务器地址")
+            GlobalToaster.show("Please enter a server address")
             return
         }
         proxyRepository.saveServer(
@@ -78,7 +78,7 @@ internal class AddProxyServerPageViewModel(
                 }
             )
         )
-        GlobalToaster.show("添加成功")
+        GlobalToaster.show("Added successfully")
         pageNavigation.popBackStack()
     }
 }
@@ -88,7 +88,7 @@ internal fun AddProxyServerPageContent(
     viewModel: AddProxyServerPageViewModel
 ) {
     PageConfig(
-        title = "添加代理服务器"
+        title = "Add Proxy Server"
     )
 
     val windowInsets = localContentInsets()
@@ -118,7 +118,7 @@ internal fun AddProxyServerPageContent(
             },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text(text = "添加代理服务器")
+            Text(text = "Add Proxy Server")
         }
     }
 }

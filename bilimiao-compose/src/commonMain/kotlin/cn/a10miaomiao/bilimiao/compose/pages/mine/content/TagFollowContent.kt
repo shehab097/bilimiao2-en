@@ -163,7 +163,7 @@ private class TagFollowContentModel(
             }
         } catch (e: Exception) {
             e.printStackTrace()
-            list.fail.value = "无法连接到御坂网络"
+            list.fail.value = "Unable to connect to the network"
         } finally {
             list.loading.value = false
             isRefreshing.value = false
@@ -223,7 +223,7 @@ private class TagFollowContentModel(
     ) = viewModelScope.launch(Dispatchers.IO) {
         try {
             if (!userStore.isLogin()) {
-                GlobalToaster.show("请先登录")
+                GlobalToaster.show("Please log in first")
                 return@launch
             }
             val item = list.data.value[index]
@@ -250,16 +250,16 @@ private class TagFollowContentModel(
                 }
                 GlobalToaster.show(
                     if (mode == 2) {
-                        "已取消关注"
+                        "Unfollowed"
                     } else {
-                        "关注成功"
+                        "Followed"
                     }
                 )
             } else {
                 GlobalToaster.show(res.message)
             }
         } catch (e: Exception) {
-            GlobalToaster.show("网络错误")
+            GlobalToaster.show("Network error")
             e.printStackTrace()
         }
     }
@@ -285,7 +285,7 @@ private fun AttentionButton(
         Button(
             onClick = {
                 if (!isLogin) {
-                    GlobalToaster.show("请先登录")
+                    GlobalToaster.show("Please log in first")
                     return@Button
                 }
                 if (user.isFollowing) {
@@ -319,7 +319,7 @@ private fun AttentionButton(
             ) {
                 if (!isLogin) {
                     Text(
-                        text = "未登录",
+                        text = "Not logged in",
                         fontSize = 12.sp,
                     )
                 } else if (user.isFollowing) {
@@ -330,7 +330,7 @@ private fun AttentionButton(
                     )
                     Spacer(modifier = Modifier.width(2.dp))
                     Text(
-                        text = "已关注",
+                        text = "Following",
                         fontSize = 12.sp,
                     )
                 } else {
@@ -341,7 +341,7 @@ private fun AttentionButton(
                     )
                     Spacer(modifier = Modifier.width(2.dp))
                     Text(
-                        text = "关注",
+                        text = "Follow",
                         fontSize = 12.sp,
                     )
                 }
@@ -357,7 +357,7 @@ private fun AttentionButton(
                     expanded = false
                 },
                 text = {
-                    Text(text = "取消关注")
+                    Text(text = "Unfollow")
                 }
             )
             DropdownMenuItem(
@@ -371,7 +371,7 @@ private fun AttentionButton(
                     expanded = false
                 },
                 text = {
-                    Text(text = "设置分组")
+                    Text(text = "Set Group")
                 }
             )
         }

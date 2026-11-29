@@ -42,7 +42,7 @@ fun VideoReplyTitleBar(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "视频评论",
+                    text = "Comments",
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onBackground,
                 )
@@ -61,7 +61,7 @@ fun VideoReplyTitleBar(
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.Comment,
-                    contentDescription = "发布评论",
+                    contentDescription = "Post comment",
                     tint = MaterialTheme.colorScheme.onBackground,
                 )
             }
@@ -73,7 +73,7 @@ fun VideoReplyTitleBar(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.Sort,
-                        contentDescription = "列表排序",
+                        contentDescription = "Sort",
                         tint = MaterialTheme.colorScheme.onBackground,
                     )
                 }

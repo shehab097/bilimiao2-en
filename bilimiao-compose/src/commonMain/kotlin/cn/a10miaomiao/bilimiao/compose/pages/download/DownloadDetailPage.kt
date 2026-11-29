@@ -59,7 +59,7 @@ internal class DownloadDetailPageViewModel(
     ) = viewModelScope.launch {
         _loadDownloadDetail(dirPath)
         if (downloadInfo.value == null) {
-            GlobalToaster.show("缓存文件错误")
+            GlobalToaster.show("Download file error")
         }
         launch {
             downloadManager.downloadListVersion.collect {
@@ -172,7 +172,7 @@ internal class DownloadDetailPageViewModel(
     ) {
         val info = downloadInfo?.value ?: return
         downloadManager.deleteDownload(info.dir_path, item.dir_path)
-        GlobalToaster.show("已删除：" + info.title + "-"  +item.title)
+        GlobalToaster.show("Deleted: " + info.title + " - " + item.title)
         _loadDownloadDetail(dirPath)
         if (downloadInfo.value == null) {
             pageNavigation.popBackStack()
@@ -186,7 +186,7 @@ internal fun DownloadDetailPageContent(
     viewModel: DownloadDetailPageViewModel,
 ) {
     PageConfig(
-        title = "下载详情"
+        title = "Download Details"
     )
 
     val windowInsets = localContentInsets()

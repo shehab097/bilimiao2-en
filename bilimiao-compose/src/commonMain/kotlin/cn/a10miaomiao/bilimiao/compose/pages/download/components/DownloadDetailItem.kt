@@ -70,11 +70,11 @@ fun DownloadDetailItem(
                             overflow = TextOverflow.Ellipsis,
                         )
                         val status = if (item.is_completed) {
-                            "已完成下载"
+                            "Completed"
                         } else if (item.cid == curDownload?.id) {
                             curDownload.statusText
                         } else {
-                            "暂停中"
+                            "Paused"
                         }
                         Text(
                             text = status,
@@ -110,7 +110,7 @@ fun DownloadDetailItem(
                                     onDeleteClick()
                                 },
                                 text = {
-                                    Text(text = "删除下载")
+                                    Text(text = "Delete Download")
                                 }
                             )
                         }

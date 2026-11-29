@@ -106,14 +106,14 @@ class SubtitleStyleSettingPage : ComposePage {
     @Composable
     override fun Content() {
         PageConfig(
-            title = "字幕样式"
+            title = "Subtitle Style"
         )
         SubtitleStyleSettingContent()
     }
 }
 
 /** 预览框里的示例字幕（长度足以体现居中与换行） */
-private const val PREVIEW_SUBTITLE_TEXT = "这是一句示例字幕，用来检查字号大小与停靠位置是否合适。"
+private const val PREVIEW_SUBTITLE_TEXT = "This is a sample subtitle to preview font size and bottom position."
 
 /**
  * 单栏布局时顶部 header 的高度，也是 header 可折叠的距离；同时决定单栏下预览的可用高度。
@@ -232,7 +232,7 @@ private fun SubtitleStyleSettingContent() {
             ) {
                 preferenceCategory(
                     key = "size",
-                    title = { Text("字号") }
+                    title = { Text("Font Size") }
                 )
                 if (isPercentFontSize) {
                     // 百分比单位：字号 = 画面**短边** min(宽, 高) × 比例（步长 0.5%）
@@ -247,7 +247,7 @@ private fun SubtitleStyleSettingContent() {
                             onLiveValueChange = {
                                 liveSpec = liveSpec.copy(fontSizePercent = it)
                             },
-                            title = { Text("字号（占画面短边）") },
+                            title = { Text("Font Size (% of short side)") },
                             valueText = { Text("%.1f%%".format(it * 100)) },
                         )
                     }
@@ -265,7 +265,7 @@ private fun SubtitleStyleSettingContent() {
                             onLiveValueChange = {
                                 liveSpec = liveSpec.copy(fontSizeSp = it)
                             },
-                            title = { Text("字号") },
+                            title = { Text("Font Size") },
                             valueText = { Text("${it}sp") },
                         )
                     }
@@ -273,8 +273,8 @@ private fun SubtitleStyleSettingContent() {
                 // 字号单位：紧跟在自己的滑杆下面（字号百分比按画面短边）
                 item(key = "font_size_unit") {
                     UnitChipsRow(
-                        fixedLabel = "固定值（sp）",
-                        percentLabel = "画面短边百分比",
+                        fixedLabel = "Fixed (sp)",
+                        percentLabel = "% of Short Side",
                         currentMode = liveSpec.fontSizeUnitMode,
                         onSelect = onFontSizeUnitChange,
                     )
@@ -282,7 +282,7 @@ private fun SubtitleStyleSettingContent() {
 
                 preferenceCategory(
                     key = "position",
-                    title = { Text("位置") }
+                    title = { Text("Position") }
                 )
                 if (isPercentBottomMargin) {
                     // 百分比单位：距底距离 = 画面高度 × 比例（0% ~ 25%，步长 0.5%）
@@ -297,7 +297,7 @@ private fun SubtitleStyleSettingContent() {
                             onLiveValueChange = {
                                 liveSpec = liveSpec.copy(bottomMarginPercent = it)
                             },
-                            title = { Text("距底部距离（占画面高度）") },
+                            title = { Text("Bottom Margin (% of height)") },
                             valueText = { Text("%.1f%%".format(it * 100)) },
                         )
                     }
@@ -315,9 +315,9 @@ private fun SubtitleStyleSettingContent() {
                             onLiveValueChange = {
                                 liveSpec = liveSpec.copy(bottomMarginDp = it)
                             },
-                            title = { Text("距底部距离") },
+                            title = { Text("Bottom Margin") },
                             summary = {
-                                Text("控制器隐藏时字幕距离画面底部的距离；控制器显示时字幕自动避让到底栏上方")
+                                Text("Distance from bottom when controls are hidden; shifts above the bottom bar when controls are shown")
                             },
                             valueText = { Text("${it}dp") },
                         )
@@ -326,8 +326,8 @@ private fun SubtitleStyleSettingContent() {
                 // 位置单位：紧跟在自己的滑杆下面（距底百分比按画面高度）
                 item(key = "bottom_margin_unit") {
                     UnitChipsRow(
-                        fixedLabel = "固定值（dp）",
-                        percentLabel = "画面高度百分比",
+                        fixedLabel = "Fixed (dp)",
+                        percentLabel = "% of Height",
                         currentMode = liveSpec.bottomMarginUnitMode,
                         onSelect = onBottomMarginUnitChange,
                     )
@@ -335,12 +335,12 @@ private fun SubtitleStyleSettingContent() {
 
                 preferenceCategory(
                     key = "other",
-                    title = { Text("其它") }
+                    title = { Text("Other") }
                 )
                 preference(
                     key = "reset_subtitle_style",
-                    title = { Text("恢复默认") },
-                    summary = { Text("字号 16sp、距底部 12dp，两处都用固定值单位") },
+                    title = { Text("Reset to Default") },
+                    summary = { Text("Font size 16sp, bottom margin 12dp, both in fixed units") },
                     onClick = {
                         // 先改实时值，预览与滑杆立刻回到默认，不必等 DataStore 回显
                         liveSpec = SubtitleStyleSpec.Default
@@ -437,12 +437,12 @@ private fun SubtitlePreviewHeader(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             SliderHintText(
-                text = "距底部 ${spec.bottomMarginDescription()}",
+                text = "Bottom ${spec.bottomMarginDescription()}",
                 textAlign = TextAlign.Start,
                 modifier = Modifier.weight(1f, fill = false),
             )
             SliderHintText(
-                text = "字号 ${spec.fontSizeDescription()}",
+                text = "Size ${spec.fontSizeDescription()}",
                 textAlign = TextAlign.End,
                 modifier = Modifier.weight(1f, fill = false),
             )
@@ -715,7 +715,7 @@ private fun SubtitleStylePreviewCard(
 
             // 左上角：预览比例与参考短边（具体的字号/距底数值改到卡片下方展示）
             AnnotationLabel(
-                text = "预览 16:9 · 参考短边 ${SUBTITLE_PREVIEW_REFERENCE_FRAME_HEIGHT.value.toInt()}dp",
+                text = "Preview 16:9 · Ref. ${SUBTITLE_PREVIEW_REFERENCE_FRAME_HEIGHT.value.toInt()}dp",
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .padding(start = 8.dp, top = 8.dp),

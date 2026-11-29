@@ -175,7 +175,7 @@ internal fun AtMessageContent() {
                     MessageItemBox(
                         avatar = item.user.avatar,
                         nickname = item.user.nickname,
-                        actionText = "在${item.item.business}中@了我",
+                        actionText = "mentioned you in ${item.item.business}",
                         title = item.item.title,
                         sourceContent = item.item.source_content,
                         time = item.at_time,

@@ -251,7 +251,7 @@ private fun ComplexEpisodeItem(
                 }
                 if (currentPlayEpid == episode.id) {
                     Text(
-                        text = "当前播放",
+                        text = "Now Playing",
                         fontSize = 14.sp,
                         modifier = Modifier.padding(end = 5.dp),
                         color = MaterialTheme.colorScheme.primary,
@@ -321,7 +321,7 @@ private fun SimpleEpisodeItem(
                 }
                 if (currentPlayEpid == episode.id) {
                     Text(
-                        text = "当前",
+                        text = "Now",
                         fontSize = 12.sp,
                         modifier = Modifier
                             .padding(start = 2.dp, bottom = 2.dp)
@@ -346,7 +346,7 @@ private fun BangumiEpisodesPageContent(
     viewModel: BangumiEpisodesPageViewModel
 ) {
     PageConfig(
-        title = "番剧剧集"
+        title = "Anime Episodes"
     )
     val windowInsets = localContentInsets()
 
@@ -493,7 +493,7 @@ private fun BangumiEpisodesPageContent(
                     modifier = Modifier.padding(horizontal = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
-                    Text(text = "当前播放：")
+                    Text(text = "Now Playing:")
                     Text(
                         text = currentPlay.title
                     )

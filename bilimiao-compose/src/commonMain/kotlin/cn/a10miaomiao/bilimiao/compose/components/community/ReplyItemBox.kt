@@ -294,7 +294,7 @@ fun ReplyItemBox(
                 )
                 if (isUpper) {
                     Text(
-                        text = "UP主",
+                        text = "Uploader",
                         maxLines = 1,
                         modifier = Modifier
                             .background(

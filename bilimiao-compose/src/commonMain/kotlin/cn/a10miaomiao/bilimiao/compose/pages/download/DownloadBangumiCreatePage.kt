@@ -105,7 +105,7 @@ internal class DownloadBangumiCreatePageViewModel(
             }
         } catch (e: Exception) {
             e.printStackTrace()
-            list.fail.value = "无法连接到御坂网络"
+            list.fail.value = "Unable to connect to the network"
         } finally {
             list.loading.value = false
             isRefreshing.value = false
@@ -158,7 +158,7 @@ internal class DownloadBangumiCreatePageViewModel(
         } catch (e: Exception) {
             e.printStackTrace()
             withContext(Dispatchers.Main) {
-                GlobalToaster.show("无法连接到御坂网络")
+                GlobalToaster.show("Unable to connect to the network")
             }
         }
     }
@@ -189,17 +189,17 @@ internal class DownloadBangumiCreatePageViewModel(
 
     fun startDownload() {
         if (_seasonDetail == null) {
-            GlobalToaster.show("番剧信息未加载")
+            GlobalToaster.show("Anime info not loaded")
             return
         }
         val checkedList = checkedSet.value
         val episodeList = list.data.value
         if (checkedList.isEmpty()) {
-            GlobalToaster.show("请选择分集")
+            GlobalToaster.show("Please select episodes")
             return
         }
         if (acceptQuality.value.quality == 0) {
-            GlobalToaster.show("请选择清晰度")
+            GlobalToaster.show("Please select quality")
             return
         }
         viewModelScope.launch {
@@ -209,7 +209,7 @@ internal class DownloadBangumiCreatePageViewModel(
                 }
             }
             withContext(Dispatchers.Main) {
-                GlobalToaster.show("成功创建${checkedList.size}条记录")
+                GlobalToaster.show("Created ${checkedList.size} download task(s)")
             }
             checkedSet.value = emptySet()
             getDowbloadedList(_sid)
@@ -283,7 +283,7 @@ internal class DownloadBangumiCreatePageViewModel(
                 if (it in acceptDescription.indices) {
                     acceptDescription[it]
                 } else {
-                    "未选择"
+                    "Not selected"
                 }
             }
     }
@@ -376,7 +376,7 @@ internal fun DownloadBangumiCreatePageContent(
     var expandedQualityMenu by remember { mutableStateOf(false) }
 
     PageConfig(
-        title = "创建下载任务"
+        title = "Create Download Task"
     )
 
     Column(
@@ -423,7 +423,7 @@ internal fun DownloadBangumiCreatePageContent(
                                 strokeWidth = 3.dp,
                             )
                             Text(
-                                "加载中",
+                                "Loading...",
                                 modifier = Modifier.padding(start = 5.dp),
                                 color = MaterialTheme.colorScheme.outline,
                                 fontSize = 14.sp,
@@ -454,7 +454,7 @@ internal fun DownloadBangumiCreatePageContent(
                     modifier = Modifier.padding(end = 5.dp),
                     onClick = { expandedQualityMenu = true },
                 ) {
-                    Text(text = "画质：" + acceptQuality.description)
+                    Text(text = "Quality: " + acceptQuality.description)
                 }
                 DropdownMenu(
                     expanded = expandedQualityMenu,
@@ -478,7 +478,7 @@ internal fun DownloadBangumiCreatePageContent(
                 onClick = viewModel::startDownload,
                 enabled = checkedSet.isNotEmpty(),
             ) {
-                Text(text = "开始下载(${checkedSet.size})")
+                Text(text = "Start Download (${checkedSet.size})")
             }
             Spacer(modifier = Modifier.height(windowInsets.bottom + 10.dp))
         }

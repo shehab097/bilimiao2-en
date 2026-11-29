@@ -90,7 +90,7 @@ fun MiniVideoItemBox(
                         modifier = Modifier.size(16.dp),
                         tint = Color.White,
                         imageVector = BilimiaoIcons.Common.Playnum,
-                        contentDescription = "播放量"
+                        contentDescription = "Views"
                     )
                     Text(
                         modifier = Modifier.padding(start = 2.dp),
@@ -103,7 +103,7 @@ fun MiniVideoItemBox(
                         modifier = Modifier.size(16.dp),
                         tint = Color.White,
                         imageVector = BilimiaoIcons.Common.Danmukunum,
-                        contentDescription = "弹幕数"
+                        contentDescription = "Danmaku count"
                     )
                     Text(
                         modifier = Modifier.padding(start = 2.dp),
@@ -117,7 +117,7 @@ fun MiniVideoItemBox(
                     Text(
                         modifier = Modifier.padding(start = 2.dp)
                             .semantics {
-                                contentDescription = "视频时长：$duration"
+                                contentDescription = "Duration: $duration"
                             },
                         text = duration,
                         color = Color.White,
@@ -153,7 +153,7 @@ fun MiniVideoItemBox(
                     modifier = Modifier.size(16.dp),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     imageVector = BilimiaoIcons.Common.Upper,
-                    contentDescription = "UP主",
+                    contentDescription = "Uploader",
                 )
                 Text(
                     modifier = Modifier.padding(start = 2.dp),

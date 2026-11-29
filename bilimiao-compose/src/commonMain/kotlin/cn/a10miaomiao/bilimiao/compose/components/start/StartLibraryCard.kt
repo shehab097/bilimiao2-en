@@ -97,13 +97,13 @@ private fun LibraryFavouriteCard(
     navigateTo: (ComposePage) -> Unit,
 ) {
     LibraryItemCard(
-        "收藏",
+        "Favorites",
         Res.drawable.ic_nav_fav,
         onClick = {
             if (userId != null) {
                 navigateTo(UserFavouritePage(userId.toString()))
             } else {
-                GlobalToaster.show("请先登录喵")
+                GlobalToaster.show("Please log in first")
             }
         },
     ) {
@@ -125,13 +125,13 @@ private fun LibraryFavouriteCard(
                                 )
                             )
                         } else {
-                            GlobalToaster.show("无默认收藏夹信息")
+                            GlobalToaster.show("No default favorites folder")
                         }
                     }
                     .padding(vertical = 4.dp, horizontal = 8.dp)
             )
             Text(
-                text = "我的订阅",
+                text = "Subscriptions",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
@@ -144,14 +144,14 @@ private fun LibraryFavouriteCard(
                                 type = "collected"
                             ))
                         } else {
-                            GlobalToaster.show("请先登录喵")
+                            GlobalToaster.show("Please log in first")
                         }
                     }
                     .padding(vertical = 4.dp, horizontal = 8.dp)
             )
         } else {
             Text(
-                text = "未登录",
+                text = "Not logged in",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.outline,
             )
@@ -168,19 +168,19 @@ private fun LibraryBangumiCard(
     navigateTo: (ComposePage) -> Unit,
 ) {
     LibraryItemCard(
-        "追番/剧",
+        "Following",
         Res.drawable.ic_nav_bangumi,
         onClick = {
             if (userId != null) {
                 navigateTo(MyBangumiPage())
             } else {
-                GlobalToaster.show("请先登录喵")
+                GlobalToaster.show("Please log in first")
             }
         },
     ) {
         if (isLogin) {
             Text(
-                text = "我的追番",
+                text = "My Anime",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
@@ -194,7 +194,7 @@ private fun LibraryBangumiCard(
                     .padding(vertical = 4.dp, horizontal = 8.dp)
             )
             Text(
-                text = "我的追剧",
+                text = "My Shows",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
@@ -209,7 +209,7 @@ private fun LibraryBangumiCard(
             )
         } else {
             Text(
-                text = "未登录",
+                text = "Not logged in",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.outline,
             )
@@ -226,7 +226,7 @@ private fun LibraryHistoryCard(
     navigateTo: (ComposePage) -> Unit,
 ) {
     LibraryItemCard(
-        "历史",
+        "History",
         Res.drawable.ic_nav_history,
         onClick = {
             navigateTo(HistoryPage())
@@ -252,7 +252,7 @@ private fun LibraryHistoryCard(
         }
         if (userLibraryState.history.isEmpty()) {
             Text(
-                text = "无历史记录",
+                text = "No history",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.outline,
             )
@@ -277,13 +277,13 @@ private fun LibraryWatchLaterCard(
     navigateTo: (ComposePage) -> Unit,
 ) {
     LibraryItemCard(
-        "稍后看",
+        "Watch Later",
         Res.drawable.ic_nav_watchlater,
         onClick = {
             if (userId != null) {
                 navigateTo(WatchLaterPage())
             } else {
-                GlobalToaster.show("请先登录喵")
+                GlobalToaster.show("Please log in first")
             }
         },
     ) {
@@ -310,7 +310,7 @@ private fun LibraryWatchLaterCard(
                 Text(
                     modifier = Modifier
                         .padding(vertical = 4.dp, horizontal = 8.dp),
-                    text = "无稍后再看",
+                    text = "No watch later items",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.outline,
                 )
@@ -325,7 +325,7 @@ private fun LibraryWatchLaterCard(
             }
         } else {
             Text(
-                text = "未登录",
+                text = "Not logged in",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.outline,
             )

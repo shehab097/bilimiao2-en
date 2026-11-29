@@ -87,7 +87,7 @@ class CoverViewModel(
                 activity.startActivity(intent)
             }
             else -> {
-                toast("暂不支持查看更多")
+                toast("Viewing more is not supported yet")
             }
         }
     }
@@ -151,7 +151,7 @@ class CoverViewModel(
             }
         } else {
             withContext(Dispatchers.Main) {
-                toast("arc为空")
+                toast("Video info is empty")
             }
         }
     }
@@ -170,7 +170,7 @@ class CoverViewModel(
             }
         } else {
             withContext(Dispatchers.Main) {
-                toast("arc为空")
+                toast("Video info is empty")
             }
         }
     }

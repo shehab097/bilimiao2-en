@@ -44,6 +44,8 @@ import cn.a10miaomiao.bilimiao.compose.common.foundation.horizontalWheelScroll
 import cn.a10miaomiao.bilimiao.compose.pages.time.TimeSettingViewMode
 import kotlinx.coroutines.launch
 
+private val MonthNames = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
 /**
  * 时间选择标签。
  *
@@ -162,7 +164,7 @@ internal fun MonthTime(
             .padding(vertical = 5.dp)
     ) {
         Text(
-            text = "年份",
+            text = "Year",
             color = MaterialTheme.colorScheme.outline,
             modifier = Modifier.padding(vertical = 4.dp),
         )
@@ -193,7 +195,7 @@ internal fun MonthTime(
             }
             ListScrollButton(
                 imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowLeft,
-                contentDescription = "上一年份",
+                contentDescription = "Previous years",
                 enabled = yearListState.canScrollBackward,
                 modifier = Modifier.align(Alignment.CenterStart),
                 onClick = {
@@ -202,7 +204,7 @@ internal fun MonthTime(
             )
             ListScrollButton(
                 imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowRight,
-                contentDescription = "下一年份",
+                contentDescription = "Next years",
                 enabled = yearListState.canScrollForward,
                 modifier = Modifier.align(Alignment.CenterEnd),
                 onClick = {
@@ -212,7 +214,7 @@ internal fun MonthTime(
         }
 
         Text(
-            text = "月份",
+            text = "Month",
             color = MaterialTheme.colorScheme.outline,
             modifier = Modifier.padding(top = 10.dp, bottom = 4.dp),
         )
@@ -224,7 +226,7 @@ internal fun MonthTime(
         ) {
             for (month in 1..12) {
                 TimeChip(
-                    text = "${month}月",
+                    text = MonthNames[month - 1],
                     active = month == timeFrom.month,
                     minWidth = 44.dp,
                     onClick = { viewModel.setMonthTime(timeFrom.year, month) },
@@ -233,7 +235,7 @@ internal fun MonthTime(
         }
 
         Text(
-            text = "已选择时间线：${timeFrom.getValue("-")} 至 ${timeTo.getValue("-")}",
+            text = "Selected timeline: ${timeFrom.getValue("-")} to ${timeTo.getValue("-")}",
             fontSize = 15.sp,
             color = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.padding(top = 10.dp)

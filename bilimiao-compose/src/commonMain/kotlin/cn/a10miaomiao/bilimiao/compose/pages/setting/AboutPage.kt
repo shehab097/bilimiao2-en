@@ -187,7 +187,7 @@ private class AboutPageViewModel(
             }
         } catch (e: Exception) {
             e.printStackTrace()
-            GlobalToaster.show("网络异常，检测失败")
+            GlobalToaster.show("Network error, update check failed")
             versionState.value = AppVersionState.Fail(
                 message = e.message ?: e.toString()
             )
@@ -214,15 +214,15 @@ private class AboutPageViewModel(
 private const val MY_WEBSITE_URL = "https://10miaomiao.cn"
 private const val GITHUB_PROJECT_URL = "https://github.com/10miaomiao/bilimiao2"
 private const val GITEE_PROJECT_URL = "https://gitee.com/10miaomiao/bilimiao2"
-private const val WARN_TEXT = """1、本程序为哔哩哔哩动画的第三方APP，资源均来自哔哩哔哩动画(bilibili.com)
-2、如果侵犯您的合法权益，请及时联系本人以第一时间删除"""
+private const val WARN_TEXT = """1. This is a third-party app for Bilibili; all resources come from Bilibili (bilibili.com).
+2. If this infringes on your legal rights, please contact the author immediately for removal."""
 
 @Composable
 private fun AboutPageContent(
     viewModel: AboutPageViewModel
 ) {
     PageConfig(
-        title = "关于bilimiao"
+        title = "About bilimiao"
     )
     val windowInsets = localContentInsets()
     val platformContext = LocalPlatformContext.current
@@ -271,7 +271,7 @@ private fun AboutPageContent(
                 )
 
                 Text(
-                    text = "哔哩喵~",
+                    text = "Bilimiao~",
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
@@ -282,7 +282,7 @@ private fun AboutPageContent(
                         TextButton(
                             onClick = viewModel::checkUpdate,
                         ) {
-                            Text(text = "检测更新")
+                            Text(text = "Check for Updates")
                         }
                     }
                     AppVersionState.Checking -> {
@@ -290,33 +290,33 @@ private fun AboutPageContent(
                             onClick = {},
                             enabled = false
                         ) {
-                            Text(text = "检测中")
+                            Text(text = "Checking...")
                         }
                     }
                     AppVersionState.NotUpdate -> {
                         TextButton(
                             onClick = viewModel::checkUpdate,
                         ) {
-                            Text(text = "已是最新版本")
+                            Text(text = "Already up to date")
                         }
                     }
                     is AppVersionState.HasUpdate -> {
                         TextButton(
                             onClick = { platformContext.openUrl(versionState.url) },
                         ) {
-                            Text(text = "有新版本：" + versionState.version)
+                            Text(text = "New version: " + versionState.version)
                         }
                     }
                     is AppVersionState.Fail -> {
                         TextButton(
                             onClick = viewModel::checkUpdate,
                         ) {
-                            Text(text = "检测更新失败")
+                            Text(text = "Update check failed")
                         }
                     }
                 }
                 Text(
-                    text = "当前版本：" + viewModel.versionName,
+                    text = "Version: " + viewModel.versionName,
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.outline,
                 )
@@ -331,17 +331,17 @@ private fun AboutPageContent(
                 preferenceCategory(
                     key = "me",
                     title = {
-                        Text("基本信息")
+                        Text("Basic Info")
                     }
                 )
                 preference(
                     key = "author",
                     modifier = Modifier.itemStyle(),
                     title = {
-                        Text("作者")
+                        Text("Author")
                     },
                     summary = {
-                        Text("10喵喵")
+                        Text("10miaomiao")
                     },
                     onClick = {
                         platformContext.openUrl(MY_WEBSITE_URL)
@@ -351,7 +351,7 @@ private fun AboutPageContent(
                     key = "warn",
                     modifier = Modifier.itemStyle(),
                     title = {
-                        Text("使用声明")
+                        Text("Disclaimer")
                     },
                     summary = {
                         Text(WARN_TEXT)
@@ -360,7 +360,7 @@ private fun AboutPageContent(
                 preferenceCategory(
                     key = "url",
                     title = {
-                        Text("开源链接")
+                        Text("Open Source")
                     }
                 )
                 preference(
@@ -392,7 +392,7 @@ private fun AboutPageContent(
                 preferenceCategory(
                     key = "contributors",
                     title = {
-                        Text("贡献者")
+                        Text("Contributors")
                     }
                 )
 

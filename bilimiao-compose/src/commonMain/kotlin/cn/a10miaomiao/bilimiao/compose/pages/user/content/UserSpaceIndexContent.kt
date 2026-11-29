@@ -84,7 +84,7 @@ private fun IndexTitle(
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(text = "查看更多")
+                    Text(text = "View more")
                     Icon(
                         modifier = Modifier
                             .size(20.dp)
@@ -135,7 +135,7 @@ fun UserSpaceIndexContent(
         val archiveData = detailData.archive
         item {
             IndexTitle(
-                title = "视频",
+                title = "Videos",
                 num = archiveData.count.toString(),
                 onClick = {
                     scope.launch {
@@ -176,7 +176,7 @@ fun UserSpaceIndexContent(
         if (favouriteData.count != 0) {
             item {
                 IndexTitle(
-                    title = "收藏",
+                    title = "Favorites",
                     num = favouriteData.count.toString(),
                     onClick = viewModel::toFavouriteList,
                 )
@@ -216,7 +216,7 @@ fun UserSpaceIndexContent(
                                 horizontalAlignment = Alignment.CenterHorizontally,
                             ) {
                                 Text(
-                                    text = "查看更多",
+                                    text = "View more",
                                     color = Color.White,
                                 )
                                 Icon(
@@ -238,7 +238,7 @@ fun UserSpaceIndexContent(
         if (seasonData.count != 0) {
             item {
                 IndexTitle(
-                    title = "追番",
+                    title = "Following",
                     num = seasonData.count.toString(),
                     onClick = {
                         viewModel.toBangumiFollow()
@@ -259,11 +259,11 @@ fun UserSpaceIndexContent(
                             title = it.title,
                             cover = it.cover,
                             desc = if (it.finish == 1) {
-                                "全${it.total_count}话"
+                                "${it.total_count} eps"
                             } else if (it.newest_ep_index == "-1"){
-                                "即将开播"
+                                "Coming soon"
                             } else {
-                                "更新至${it.newest_ep_index}话"
+                                "Ep ${it.newest_ep_index}"
                             },
                             onClick = {
                                 viewModel.toBangumiDetail(it)
@@ -279,7 +279,7 @@ fun UserSpaceIndexContent(
         if (coinArchiveData.count != 0) {
             item {
                 IndexTitle(
-                    title = "最近投币",
+                    title = "Recently Coined",
                     num = coinArchiveData.count.toString(),
                 )
             }
@@ -316,7 +316,7 @@ fun UserSpaceIndexContent(
         if (likeArchiveData.count != 0) {
             item {
                 IndexTitle(
-                    title = "最近点赞",
+                    title = "Recently Liked",
                     num = likeArchiveData.count.toString(),
                     onClick = {
                         viewModel.toLikeArchive()

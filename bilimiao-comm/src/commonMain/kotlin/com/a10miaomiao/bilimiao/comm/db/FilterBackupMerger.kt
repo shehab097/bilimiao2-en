@@ -22,12 +22,12 @@ data class FilterImportPreview(
     /** 为 0 的项不显示 */
     fun summary(): String {
         val parts = mutableListOf<String>()
-        if (total > 0) parts.add("共 $total 条")
-        if (importable > 0) parts.add("可导入 $importable 条")
-        if (duplicated > 0) parts.add("$duplicated 条重复")
-        if (existCount > 0) parts.add("$existCount 条已存在")
-        if (skippedUppers > 0) parts.add("$skippedUppers 条缺少 uid 无法导入")
-        return if (parts.isEmpty()) "没有可导入的内容" else parts.joinToString("，")
+        if (total > 0) parts.add("$total total")
+        if (importable > 0) parts.add("$importable importable")
+        if (duplicated > 0) parts.add("$duplicated duplicate")
+        if (existCount > 0) parts.add("$existCount already exist")
+        if (skippedUppers > 0) parts.add("$skippedUppers missing UID (skipped)")
+        return if (parts.isEmpty()) "Nothing to import" else parts.joinToString(", ")
     }
 }
 
@@ -43,9 +43,9 @@ data class FilterMergeResult(
     val total get() = addedWords + addedTags + addedUppers
 
     fun summary(): String = buildString {
-        append("新增 $addedWords 个屏蔽词、$addedUppers 个 UP 主、$addedTags 个标签")
+        append("Added $addedWords keywords, $addedUppers uploaders, $addedTags tags")
         if (skippedUppers > 0) {
-            append("；跳过 $skippedUppers 个缺少 uid 的 UP 主")
+            append("; skipped $skippedUppers uploaders without UID")
         }
     }
 }

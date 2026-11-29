@@ -132,15 +132,15 @@ internal fun CoverSheet(
         val url = coverUrl ?: return
         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         clipboard.setPrimaryClip(ClipData.newPlainText("imageUrl", url))
-        toast("图片链接已复制到剪切板")
+        toast("Image link copied to clipboard")
     }
 
     suspend fun saveCoverBytes(bytes: ByteArray): Boolean {
         // 封面页是独立 Activity，拿不到主界面的 Toaster，这里用系统 Toast 自己提示
-        val result = saveImageBytes("${fileName.ifBlank { "未命名" }}.jpg", bytes)
+        val result = saveImageBytes("${fileName.ifBlank { "Untitled" }}.jpg", bytes)
         val (message, saved) = when (result) {
             is SaveImageResult.Success ->
-                "已保存至${result.location}，文件名：${result.fileName}" to true
+                "Saved to ${result.location}, filename: ${result.fileName}" to true
             is SaveImageResult.Failure ->
                 result.message to false
         }
@@ -152,13 +152,13 @@ internal fun CoverSheet(
     fun saveCover() {
         val url = coverUrl
         if (url == null) {
-            toast("图片未加载")
+            toast("Image not loaded")
             return
         }
         scope.launch {
             val bytes = fetchOriginalImageBytes(url)
             if (bytes == null) {
-                toast("原图下载失败")
+                toast("Failed to download original image")
                 return@launch
             }
             saveCoverBytes(bytes)
@@ -250,7 +250,7 @@ internal fun CoverSheet(
             )
             Spacer(modifier = Modifier.height(12.dp))
             Text(
-                text = "查看封面 · $fileName",
+                text = "View Cover · $fileName",
                 modifier = Modifier.fillMaxWidth(),
                 color = MaterialTheme.colorScheme.onSurface,
                 style = MaterialTheme.typography.titleMedium,
@@ -273,7 +273,7 @@ internal fun CoverSheet(
                     ) {
                         MiaoAsyncImage(
                             model = coverUrl,
-                            contentDescription = "封面",
+                            contentDescription = "Cover",
                             modifier = Modifier
                                 .fillMaxSize()
                                 .padding(8.dp)
@@ -313,11 +313,11 @@ internal fun CoverSheet(
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
-                            text = "保存封面",
+                            text = "Save Cover",
                             style = MaterialTheme.typography.labelLarge,
                         )
                         Text(
-                            text = "文件名：${fileName.ifBlank { "未命名" }}.jpg",
+                            text = "Filename: ${fileName.ifBlank { "Untitled" }}.jpg",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -332,7 +332,7 @@ internal fun CoverSheet(
                     ) {
                         Icon(
                             imageVector = Icons.Default.MoreVert,
-                            contentDescription = "更多",
+                            contentDescription = "More",
                         )
                     }
                     DropdownMenu(
@@ -340,14 +340,14 @@ internal fun CoverSheet(
                         onDismissRequest = { menuExpanded = false },
                     ) {
                         DropdownMenuItem(
-                            text = { Text("复制封面链接") },
+                            text = { Text("Copy cover link") },
                             onClick = {
                                 menuExpanded = false
                                 copyCoverUrl()
                             },
                         )
                         DropdownMenuItem(
-                            text = { Text("查看更多") },
+                            text = { Text("View more") },
                             onClick = {
                                 menuExpanded = false
                                 viewModel.openMore()

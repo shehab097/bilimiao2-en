@@ -84,9 +84,9 @@ internal class SendDanmakuViewModel(
     val focusRequester = FocusRequester()
 
     internal val danmakuTypeList = listOf<SelectItemInfo<Int>>(
-        SelectItemInfo("滚动", 1),
-        SelectItemInfo("顶部", 5),
-        SelectItemInfo("底部", 4)
+        SelectItemInfo("Scroll", 1),
+        SelectItemInfo("Top", 5),
+        SelectItemInfo("Bottom", 4)
     )
 
     internal val danmakuColorList = listOf<SelectItemInfo<Int>>(
@@ -107,8 +107,8 @@ internal class SendDanmakuViewModel(
     )
 
     internal val danmakuTextSizeList = listOf<SelectItemInfo<Float>>(
-        SelectItemInfo("默认", 25f),
-        SelectItemInfo("较小", 18f),
+        SelectItemInfo("Default", 25f),
+        SelectItemInfo("Small", 18f),
     )
 
     val loading = MutableStateFlow(false)
@@ -136,11 +136,11 @@ internal class SendDanmakuViewModel(
     fun sendDanmaku() {
         val text = danmakuText.value.replace("\n", " ")
         if (text.isBlank()) {
-            GlobalToaster.show("请输入弹幕内容")
+            GlobalToaster.show("Please enter danmaku text")
             return
         }
         if (text.length > 50) {
-            GlobalToaster.show("弹幕内容字数过多")
+            GlobalToaster.show("Danmaku text is too long")
             return
         }
 
@@ -165,7 +165,7 @@ internal class SendDanmakuViewModel(
                 ).awaitCall().json<MessageInfo>()
                 withContext(Dispatchers.Main) {
                     if (res.isSuccess) {
-                        GlobalToaster.show("发送成功")
+                        GlobalToaster.show("Sent")
                         playerDelegate.sendDanmaku(
                             type,
                             text,
@@ -209,7 +209,7 @@ internal fun SendDanmakuPageContent(
     viewModel: SendDanmakuViewModel
 ) {
     PageConfig(
-        title = "发送弹幕"
+        title = "Send Danmaku"
     )
     val windowInsets = localContentInsets()
 
@@ -239,7 +239,7 @@ internal fun SendDanmakuPageContent(
             value = danmakuText,
             onValueChange = viewModel::setDanmakuTextValue,
             label = {
-                Text(text = "弹幕内容")
+                Text(text = "Danmaku content")
             },
             trailingIcon = {
                 Box(
@@ -257,7 +257,7 @@ internal fun SendDanmakuPageContent(
                             )
                         } else {
                             Text(
-                                text = "发送",
+                                text = "Send",
                                 maxLines = 1,
                             )
                         }
@@ -269,7 +269,7 @@ internal fun SendDanmakuPageContent(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                "弹幕位置：",
+                "Position:",
                 color = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier.padding(end = 10.dp),
             )
@@ -297,7 +297,7 @@ internal fun SendDanmakuPageContent(
         ) {
             // 默认为25,极小：12,超小：16,小：18,标准：25,大：36,超大：45,极大：64
             Text(
-                "字体大小：",
+                "Font size:",
                 color = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier.padding(end = 10.dp),
             )
@@ -324,7 +324,7 @@ internal fun SendDanmakuPageContent(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                "弹幕颜色：",
+                "Color:",
                 color = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier.padding(end = 10.dp),
             )

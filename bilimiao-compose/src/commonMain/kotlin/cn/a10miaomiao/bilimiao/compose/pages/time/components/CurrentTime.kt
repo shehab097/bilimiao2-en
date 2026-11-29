@@ -19,12 +19,12 @@ internal fun CurrentTime(
     val timeTo = currentTime.value.timeTo
 
     val text = when (timeTo.month) {
-        1, 2, 3, -> "春天，\n就要来了，\n与你相遇林下的春天，\n就要来了。\n"
-        4 -> "四月，\n还是那个四月。\n但是，这个春天，\n只剩下铛的伴奏，\n再也没有弦的悠扬。\n没有你的春天，\n已经来了。"
-        5, 6, 7 -> "我们所度过的每个平凡的日常\n也许就是连续发生的奇迹。"
-        8 -> "10年後の8月\nまた出会えるのを\n信じて"
-        9, 10 -> "前天是小兔，\n昨天是小鹿，\n今天，\n则是你。"
-        11, 12 -> "这一切都是命运石之门的选择"
+        1, 2, 3, -> "Spring\nis coming soon.\nThe spring I met you\nis coming soon.\n"
+        4 -> "April\nis still the same April.\nYet this spring,\nonly the accompaniment remains,\nwith no more melody of strings.\nA spring without you\nhas come."
+        5, 6, 7 -> "The ordinary days we live through\nmay actually be a series of miracles."
+        8 -> "Believing that we will meet again\nin August, ten years from now."
+        9, 10 -> "The day before yesterday I saw a rabbit,\nyesterday a deer,\nand today,\nyou."
+        11, 12 -> "This is the choice of Steins;Gate."
         else -> "hello world"
     }
 
@@ -41,7 +41,7 @@ internal fun CurrentTime(
             )
         }
         Text(
-            text = "已选择时间线：${timeFrom.getValue("-")} 至 ${timeTo.getValue("-")}",
+            text = "Selected timeline: ${timeFrom.getValue("-")} to ${timeTo.getValue("-")}",
             fontSize = 15.sp,
             color = MaterialTheme.colorScheme.onBackground,
         )

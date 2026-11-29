@@ -52,7 +52,7 @@ fun SearchBox(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
                             imageVector = Icons.Default.Search,
-                            contentDescription = "搜索图标",
+                            contentDescription = "Search",
                             modifier = Modifier.padding(end = 8.dp),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

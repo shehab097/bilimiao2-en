@@ -24,6 +24,6 @@ fun SystemMessageContent() {
     val windowInsets = localContentInsets()
 
     Column {
-        Text(text = "回复我的")
+        Text(text = "Replies")
     }
 }

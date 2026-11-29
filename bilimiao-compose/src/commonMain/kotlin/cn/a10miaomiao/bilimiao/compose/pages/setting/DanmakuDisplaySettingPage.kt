@@ -56,19 +56,19 @@ private class DanmakuDisplaySettingPageViewModel(
     val modeList = listOf(
         Pair(
             SettingPreferences.DanmakuDefault,
-            "默认",
+            "Default",
         ),
         Pair(
             SettingPreferences.DanmakuSmallMode,
-            "小屏",
+            "Small",
         ),
         Pair(
             SettingPreferences.DanmakuFullMode,
-            "全屏",
+            "Fullscreen",
         ),
         Pair(
             SettingPreferences.DanmakuPipMode,
-            "画中画",
+            "PiP",
         )
     )
 }
@@ -81,7 +81,7 @@ private fun DanmakuDisplaySettingPageContent(
     initialMode: String,
 ) {
     PageConfig(
-        title = "弹幕显示设置"
+        title = "Danmaku Display"
     )
     val windowInsets = localContentInsets()
 

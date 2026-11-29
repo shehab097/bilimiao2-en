@@ -68,7 +68,7 @@ private fun ProxySettingPageContent(
     viewModel: ProxySettingPageViewModel
 ) {
     PageConfig(
-        title = "区域限制\n-\n代理设置"
+        title = "Region Unlock\n-\nProxy Settings"
     )
     val windowInsets = localContentInsets()
 
@@ -95,13 +95,13 @@ private fun ProxySettingPageContent(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "代理服务器列表",
+                text = "Proxy Servers",
                 modifier = Modifier.weight(1f),
                 fontSize = 18.sp,
                 color = MaterialTheme.colorScheme.onBackground,
             )
             Button(onClick = viewModel::toAddPage) {
-                Text(text = "添加服务器")
+                Text(text = "Add Server")
             }
         }
 
@@ -131,7 +131,7 @@ private fun ProxySettingPageContent(
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            text = "你还没有添加服务器",
+                            text = "No proxy servers added yet",
                             color = MaterialTheme.colorScheme.outline,
                         )
                     }
@@ -144,7 +144,7 @@ private fun ProxySettingPageContent(
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            text = "下面没有了",
+                            text = "No more items",
                             color = MaterialTheme.colorScheme.outline,
                         )
                     }

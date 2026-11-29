@@ -93,7 +93,7 @@ internal class AndroidPictureInPicture(private val activity: Activity) {
     /** 播放/暂停动作按钮：正在播放时按钮为「暂停」，否则为「播放」 */
     @RequiresApi(Build.VERSION_CODES.O)
     private fun playPauseAction(isPlaying: Boolean): RemoteAction {
-        val title = if (isPlaying) "暂停" else "播放"
+        val title = if (isPlaying) "Pause" else "Play"
         val intent = Intent(ACTION_PLAYBACK).setPackage(activity.packageName)
         val pendingIntent = PendingIntent.getBroadcast(
             activity,

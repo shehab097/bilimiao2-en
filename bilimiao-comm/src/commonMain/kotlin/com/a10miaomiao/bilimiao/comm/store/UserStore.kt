@@ -106,10 +106,10 @@ class UserStore(override val di: DI) :
                 setState {
                     info = null
                 }
-                GlobalToaster.show("登录失效，请重新登录")
+                GlobalToaster.show("Session expired, please log in again")
             }
         } catch (e: Exception) {
-            GlobalToaster.show("无法连接到御坂网络")
+            GlobalToaster.show("Unable to connect to the network")
             e.printStackTrace()
         }
     }

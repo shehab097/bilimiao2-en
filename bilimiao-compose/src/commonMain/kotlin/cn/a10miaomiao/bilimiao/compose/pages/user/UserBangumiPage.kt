@@ -148,7 +148,7 @@ private fun UserBangumiPageContent(
     viewModel: UserBangumiPageViewModel
 ) {
     PageConfig(
-        title = "Ta的追番",
+        title = "Followed Anime",
     )
     val windowInsets = localContentInsets()
 
@@ -182,12 +182,12 @@ private fun UserBangumiPageContent(
                     cover = item.cover,
                     desc = if (item.is_started == 1) {
                         if (item.finish == 1){
-                            "已完结"
+                            "Completed"
                         }else{
-                            "已更新到${item.newest_ep_index}话"
+                            "Up to Ep. ${item.newest_ep_index}"
                         }
                     } else {
-                        "即将开播"
+                        "Coming Soon"
                     },
                     onClick = {
                         viewModel.toBangumiDetail(item)

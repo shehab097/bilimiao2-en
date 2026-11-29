@@ -69,7 +69,7 @@ open class BangumiPlayerSource(
                 // 选取规则与 DashSource.getMDPUrl 内部保持一致：换源要给「实际会播的那条流」
                 // 测速，否则会把另一条 rep 的地址塞进按本条 rep 生成的 MPD
                 val dashVideo = selectDashVideo(dash.video, res.quality, codecId)
-                    ?: throw Exception("未找到可播放的dash视频")
+                    ?: throw Exception("No playable DASH video found")
                 it.height = dashVideo.height
                 it.width = dashVideo.width
                 val audioDash = dash.audio?.firstOrNull()
@@ -229,7 +229,7 @@ open class BangumiPlayerSource(
                 // 选取规则与 DashSource.getMDPUrl 内部保持一致：换源要给「实际会播的那条流」
                 // 测速，否则会把另一条 rep 的地址塞进按本条 rep 生成的 MPD
                 val dashVideo = selectDashVideo(dash.video, res.quality, codecId)
-                    ?: throw Exception("未找到可播放的dash视频")
+                    ?: throw Exception("No playable DASH video found")
                 it.height = dashVideo.height
                 it.width = dashVideo.width
                 val audioDash = dash.audio?.firstOrNull()

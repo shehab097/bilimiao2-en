@@ -50,7 +50,7 @@ internal fun DanmakuDisplaySettingContent(
                 switchPreference(
                     key = danmakuPreferences.enable.name,
                     title = {
-                        Text(text = "启用独立设置")
+                        Text(text = "Enable custom settings")
                     },
                     defaultValue = false,
                 )
@@ -58,7 +58,7 @@ internal fun DanmakuDisplaySettingContent(
             preferenceCategory(
                 key = "display",
                 title = {
-                    Text(text = "显示")
+                    Text(text = "Display")
                 }
             )
             switchPreference(
@@ -67,7 +67,7 @@ internal fun DanmakuDisplaySettingContent(
                     enableSetting
                 },
                 title = {
-                    Text(text = "显示弹幕")
+                    Text(text = "Show Danmaku")
                 },
                 defaultValue = true,
             )
@@ -77,7 +77,7 @@ internal fun DanmakuDisplaySettingContent(
                     enableSetting
                 },
                 title = {
-                    Text(text = "滚动弹幕显示")
+                    Text(text = "Scrolling Danmaku")
                 },
                 defaultValue = true,
             )
@@ -87,7 +87,7 @@ internal fun DanmakuDisplaySettingContent(
                     enableSetting
                 },
                 title = {
-                    Text(text = "顶部弹幕显示")
+                    Text(text = "Top Danmaku")
                 },
                 defaultValue = true,
             )
@@ -97,7 +97,7 @@ internal fun DanmakuDisplaySettingContent(
                     enableSetting
                 },
                 title = {
-                    Text(text = "底部弹幕显示")
+                    Text(text = "Bottom Danmaku")
                 },
                 defaultValue = true,
             )
@@ -107,7 +107,7 @@ internal fun DanmakuDisplaySettingContent(
                     enableSetting
                 },
                 title = {
-                    Text(text = "高级弹幕显示")
+                    Text(text = "Advanced Danmaku")
                 },
                 defaultValue = true,
             )
@@ -118,14 +118,14 @@ internal fun DanmakuDisplaySettingContent(
                     enableSetting
                 },
                 defaultValue = 0,
-                title = { Text(text = "滚动弹幕最大行数") },
+                title = { Text(text = "Max scrolling Danmaku lines") },
                 valueRange = 0..20,
                 valueSteps = 19,
                 valueText = {
                     if (it == 0) {
-                        Text(text = "无限制")
+                        Text(text = "Unlimited")
                     } else {
-                        Text(text = "%d行".format(it))
+                        Text(text = if (it == 1) "1 line" else "%d lines".format(it))
                     }
                 }
             )
@@ -136,14 +136,14 @@ internal fun DanmakuDisplaySettingContent(
                     enableSetting
                 },
                 defaultValue = 0,
-                title = { Text(text = "顶部弹幕最大行数") },
+                title = { Text(text = "Max top Danmaku lines") },
                 valueRange = 0..20,
                 valueSteps = 19,
                 valueText = {
                     if (it == 0) {
-                        Text(text = "无限制")
+                        Text(text = "Unlimited")
                     } else {
-                        Text(text = "%d行".format(it))
+                        Text(text = if (it == 1) "1 line" else "%d lines".format(it))
                     }
                 }
             )
@@ -154,14 +154,14 @@ internal fun DanmakuDisplaySettingContent(
                     enableSetting
                 },
                 defaultValue = 0,
-                title = { Text(text = "底部弹幕最大行数") },
+                title = { Text(text = "Max bottom Danmaku lines") },
                 valueRange = 0..20,
                 valueSteps = 19,
                 valueText = {
                     if (it == 0) {
-                        Text(text = "无限制")
+                        Text(text = "Unlimited")
                     } else {
-                        Text(text = "%d行".format(it))
+                        Text(text = if (it == 1) "1 line" else "%d lines".format(it))
                     }
                 }
             )
@@ -169,7 +169,7 @@ internal fun DanmakuDisplaySettingContent(
             preferenceCategory(
                 key = "font",
                 title = {
-                    Text(text = "字体")
+                    Text(text = "Font")
                 }
             )
             // 字体大小
@@ -179,11 +179,11 @@ internal fun DanmakuDisplaySettingContent(
                     enableSetting
                 },
                 defaultValue = 1f,
-                title = { Text(text = "字体大小") },
+                title = { Text(text = "Font size") },
                 valueRange = 0.1f..4f,
                 valueSteps = 24,
                 valueText = {
-                    Text(text = "%.1f倍".format(it))
+                    Text(text = "%.1fx".format(it))
                 }
             )
             // 不透明度
@@ -193,7 +193,7 @@ internal fun DanmakuDisplaySettingContent(
                     enableSetting
                 },
                 defaultValue = 1f,
-                title = { Text(text = "字体不透明度") },
+                title = { Text(text = "Font opacity") },
                 valueRange = 0f..1f,
                 valueSteps = 99,
                 valueText = {
@@ -204,7 +204,7 @@ internal fun DanmakuDisplaySettingContent(
             preferenceCategory(
                 key = "speed",
                 title = {
-                    Text(text = "速度")
+                    Text(text = "Speed")
                 }
             )
             // 弹幕速度
@@ -214,11 +214,11 @@ internal fun DanmakuDisplaySettingContent(
                     enableSetting
                 },
                 defaultValue = 1f,
-                title = { Text(text = "弹幕速度") },
+                title = { Text(text = "Danmaku speed") },
                 valueRange = 0.1f..2f,
                 valueSteps = 18,
                 valueText = {
-                    Text(text = "%.1f倍".format(it))
+                    Text(text = "%.1fx".format(it))
                 }
             )
 

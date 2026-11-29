@@ -61,7 +61,7 @@ fun VideoEpisodeBox(
             )
             if (isPlaying) {
                 Text(
-                    text = "正在播放",
+                    text = "Playing",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier,

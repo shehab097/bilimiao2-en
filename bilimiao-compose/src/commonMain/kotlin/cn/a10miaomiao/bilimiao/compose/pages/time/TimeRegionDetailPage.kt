@@ -85,7 +85,7 @@ private class TimeRegionDetailPageViewModel(
     private val bottomSheetState by instance<BottomSheetState>()
 
     val timeText = timeSettingStore.stateFlow.stateMap {
-        "${it.timeFrom.getValue("-")}\n至\n${it.timeTo.getValue("-")}"
+        "${it.timeFrom.getValue("-")}\nto\n${it.timeTo.getValue("-")}"
     }
 
     val rankOrder = timeSettingStore.stateFlow.stateMap {
@@ -126,7 +126,7 @@ private fun TimeRegionDetailPageContent(
     val timeText by viewModel.timeText.collectAsState()
     val rankOrder by viewModel.rankOrder.collectAsState()
     val pageConfigId = PageConfig(
-        title = "时光姬\n-\n${viewModel.name}",
+        title = "Time Machine\n-\n${viewModel.name}",
         menu = rememberMyMenu(timeText, rankOrder) {
             myItem {
                 key = MenuKeys.filter
@@ -137,29 +137,29 @@ private fun TimeRegionDetailPageContent(
                     checkedKey = rankOrder
                     myItem {
                         key = 0
-                        title = "播放数"
+                        title = "Views"
                     }
                     myItem {
                         key = 1
-                        title = "评论数"
+                        title = "Comments"
                     }
                     myItem {
                         key = 2
-                        title = "收藏数"
+                        title = "Favorites"
                     }
                     myItem {
                         key = 3
-                        title = "硬币数"
+                        title = "Coins"
                     }
                     myItem {
                         key = 4
-                        title = "弹幕数"
+                        title = "Danmaku"
                     }
                 }
             }
             myItem {
                 key = MenuKeys.time
-                title = "当前时间线"
+                title = "Current Timeline"
                 subTitle = timeText
             }
         },

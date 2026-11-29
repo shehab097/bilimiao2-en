@@ -69,7 +69,7 @@ class TimeSettingViewMode(
                 timeFrom.set(start)
                 timeTo.set(end)
             } else if (start != null) {
-                GlobalToaster.show("时间间隔不能大于30天")
+                GlobalToaster.show("Date range cannot exceed 30 days")
             } else {
                 timeFrom.year = -1
             }
@@ -96,7 +96,7 @@ class TimeSettingViewMode(
             else -> currentTime.value
         })
         if (timeInfo.timeFrom.year == -1) {
-            GlobalToaster.show("请选择时间范围")
+            GlobalToaster.show("Please select a date range")
             return
         }
         timeSettingStore.setTime(

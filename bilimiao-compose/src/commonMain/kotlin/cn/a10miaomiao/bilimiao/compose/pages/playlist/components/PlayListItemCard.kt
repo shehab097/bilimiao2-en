@@ -106,7 +106,7 @@ internal fun PlayListItemCard(
                         text = if (pagesSize < 2)
                             item.ownerName
                         else
-                            "${item.ownerName} · ${pagesSize}个分P",
+                            "${item.ownerName} · ${pagesSize} parts",
                         maxLines = 1,
                         color = MaterialTheme.colorScheme.outline,
                         overflow = TextOverflow.Ellipsis,

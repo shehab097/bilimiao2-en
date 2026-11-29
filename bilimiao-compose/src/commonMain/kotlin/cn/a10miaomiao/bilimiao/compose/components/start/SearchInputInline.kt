@@ -114,7 +114,7 @@ fun SearchInputInline(
 
     fun startSearch(keyword: String) {
         if (keyword.isEmpty()) {
-            GlobalToaster.show("请输入ID或关键字")
+            GlobalToaster.show("Please enter an ID or keyword")
             return
         }
         viewModel.addSearchHistory(keyword)
@@ -128,7 +128,7 @@ fun SearchInputInline(
 
     fun deleteHistory(text: String) {
         viewModel.deleteSearchHistory(text)
-        GlobalToaster.show("已删除")
+        GlobalToaster.show("Deleted")
     }
 
     LaunchedEffect(Unit) {
@@ -211,7 +211,7 @@ fun SearchInputInline(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "搜索历史",
+                        text = "Search History",
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
@@ -225,7 +225,7 @@ fun SearchInputInline(
                                     .height(32.dp),
                                 contentPadding = contentPadding,
                             ) {
-                                Text("清空")
+                                Text("Clear")
                             }
                             Spacer(modifier = Modifier.width(4.dp))
                             TextButton(
@@ -236,7 +236,7 @@ fun SearchInputInline(
                                     .height(32.dp),
                                 contentPadding = contentPadding,
                             ) {
-                                Text("完成")
+                                Text("Done")
                             }
                         } else {
                             TextButton(
@@ -245,7 +245,7 @@ fun SearchInputInline(
                                     .height(32.dp),
                                 contentPadding = contentPadding,
                             ) {
-                                Text("编辑")
+                                Text("Edit")
                             }
                         }
                     }
@@ -283,7 +283,7 @@ fun SearchInputInline(
                                         Text(item.text)
                                         Icon(
                                             imageVector = Icons.Default.Close,
-                                            contentDescription = "删除搜索历史",
+                                            contentDescription = "Delete search history",
                                             modifier = Modifier.size(12.dp),
                                             tint = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
@@ -335,18 +335,18 @@ fun SearchInputInline(
     if (showClearAll) {
         AlertDialog(
             onDismissRequest = { showClearAll = false },
-            title = { Text("确认清空，喵~") },
-            text = { Text("将清空搜索历史关键字") },
+            title = { Text("Confirm Clear") },
+            text = { Text("Clear all search history keywords?") },
             confirmButton = {
                 TextButton(onClick = {
                     viewModel.deleteAllSearchHistory()
-                    GlobalToaster.show("已清空了~")
+                    GlobalToaster.show("Cleared")
                     isEditingHistory = false
                     showClearAll = false
-                }) { Text("确定清空") }
+                }) { Text("Clear") }
             },
             dismissButton = {
-                TextButton(onClick = { showClearAll = false }) { Text("取消") }
+                TextButton(onClick = { showClearAll = false }) { Text("Cancel") }
             }
         )
     }
@@ -397,7 +397,7 @@ private fun SearchTextField(
                     value = text,
                     onValueChange = onTextChange,
                     singleLine = true,
-                    placeholder = { Text("输入ID或关键字") },
+                    placeholder = { Text("Enter ID or keyword") },
                     trailingIcon = {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
@@ -411,7 +411,7 @@ private fun SearchTextField(
                                         Icons.Default.Close,
                                         modifier = Modifier.size(20.dp),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        contentDescription = "清空"
+                                        contentDescription = "Clear"
                                     )
                                 }
                             }
@@ -419,7 +419,7 @@ private fun SearchTextField(
                                 onClick = { onSearch(text.text) },
                                 enabled = text.text.isNotEmpty()
                             ) {
-                                Text("搜索")
+                                Text("Search")
                             }
                         }
                     },
@@ -464,7 +464,7 @@ private fun SearchModeSelector(
         FilterChip(
             selected = mode == 0,
             onClick = { onModeChange(0) },
-            label = { Text("全站搜索") }
+            label = { Text("Search All") }
         )
         pageSearchMethod?.let {
             FilterChip(

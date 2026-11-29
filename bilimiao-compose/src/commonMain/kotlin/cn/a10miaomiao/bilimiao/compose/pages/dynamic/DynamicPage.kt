@@ -59,24 +59,24 @@ private fun DynamicPageContent(
     viewModel: DynamicViewModel
 ) {
     val pageConfigId = PageConfig(
-        title = "bilimiao\n-\n动态",
+        title = "bilimiao\n-\nFeed",
         menu = rememberMyMenu {
             checkable = true
             checkedKey = MenuKeys.dynamic
 
             myItem {
                 key = MenuKeys.home
-                title = "首页"
+                title = "Home"
                 iconVector = androidx.compose.material.icons.Icons.Default.Home
             }
             myItem {
                 key = MenuKeys.dynamic
-                title = "动态"
+                title = "Feed"
                 iconVector = androidx.compose.material.icons.Icons.Default.Icecream
             }
             myItem {
                 key = MenuKeys.searchInHome
-                title = "搜索"
+                title = "Search"
                 iconVector = androidx.compose.material.icons.Icons.Default.Search
                 action = MenuActions.search
             }

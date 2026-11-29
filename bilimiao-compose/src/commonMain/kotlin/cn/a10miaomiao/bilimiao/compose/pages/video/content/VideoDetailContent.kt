@@ -116,34 +116,34 @@ fun VideoDetailContent(
                 myItem {
                     key = MenuKeys.more
                     iconVector = androidx.compose.material.icons.Icons.Default.MoreVert
-                    title = "更多"
+                    title = "More"
                     childMenu = myMenu {
                         myItem {
                             key = 1
                             val shareCount = videoStat?.share
-                            title = if (shareCount != null) "分享($shareCount)" else "分享"
+                            title = if (shareCount != null) "Share ($shareCount)" else "Share"
                         }
                         myItem {
                             key = 2
-                            title = "浏览器打开"
+                            title = "Open in Browser"
                         }
                         myItem {
                             key = 3
-                            title = "复制链接"
+                            title = "Copy Link"
                         }
                         myItem {
                             key = 4
-                            title = "复制AV号"
+                            title = "Copy AV ID"
                         }
                         myItem {
                             key = 5
-                            title = "复制BV号"
+                            title = "Copy BV ID"
                         }
                         // 封面查看页（CoverActivity）只有安卓端实现，桌面端不显示该入口
                         if (platformInfo.platform == Platform.ANDROID) {
                             myItem {
                                 key = 6
-                                title = "查看封面"
+                                title = "View Cover"
                             }
                         }
                     }
@@ -151,36 +151,36 @@ fun VideoDetailContent(
                 myItem {
                     key = MenuKeys.download
                     iconVector = androidx.compose.material.icons.Icons.Default.ArrowDownward
-                    title = "下载"
+                    title = "Download"
                 }
                 myItem {
                     key = MenuKeys.favourite
                     if (videoReqUser.favorite == 1) {
                         iconVector = androidx.compose.material.icons.Icons.Default.Star
-                        title = "已收藏"
+                        title = "Favorited"
                     } else {
                         iconVector = androidx.compose.material.icons.Icons.Default.StarOutline
-                        title = "收藏"
+                        title = "Favorite"
                     }
                 }
                 myItem {
                     key = MenuKeys.add
                     iconVector = androidx.compose.material.icons.Icons.Default.Add
-                    title = "添加至"
+                    title = "Add to"
                     childMenu = myMenu {
                         if (listPosition != -1) {
                             myItem {
                                 key = 11
-                                title = "添加至下一个播放"
+                                title = "Play Next"
                             }
                         }
                         myItem {
                             key = 12
-                            title = "添加至最后一个播放"
+                            title = "Play Last"
                         }
                         myItem {
                             key = 13
-                            title = "添加至稍后再看"
+                            title = "Watch Later"
                         }
                     }
                 }

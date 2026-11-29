@@ -160,7 +160,7 @@ class ReplyEditDialogState(
             val message = input.text
             val params = replyParams
             if (params == null) {
-                snackbar.showSnackbar("参数错误")
+                snackbar.showSnackbar("Invalid parameters")
                 return
             }
             withContext(Dispatchers.Main) {
@@ -312,7 +312,7 @@ private fun ReplyTextField(
             cursorBrush = SolidColor(Color(0xff00897B)),
             decorationBox = { innerTextField ->
                 if (state.textEmpty) {
-                    Text("请发表你的评论", fontSize = 18.sp)
+                    Text("Write a comment...", fontSize = 18.sp)
                 }
                 innerTextField()
             },
@@ -344,7 +344,7 @@ private fun ReplyTextToolbar(
         ) {
             Icon(
                 imageVector = Icons.Default.Mood,
-                contentDescription = "emoji表情",
+                contentDescription = "Emoji",
                 tint = if (visibleEmoji) {
                     MaterialTheme.colorScheme.primary
                 } else {
@@ -379,7 +379,7 @@ private fun ReplyTextToolbar(
                     )
                 } else {
                     Text(
-                        "发布",
+                        "Post",
                         modifier = Modifier.padding(end = 4.dp)
                     )
                     Icon(

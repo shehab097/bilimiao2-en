@@ -127,7 +127,7 @@ fun VideoInfoBox(
                 modifier = Modifier.size(16.dp),
                 tint = MaterialTheme.colorScheme.onBackground,
                 imageVector = BilimiaoIcons.Common.Playnum,
-                contentDescription = "播放量"
+                contentDescription = "Views"
             )
             Text(
                 modifier = Modifier.padding(start = 2.dp),
@@ -140,7 +140,7 @@ fun VideoInfoBox(
                 modifier = Modifier.size(16.dp),
                 tint = MaterialTheme.colorScheme.onBackground,
                 imageVector = BilimiaoIcons.Common.Danmukunum,
-                contentDescription = "弹幕数"
+                contentDescription = "Danmaku"
             )
             Text(
                 modifier = Modifier.padding(start = 2.dp),
@@ -198,7 +198,7 @@ fun VideoInfoBox(
                     contentDescription = null
                 )
                 Text(
-                    text = if (isExpanded) "收起" else "展开",
+                    text = if (isExpanded) "Collapse" else "Expand",
                 )
             }
         }

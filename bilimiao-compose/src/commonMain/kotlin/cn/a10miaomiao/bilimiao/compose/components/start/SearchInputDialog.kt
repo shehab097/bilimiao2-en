@@ -81,7 +81,7 @@ fun SearchInputDialog(
 
     fun startSearch(keyword: String) {
         if (keyword.isEmpty()) {
-            GlobalToaster.show("请输入ID或关键字")
+            GlobalToaster.show("Please enter an ID or keyword")
             return
         }
         viewModel.addSearchHistory(keyword)
@@ -136,7 +136,7 @@ fun SearchInputDialog(
                         trailingContent = {
                             if (item.type == SuggestType.HISTORY) {
                                 TextButton(onClick = { pendingDelete = item.value }) {
-                                    Text("删除")
+                                    Text("Delete")
                                 }
                             }
                         },
@@ -169,12 +169,12 @@ fun SearchInputDialog(
                         FilterChip(
                             selected = mode == 0,
                             onClick = { mode = 0 },
-                            label = { Text("全站搜索") }
+                            label = { Text("Search All") }
                         )
                         FilterChip(
                             selected = mode == 1,
                             onClick = { mode = 1 },
-                            label = { Text(selfSearchName ?: "当前页内") }
+                            label = { Text(selfSearchName ?: "Current Page") }
                         )
                         Spacer(modifier = Modifier.weight(1f))
                     }
@@ -190,7 +190,7 @@ fun SearchInputDialog(
                             value = text,
                             onValueChange = { text = it },
                             singleLine = true,
-                            placeholder = { Text("输入ID或关键字") },
+                            placeholder = { Text("Enter ID or keyword") },
                             leadingIcon = { Icon(
                                 imageVector = Icons.Default.Search,
                                 contentDescription = null
@@ -198,7 +198,7 @@ fun SearchInputDialog(
                             trailingIcon = {
                                 if (text.isNotEmpty()) {
                                     IconButton(onClick = { text = "" }) {
-                                        Icon(Icons.Default.Close, contentDescription = "清空")
+                                        Icon(Icons.Default.Close, contentDescription = "Clear")
                                     }
                                 }
                             },
@@ -227,19 +227,19 @@ fun SearchInputDialog(
     pendingDelete?.let { value ->
         AlertDialog(
             onDismissRequest = { pendingDelete = null },
-            title = { Text("确认删除，喵~") },
-            text = { Text("将删除搜索历史关键字") },
+            title = { Text("Confirm Delete") },
+            text = { Text("Delete this search history keyword?") },
             confirmButton = {
                 TextButton(onClick = {
                     viewModel.deleteSearchHistory(value)
-                    GlobalToaster.show("已删除")
+                    GlobalToaster.show("Deleted")
                     pendingDelete = null
-                }) { Text("确定") }
+                }) { Text("Confirm") }
             },
             dismissButton = {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TextButton(onClick = { showClearAll = true; pendingDelete = null }) { Text("清空全部") }
-                    TextButton(onClick = { pendingDelete = null }) { Text("取消") }
+                    TextButton(onClick = { showClearAll = true; pendingDelete = null }) { Text("Clear All") }
+                    TextButton(onClick = { pendingDelete = null }) { Text("Cancel") }
                 }
             }
         )
@@ -248,17 +248,17 @@ fun SearchInputDialog(
     if (showClearAll) {
         AlertDialog(
             onDismissRequest = { showClearAll = false },
-            title = { Text("确认清空，喵~") },
-            text = { Text("将清空搜索历史关键字") },
+            title = { Text("Confirm Clear") },
+            text = { Text("Clear all search history keywords?") },
             confirmButton = {
                 TextButton(onClick = {
                     viewModel.deleteAllSearchHistory()
-                    GlobalToaster.show("已清空了~")
+                    GlobalToaster.show("Cleared")
                     showClearAll = false
-                }) { Text("确定清空") }
+                }) { Text("Clear") }
             },
             dismissButton = {
-                TextButton(onClick = { showClearAll = false }) { Text("取消") }
+                TextButton(onClick = { showClearAll = false }) { Text("Cancel") }
             }
         )
     }

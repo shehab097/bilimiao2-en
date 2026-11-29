@@ -74,7 +74,7 @@ fun ListStylePreference(
     Preference(
         modifier = modifier,
         title = {
-            Text("列表样式")
+            Text("List style")
         },
         summary = {
             Row(
@@ -114,7 +114,7 @@ fun ListStylePreference(
                             )
                         }
                         Text(
-                            text = "列表式",
+                            text = "List",
                             color = if (value == 0) {
                                 MaterialTheme.colorScheme.primary
                             } else {
@@ -156,7 +156,7 @@ fun ListStylePreference(
                             )
                         }
                         Text(
-                            text = "卡片式",
+                            text = "Card",
                             color = if (value == 1) {
                                 MaterialTheme.colorScheme.primary
                             } else {

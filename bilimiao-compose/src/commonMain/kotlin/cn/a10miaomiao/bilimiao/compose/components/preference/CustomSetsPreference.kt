@@ -108,7 +108,7 @@ fun CustomSetsPreference(
                             if (valueCanEdit(text)) {
                                 editDialogState.value = EditDialogState.Update(text)
                             } else {
-                                GlobalToaster.show("禁止编辑")
+                                GlobalToaster.show("Cannot edit")
                             }
                         },
                         label = {
@@ -146,22 +146,22 @@ fun CustomSetsPreference(
                     onClick = {
                         val v = text.value.toDoubleOrNull()
                         if (v == null || v <= 0) {
-                            errorMessage.value = "请输入有效值"
+                            errorMessage.value = "Please enter a valid value"
                         } else if(v > 10) {
-                            errorMessage.value = "最高10倍速"
+                            errorMessage.value = "Maximum 10x speed"
                         } else if(v in value.map { it.toDouble() }) {
-                            errorMessage.value = "已存在$v"
+                            errorMessage.value = "$v already exists"
                         } else {
                             onValueChange(setOf(
                                 *value.toTypedArray(),
                                 v.toString(),
                             ))
                             editDialogState.value = EditDialogState.Closed
-                            GlobalToaster.show("添加成功")
+                            GlobalToaster.show("Added")
                         }
                     }
                 ) {
-                    Text(text = "确认添加")
+                    Text(text = "Add")
                 }
             },
             dismissButton = {
@@ -170,11 +170,11 @@ fun CustomSetsPreference(
                         editDialogState.value = EditDialogState.Closed
                     }
                 ) {
-                    Text(text = "取消")
+                    Text(text = "Cancel")
                 }
             },
             title = {
-                Text(text = "添加")
+                Text(text = "Add")
             },
             text = {
                 TextField(
@@ -184,7 +184,7 @@ fun CustomSetsPreference(
                         keyboardType = KeyboardType.Number,
                     ),
                     placeholder = {
-                        Text("输入值")
+                        Text("Enter value")
                     },
                     supportingText = {
                         if (errorMessage.value.isNotEmpty()) {
@@ -212,11 +212,11 @@ fun CustomSetsPreference(
                             }.toSet()
                         )
                         editDialogState.value = EditDialogState.Closed
-                        GlobalToaster.show("移除成功")
+                        GlobalToaster.show("Removed")
                     }
                 ) {
                     Text(
-                        text = "移除",
+                        text = "Remove",
                         color = MaterialTheme.colorScheme.error,
                     )
                 }
@@ -227,11 +227,11 @@ fun CustomSetsPreference(
                         editDialogState.value = EditDialogState.Closed
                     }
                 ) {
-                    Text(text = "取消")
+                    Text(text = "Cancel")
                 }
             },
             title = {
-                Text(text = "编辑")
+                Text(text = "Edit")
             },
             text = {
                 TextField(

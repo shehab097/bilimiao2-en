@@ -93,7 +93,7 @@ fun VideoCoverBox(
             if (progress != 0L && progressTitle.isNotBlank()) {
                 Text(
                     modifier = Modifier.weight(1f),
-                    text = "上次看到：${progressTitle}",
+                    text = "Last watched: ${progressTitle}",
                     color = Color.White,
                     style = MaterialTheme.typography.bodyMedium,
                 )
@@ -110,7 +110,7 @@ fun VideoCoverBox(
                 Text(
                     modifier = Modifier
                         .semantics {
-                            contentDescription = "视频时长：$durationText"
+                            contentDescription = "Duration: $durationText"
                         },
                     text = durationText,
                     color = Color.White,
@@ -122,7 +122,7 @@ fun VideoCoverBox(
                 Text(
                     modifier = Modifier
                         .semantics {
-                            contentDescription = "视频时长：$durationText，观看进度：$progressText"
+                            contentDescription = "Duration: $durationText, Progress: $progressText"
                         },
                     text = "$progressText/$durationText",
                     color = Color.White,
@@ -132,7 +132,7 @@ fun VideoCoverBox(
         }
         Image(
             painter = painterResource(Res.drawable.ic_bili_tv_play),
-            contentDescription = "立即播放",
+            contentDescription = "Play now",
             modifier = Modifier
                 .align(Alignment.Center)
                 .width(50.dp),

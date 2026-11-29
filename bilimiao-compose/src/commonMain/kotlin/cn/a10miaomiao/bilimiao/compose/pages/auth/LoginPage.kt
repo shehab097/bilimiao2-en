@@ -104,11 +104,11 @@ private class LoginPageViewModel(
     ) = viewModelScope.launch(Dispatchers.IO) {
         try {
             if (userName.value.isBlank()) {
-                messageDialog.alert("请输入用户名/邮箱/手机号")
+                messageDialog.alert("Please enter username, email, or phone number")
                 return@launch
             }
             if (password.value.isBlank()) {
-                messageDialog.alert("请输入密码")
+                messageDialog.alert("Please enter password")
                 return@launch
             }
             loading.value = true
@@ -142,7 +142,7 @@ private class LoginPageViewModel(
                         authInfo()
                     } else if (loginInfo.url != null && "tmp_token=" in loginInfo.url) {
                         messageDialog.open(
-                            title = "提示",
+                            title = "Notice",
                             text = loginInfo.message,
                             confirmButton = {
                                 TextButton(
@@ -165,13 +165,13 @@ private class LoginPageViewModel(
                                         messageDialog.close()
                                     }
                                 ) {
-                                    Text("请往验证")
+                                    Text("Verify")
                                 }
                             }
                         )
                     } else {
                         messageDialog.open(
-                            title = "登录失败，请稍后重试：" + loginInfo.status,
+                            title = "Login failed, please try again later: " + loginInfo.status,
                             text = loginInfo.message,
                             confirmButton = {
                                 if (!loginInfo.url.isNullOrBlank()) {
@@ -180,7 +180,7 @@ private class LoginPageViewModel(
                                             pageNavigation.launchWebBrowser(loginInfo.url)
                                         }
                                     ) {
-                                        Text("查看")
+                                        Text("View")
                                     }
                                 }
                             }
@@ -252,7 +252,7 @@ private class LoginPageViewModel(
                 put("gt", queryMap["gee_gt"] ?: "")
             }
         } else {
-            messageDialog.alert("加载验证码出现错误")
+            messageDialog.alert("Failed to load CAPTCHA")
             return null
         }
     }
@@ -274,7 +274,7 @@ private class LoginPageViewModel(
 private fun LoginPageContent(
     viewModel: LoginPageViewModel
 ) {
-    PageConfig(title = "登录BILIBILI")
+    PageConfig(title = "Log in to Bilibili")
     val userStore: UserStore by rememberInstance()
     val windowInsets = localContentInsets()
 
@@ -321,20 +321,20 @@ private fun LoginPageContent(
             if (passwordIsFocus) {
                 Image(
                     painter = painterResource(Res.drawable.ic_22_hide),
-                    contentDescription = "22娘遮眼",
+                    contentDescription = "22 covering eyes",
                 )
                 Image(
                     painter = painterResource(Res.drawable.ic_33_hide),
-                    contentDescription = "33娘遮眼",
+                    contentDescription = "33 covering eyes",
                 )
             } else {
                 Image(
                     painter = painterResource(Res.drawable.ic_22),
-                    contentDescription = "22娘",
+                    contentDescription = "22",
                 )
                 Image(
                     painter = painterResource(Res.drawable.ic_33),
-                    contentDescription = "33娘",
+                    contentDescription = "33",
                 )
             }
         }
@@ -352,14 +352,14 @@ private fun LoginPageContent(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "登录Bilibili",
+                    text = "Log in to Bilibili",
                     fontSize = 20.sp,
                     color = MaterialTheme.colorScheme.onBackground
                 )
             }
             TextField(
                 label = {
-                    Text(text = "用户名/邮箱/手机号")
+                    Text(text = "Username / Email / Phone")
                 },
                 value = userName,
                 onValueChange = viewModel::setUserName,
@@ -371,7 +371,7 @@ private fun LoginPageContent(
             Spacer(modifier = Modifier.height(10.dp))
             TextField(
                 label = {
-                    Text(text = "密码")
+                    Text(text = "Password")
                 },
                 value = password,
                 onValueChange = viewModel::setPassword,
@@ -404,7 +404,7 @@ private fun LoginPageContent(
                 }
                 Text(
                     modifier = Modifier.padding(horizontal = 5.dp),
-                    text = "登录"
+                    text = "Log In"
                 )
             }
             Spacer(modifier = Modifier.height(10.dp))
@@ -413,11 +413,11 @@ private fun LoginPageContent(
                 horizontalArrangement = Arrangement.Center,
             ) {
                 TextButton(onClick = viewModel::toSMSLogin) {
-                    Text(text = "手机号登录")
+                    Text(text = "Phone Login")
                 }
                 Spacer(modifier = Modifier.width(20.dp))
                 TextButton(onClick = viewModel::toQrLogin) {
-                    Text(text = "二维码登录")
+                    Text(text = "QR Code Login")
                 }
             }
             Spacer(modifier = Modifier.height(windowInsets.bottom))

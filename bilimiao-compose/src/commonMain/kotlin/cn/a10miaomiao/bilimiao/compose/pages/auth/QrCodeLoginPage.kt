@@ -134,7 +134,7 @@ private class QrCodeLoginPageViewModel(
                 }
                 86038, -3 -> {
                     // 过期、失效
-                    error.value = "二维码已过期，请刷新"
+                    error.value = "QR code expired, please refresh"
                 }
                 0 -> {
                     // 成功
@@ -144,7 +144,7 @@ private class QrCodeLoginPageViewModel(
                 }
                 else -> {
                     // 发生错误
-                    error.value = "登录失败，请稍后重试\n" + res.message
+                    error.value = "Login failed, please try again later\n" + res.message
                 }
             }
         } catch (e: Exception) {
@@ -178,7 +178,7 @@ private fun QrCodeLoginPageContent(
     viewModel: QrCodeLoginPageViewModel
 ) {
     PageConfig(
-        title = "二微码登录"
+        title = "QR Code Login"
     )
     val windowInsets = localContentInsets()
 
@@ -224,7 +224,7 @@ private fun QrCodeLoginPageContent(
         ) {
             Spacer(modifier = Modifier.height(windowInsets.topDp.dp))
             Text(
-                text = "请使用哔哩哔哩客户端扫码登录",
+                text = "Scan with the Bilibili app to log in",
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 50.dp),
@@ -256,7 +256,7 @@ private fun QrCodeLoginPageContent(
                                 .background(MaterialTheme.colorScheme.background.copy(alpha = 0.8f))
                         ) {
                             Text(
-                                text = "扫描成功\n\n请在扫码端确认登录",
+                                text = "Scanned successfully\n\nPlease confirm login on your device",
                                 textAlign = TextAlign.Center,
                                 color = MaterialTheme.colorScheme.onBackground,
                                 fontSize = 20.sp,
@@ -292,7 +292,7 @@ private fun QrCodeLoginPageContent(
                             .align(Alignment.BottomCenter),
                     ) {
                         Text(
-                            text = "重新加载"
+                            text = "Reload"
                         )
                     }
                 }

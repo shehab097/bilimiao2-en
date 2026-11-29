@@ -53,7 +53,7 @@ fun StartSearchCard(
             )
             Text(
                 modifier = Modifier.weight(1f),
-                text = "请输入ID或关键字",
+                text = "Enter ID or keyword",
                 color = MaterialTheme.colorScheme.onSurface,
                 style = MaterialTheme.typography.bodyMedium,
             )

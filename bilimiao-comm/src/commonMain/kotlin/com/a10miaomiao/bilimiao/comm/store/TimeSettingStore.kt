@@ -67,12 +67,12 @@ class TimeSettingStore(override val di: DI) :
 
     fun getRankOrderText(): String {
         return when (state.rankOrder) {
-            "click" -> "播放数"
-            "scores" -> "评论数"
-            "stow" -> "收藏数"
-            "coin" -> "硬币数"
-            "dm" -> "弹幕数"
-            else -> "播放数"
+            "click" -> "Views"
+            "scores" -> "Comments"
+            "stow" -> "Favorites"
+            "coin" -> "Coins"
+            "dm" -> "Danmaku"
+            else -> "Views"
         }
     }
 

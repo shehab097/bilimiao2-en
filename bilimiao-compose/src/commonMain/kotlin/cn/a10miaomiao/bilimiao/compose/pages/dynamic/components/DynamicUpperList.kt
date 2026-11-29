@@ -91,7 +91,7 @@ fun DynamicUpperList(
                     ) {
                         Icon(
                             imageVector = Icons.Default.AllInclusive,
-                            contentDescription = "全部",
+                            contentDescription = "All",
                             tint = Color.White,
                             modifier = Modifier.size(32.dp)
                         )
@@ -99,7 +99,7 @@ fun DynamicUpperList(
                 }
                 Spacer(modifier = Modifier.size(8.dp))
                 Text(
-                    text = "全部动态",
+                    text = "All Feeds",
                     fontSize = 14.sp,
                     maxLines = 1,
                     color = if (isSelected) MaterialTheme.colorScheme.primary
@@ -163,7 +163,7 @@ fun DynamicUpperList(
                     onClick = ::toFollowPage,
                 ) {
                     Text(
-                        text = "更多关注",
+                        text = "More Following",
                     )
                     Icon(
                         imageVector = Icons.AutoMirrored.Default.ArrowForward,

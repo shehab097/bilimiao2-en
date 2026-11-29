@@ -39,7 +39,7 @@ fun ImageCachePreference(
     Preference(
         modifier = modifier,
         title = {
-            Text("图片缓存")
+            Text("Image cache")
         },
         summary = {
             Text(cacheSize)
@@ -52,10 +52,10 @@ fun ImageCachePreference(
     if (showDialog) {
         AlertDialog(
             title = {
-                Text("提示")
+                Text("Notice")
             },
             text = {
-                Text("确定清空图片缓存？当前缓存大小：$cacheSize")
+                Text("Clear image cache? Current cache size: $cacheSize")
             },
             onDismissRequest = {
                 showDialog = false
@@ -65,11 +65,11 @@ fun ImageCachePreference(
                     onClick = {
                         showDialog = false
                         clearImageCache()
-                        GlobalToaster.show("清理完成，已清理$cacheSize")
+                        GlobalToaster.show("Cache cleared ($cacheSize freed)")
                         cacheSize = "0Byte"
                     }
                 ) {
-                    Text("确认")
+                    Text("Confirm")
                 }
             },
             dismissButton = {
@@ -78,7 +78,7 @@ fun ImageCachePreference(
                         showDialog = false
                     }
                 ) {
-                    Text("取消")
+                    Text("Cancel")
                 }
             }
         )

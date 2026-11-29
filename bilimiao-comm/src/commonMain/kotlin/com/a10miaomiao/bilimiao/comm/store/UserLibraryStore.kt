@@ -29,7 +29,7 @@ class UserLibraryStore (override val di: DI) :
     data class FavouriteInfo(
         val defaultFavCount: Int = 0,
         val defaultFavId: String = "",
-        val defaultFavTitle: String = "默认收藏夹",
+        val defaultFavTitle: String = "Default Favorites",
 //        val subscriptionCount: Int = 0,
     )
 

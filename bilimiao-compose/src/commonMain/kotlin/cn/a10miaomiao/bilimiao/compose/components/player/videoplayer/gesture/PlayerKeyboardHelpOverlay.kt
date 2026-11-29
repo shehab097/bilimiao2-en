@@ -109,7 +109,7 @@ fun PlayerKeyboardHelpOverlay(
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
                     Text(
-                        text = "键盘快捷键",
+                        text = "Keyboard Shortcuts",
                         color = Color.White,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Medium,

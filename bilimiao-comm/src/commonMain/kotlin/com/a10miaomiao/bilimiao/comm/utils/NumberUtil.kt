@@ -5,32 +5,19 @@ import java.util.*
 
 object NumberUtil {
     fun converString(num: Long): String {
-        if (num < 10000) {
+        if (num < 1_000) {
             return num.toString()
         }
-        var unit = "万"
-        var newNum = num / 10000.0
-        if (num > 9999_9999){
-            unit = "亿"
-            newNum = num / 10000_0000.0
+        val (newNum, unit) = when {
+            num >= 1_000_000_000 -> num / 1_000_000_000.0 to "B"
+            num >= 1_000_000 -> num / 1_000_000.0 to "M"
+            else -> num / 1_000.0 to "K"
         }
         val numStr = String.format("%." + 1 + "f", newNum)
         return numStr + unit
     }
 
-    fun converString(num: Int): String {
-        if (num < 10000) {
-            return num.toString()
-        }
-        var unit = "万"
-        var newNum = num / 10000.0
-        if (num > 9999_9999){
-            unit = "亿"
-            newNum = num / 10000_0000.0
-        }
-        val numStr = String.format("%." + 1 + "f", newNum)
-        return numStr + unit
-    }
+    fun converString(num: Int): String = converString(num.toLong())
 
     fun converString(num: String): String {
         try {
@@ -96,10 +83,21 @@ object NumberUtil {
                 val sf = SimpleDateFormat("yyyy-MM-dd HH:mm")
                 sf.format(date)
             }
-            deltime > 24 * 60 * 60 -> (deltime / (24 * 60 * 60)).toInt().toString() + "天前"
-            deltime > 60 * 60 -> (deltime / (60 * 60)).toInt().toString() + "小时前"
-            deltime > 60 -> (deltime / 60).toInt().toString() + "分钟前"
-            else -> deltime.toString() + "秒前"
+            deltime > 24 * 60 * 60 -> {
+                val days = (deltime / (24 * 60 * 60)).toInt()
+                if (days == 1) "1 day ago" else "$days days ago"
+            }
+            deltime > 60 * 60 -> {
+                val hours = (deltime / (60 * 60)).toInt()
+                if (hours == 1) "1 hour ago" else "$hours hours ago"
+            }
+            deltime > 60 -> {
+                val minutes = (deltime / 60).toInt()
+                if (minutes == 1) "1 min ago" else "$minutes mins ago"
+            }
+            else -> {
+                if (deltime == 1L) "1 sec ago" else "$deltime secs ago"
+            }
         }
     }
 

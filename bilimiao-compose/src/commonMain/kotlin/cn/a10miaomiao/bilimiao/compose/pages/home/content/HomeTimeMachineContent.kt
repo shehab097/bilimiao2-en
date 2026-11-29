@@ -85,7 +85,7 @@ private class HomeTimeMachineContentViewModel(
     val regionList = regionStore.stateFlow.stateMap { it.regions }
 
     val timeText = timeSettingStore.stateFlow.stateMap {
-        it.timeFrom.getValue("-") + " 至 " + it.timeTo.getValue("-")
+        it.timeFrom.getValue("-") + " to " + it.timeTo.getValue("-")
     }
 
     val timeSeason = timeSettingStore.stateFlow.stateMap {

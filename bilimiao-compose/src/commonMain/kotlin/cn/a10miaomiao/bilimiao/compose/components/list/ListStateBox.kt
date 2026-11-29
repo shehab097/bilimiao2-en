@@ -37,7 +37,7 @@ fun ListStateBox(
         ) {
             if (finished) {
                 Text(
-                    "下面没有了",
+                    "No more items",
                     modifier = Modifier.padding(start = 5.dp),
                     color = MaterialTheme.colorScheme.outline,
                     fontSize = 14.sp,
@@ -57,14 +57,14 @@ fun ListStateBox(
                     strokeWidth = 3.dp,
                 )
                 Text(
-                    "加载中",
+                    "Loading...",
                     modifier = Modifier.padding(start = 5.dp),
                     color = MaterialTheme.colorScheme.outline,
                     fontSize = 14.sp,
                 )
             } else if (listData?.size == 0){
                 Text(
-                    "空空如也",
+                    "Nothing here",
                     modifier = Modifier.padding(start = 5.dp),
                     color = MaterialTheme.colorScheme.outline,
                     fontSize = 14.sp,
@@ -72,7 +72,7 @@ fun ListStateBox(
             } else {
                 TextButton(onClick = loadMore) {
                     Text(
-                        "加载更多",
+                        "Load more",
                         modifier = Modifier.padding(start = 5.dp),
                         color = MaterialTheme.colorScheme.outline,
                         fontSize = 14.sp,

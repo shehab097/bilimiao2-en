@@ -109,7 +109,7 @@ private class WebPageViewModel(
             val re = BilibiliNavigation.navigationTo(pageNavigation, url)
             if (re) return true
             if (url.indexOf("bilibili://") == 0) {
-                GlobalToaster.show("不支持打开的链接：$url")
+                GlobalToaster.show("Unsupported link: $url")
                 return true
             }
             return false

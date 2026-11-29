@@ -186,7 +186,7 @@ internal class DownloadListPageViewModel(
 
     fun copyDownloadPathToClipboard() {
         copyToClipboard(downloadPath)
-        GlobalToaster.show("已复制路径到剪切板")
+        GlobalToaster.show("Path copied to clipboard")
     }
 }
 
@@ -197,13 +197,13 @@ internal fun DownloadListPageContent(
     viewModel: DownloadListPageViewModel
 ) {
     val pageConfigId = PageConfig(
-        title = "下载列表",
+        title = "Downloads",
         menu = remember {
             myMenu {
                 myItem {
                     key = 0
                     iconVector = Icons.Default.Lightbulb
-                    title = "提示"
+                    title = "Info"
                 }
             }
         }
@@ -231,12 +231,12 @@ internal fun DownloadListPageContent(
         val downloadPath = viewModel.downloadPath
         AlertDialog(
             onDismissRequest = { showHelpDialog = false },
-            title = { Text(text = "下载路径") },
+            title = { Text(text = "Download Path") },
             text = {
                 Column() {
-                    Text(text = "视频下载文件夹为：${downloadPath}")
-                    Text(text = "目录结构与B站官方客户端保持一致，可与B站官方客户端相互复制缓存文件")
-                    Text(text = "如需导出视频文件可使用BiliDownOut导出")
+                    Text(text = "Video download folder: ${downloadPath}")
+                    Text(text = "The directory structure matches the official Bilibili app, so cached files can be copied between them.")
+                    Text(text = "To export video files, you can use BiliDownOut.")
                 }
             },
             confirmButton = {
@@ -247,7 +247,7 @@ internal fun DownloadListPageContent(
                             showHelpDialog = false
                         },
                     ) {
-                        Text("下载BiliDownOut")
+                        Text("Get BiliDownOut")
                     }
                     TextButton(
                         onClick = {
@@ -255,7 +255,7 @@ internal fun DownloadListPageContent(
                             showHelpDialog = false
                         },
                     ) {
-                        Text("复制路径")
+                        Text("Copy Path")
                     }
                 }
             },
@@ -263,7 +263,7 @@ internal fun DownloadListPageContent(
                 TextButton(
                     onClick = { showHelpDialog = false },
                 ) {
-                    Text("取消")
+                    Text("Cancel")
                 }
             }
         )
@@ -289,7 +289,7 @@ internal fun DownloadListPageContent(
                         status = 0
                     },
                     label = {
-                        Text(text = "全部")
+                        Text(text = "All")
                     }
                 )
                 FilterChip(
@@ -298,7 +298,7 @@ internal fun DownloadListPageContent(
                         status = 1
                     },
                     label = {
-                        Text(text = "下载中")
+                        Text(text = "Downloading")
                     }
                 )
                 FilterChip(
@@ -307,7 +307,7 @@ internal fun DownloadListPageContent(
                         status = 2
                     },
                     label = {
-                        Text(text = "下载完成")
+                        Text(text = "Completed")
                     }
                 )
             }

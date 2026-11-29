@@ -44,7 +44,7 @@ private val TimeSettingContentMaxWidth = 640.dp
 private fun TimeSettingPageContent(
     viewModel: TimeSettingViewMode,
 ) {
-    PageConfig(title = "时光姬-时间线设置")
+    PageConfig(title = "Time Machine - Timeline Settings")
 
     val windowInsets = localContentInsets()
 
@@ -70,21 +70,21 @@ private fun TimeSettingPageContent(
 
             Column(modifier = contentModifier) {
                 TimeCard(
-                    title = "当前时间线",
+                    title = "Current Timeline",
                     active = cardIndex == TimeSettingStore.TIME_TYPE_CURRENT,
                     onActiveChange = viewModel::setCurrentCardAsCurrent,
                 ) {
                     CurrentTime(viewModel)
                 }
                 TimeCard(
-                    title = "按月份选择",
+                    title = "By Month",
                     active = cardIndex == TimeSettingStore.TIME_TYPE_MONTH,
                     onActiveChange = viewModel::setCurrentCardAsMonth,
                 ) {
                     MonthTime(viewModel)
                 }
                 TimeCard(
-                    title = "自定义范围",
+                    title = "Custom Range",
                     active = cardIndex == TimeSettingStore.TIME_TYPE_CUSTOM,
                     onActiveChange = viewModel::setCurrentCardAsCustom,
                 ) {
@@ -109,7 +109,7 @@ private fun TimeSettingPageContent(
                 onClick = viewModel::save,
             ) {
                 Text(
-                    text = "确定",
+                    text = "Confirm",
                     fontSize = 20.sp,
                     lineHeight = 20.sp
                 )

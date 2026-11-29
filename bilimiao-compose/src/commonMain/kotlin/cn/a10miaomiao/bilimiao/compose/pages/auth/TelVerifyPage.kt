@@ -125,8 +125,8 @@ private class TelVerifyPageViewModel(
                     verifyType.value = VerifyType.EMAIL
                 } else {
                     messageDialog.alert(
-                        text = "此帐号不支持手机号及邮箱验证，请去B站官方客户端或PC网页版完善帐号信息后再重新登录",
-                        title = "不支持验证"
+                        text = "This account does not support phone or email verification. Please complete your account info on the official Bilibili app or website and log in again.",
+                        title = "Verification Not Supported"
                     )
                     pageNavigation.popBackStack()
                 }
@@ -134,7 +134,7 @@ private class TelVerifyPageViewModel(
                 GlobalToaster.show(res.message)
             }
         } catch (e: Exception) {
-            GlobalToaster.show("网络错误：$e")
+            GlobalToaster.show("Network error: $e")
             e.printStackTrace()
         }
     }
@@ -142,7 +142,7 @@ private class TelVerifyPageViewModel(
     fun verifyTel() = viewModelScope.launch(Dispatchers.Main) {
         try {
             if (verifyCode.value.isBlank()) {
-                messageDialog.alert("请输入验证码")
+                messageDialog.alert("Please enter the verification code")
                 return@launch
             }
             loading.value = true
@@ -172,7 +172,7 @@ private class TelVerifyPageViewModel(
                 loading.value = false
             }
         } catch (e: Exception) {
-            GlobalToaster.show("网络错误：$e")
+            GlobalToaster.show("Network error: $e")
             e.printStackTrace()
             loading.value = false
         }
@@ -244,7 +244,7 @@ private class TelVerifyPageViewModel(
         if (res.isSuccess) {
             startCountdown(60)
             captchaKey = res.requireData().captcha_key!!
-            GlobalToaster.show("已发送短信验证码")
+            GlobalToaster.show("SMS verification code sent")
             return true
         } else {
             GlobalToaster.show(res.message)
@@ -270,7 +270,7 @@ private class TelVerifyPageViewModel(
         if (res.isSuccess) {
             startCountdown(60)
             captchaKey = res.requireData().captcha_key!!
-            GlobalToaster.show("已发送邮箱验证码")
+            GlobalToaster.show("Email verification code sent")
             return true
         } else {
             GlobalToaster.show(res.message)
@@ -289,7 +289,7 @@ private class TelVerifyPageViewModel(
         } else if (verifyType.value == VerifyType.EMAIL) {
             return sendEmail(result)
         } else {
-            GlobalToaster.show("未知类型")
+            GlobalToaster.show("Unknown type")
             return false
         }
     }
@@ -326,7 +326,7 @@ private class TelVerifyPageViewModel(
 private fun TelVerifyPageCompose(
     viewModel: TelVerifyPageViewModel
 ) {
-    PageConfig(title = "帐号验证")
+    PageConfig(title = "Account Verification")
 
     val windowInsets = localContentInsets()
 
@@ -357,7 +357,7 @@ private fun TelVerifyPageCompose(
         ) {
             Spacer(modifier = Modifier.height(windowInsets.topDp.dp))
             Text(
-                text = "帐号验证",
+                text = "Account Verification",
                 fontSize = 20.sp,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
@@ -366,7 +366,7 @@ private fun TelVerifyPageCompose(
             )
             if (verifyType == TelVerifyPageViewModel.VerifyType.TEL) {
                 Text(
-                    text = "手机号：${tmpAccountInfo?.hide_tel}",
+                    text = "Phone: ${tmpAccountInfo?.hide_tel}",
                     fontSize = 14.sp,
                     textAlign = TextAlign.Center,
                     modifier = Modifier
@@ -375,7 +375,7 @@ private fun TelVerifyPageCompose(
                 )
             } else if (verifyType == TelVerifyPageViewModel.VerifyType.EMAIL) {
                 Text(
-                    text = "邮箱：${tmpAccountInfo?.hide_mail}",
+                    text = "Email: ${tmpAccountInfo?.hide_mail}",
                     fontSize = 14.sp,
                     textAlign = TextAlign.Center,
                     modifier = Modifier
@@ -390,11 +390,11 @@ private fun TelVerifyPageCompose(
             TextField(
                 label = {
                     if (verifyType == TelVerifyPageViewModel.VerifyType.TEL) {
-                        Text(text = "短信验证码")
+                        Text(text = "SMS Code")
                     } else if (verifyType == TelVerifyPageViewModel.VerifyType.EMAIL)  {
-                        Text(text = "邮箱验证码")
+                        Text(text = "Email Code")
                     } else {
-                        Text(text = "验证码")
+                        Text(text = "Verification Code")
                     }
                 },
                 value = verifyCode,
@@ -409,9 +409,9 @@ private fun TelVerifyPageCompose(
                             modifier = Modifier.width(120.dp)
                         ) {
                             if (countdown == 0) {
-                                Text(text = "获取验证码")
+                                Text(text = "Get Code")
                             } else {
-                                Text(text = countdown.toString() + "秒")
+                                Text(text = countdown.toString() + "s")
                             }
                         }
                     }
@@ -439,7 +439,7 @@ private fun TelVerifyPageCompose(
                 }
                 Text(
                     modifier = Modifier.padding(horizontal = 5.dp),
-                    text = "确认"
+                    text = "Confirm"
                 )
             }
             Row(
@@ -453,7 +453,7 @@ private fun TelVerifyPageCompose(
                     TextButton(onClick = {
                         viewModel.setVerifyType(TelVerifyPageViewModel.VerifyType.EMAIL)
                     }) {
-                        Text(text = "使用邮箱验证")
+                        Text(text = "Verify via Email")
                     }
                 }
                 if (verifyType == TelVerifyPageViewModel.VerifyType.EMAIL
@@ -463,7 +463,7 @@ private fun TelVerifyPageCompose(
                     TextButton(onClick = {
                         viewModel.setVerifyType(TelVerifyPageViewModel.VerifyType.TEL)
                     }) {
-                        Text(text = "使用手机号验证")
+                        Text(text = "Verify via Phone")
                     }
                 }
             }

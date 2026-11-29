@@ -85,7 +85,7 @@ private fun DanmakuSettingPageContent(
     viewModel: DanmakuSettingPageViewModel
 ) {
     PageConfig(
-        title = "弹幕设置"
+        title = "Danmaku Settings"
     )
     val windowInsets = localContentInsets()
 
@@ -121,19 +121,19 @@ private fun DanmakuSettingPageContent(
             preferenceCategory(
                 key = "0",
                 title = {
-                    Text("基础设置")
+                    Text("Basic Settings")
                 }
             )
             switchPreference(
                 key = SettingPreferences.DanmakuEnable.name,
                 title = {
-                    Text("启用弹幕")
+                    Text("Enable Danmaku")
                 },
                 summary = {
                     if (it) {
-                        Text("已启用")
+                        Text("Enabled")
                     } else {
-                        Text("未启用，启用后才能进行其它设置")
+                        Text("Disabled. Enable to configure other settings")
                     }
                 },
                 defaultValue = true,
@@ -144,10 +144,10 @@ private fun DanmakuSettingPageContent(
                     danmakuEnable
                 },
                 title = {
-                    Text("弹幕使用系统字体")
+                    Text("Use System Font for Danmaku")
                 },
                 summary = {
-                    Text("修改后需重启APP生效")
+                    Text("Requires app restart to take effect")
                 },
                 defaultValue = true,
             )
@@ -155,17 +155,17 @@ private fun DanmakuSettingPageContent(
             preferenceCategory(
                 key = "1",
                 title = {
-                    Text("显示设置")
+                    Text("Display Settings")
                 }
             )
             preference(
                 key = "默认",
                 enabled = danmakuEnable,
                 title = {
-                    Text("默认显示设置")
+                    Text("Default Display Settings")
                 },
                 summary = {
-                    Text("未独立设置时，使用默认设置")
+                    Text("Used when mode-specific settings are disabled")
                 },
                 onClick = viewModel::defaultDisplayClick
             )
@@ -173,13 +173,13 @@ private fun DanmakuSettingPageContent(
                 key = "小屏模式",
                 enabled = danmakuEnable,
                 title = {
-                    Text("小屏模式显示设置")
+                    Text("Small Screen Display")
                 },
                 summary = {
                       if (danmakuEnableArr[1]) {
-                          Text("已启用独立设置")
+                          Text("Custom settings enabled")
                       } else {
-                          Text("未启用独立设置，使用默认设置")
+                          Text("Using default settings")
                       }
                 },
                 onClick = viewModel::smallModeDisplayClick
@@ -188,13 +188,13 @@ private fun DanmakuSettingPageContent(
                 key = "全屏模式",
                 enabled = danmakuEnable,
                 title = {
-                    Text("全屏模式显示设置")
+                    Text("Fullscreen Display")
                 },
                 summary = {
                     if (danmakuEnableArr[2]) {
-                        Text("已启用独立设置")
+                        Text("Custom settings enabled")
                     } else {
-                        Text("未启用独立设置，使用默认设置")
+                        Text("Using default settings")
                     }
                 },
                 onClick = viewModel::fullModeDisplayClick
@@ -203,13 +203,13 @@ private fun DanmakuSettingPageContent(
                 key = "小窗模式",
                 enabled = danmakuEnable,
                 title = {
-                    Text("小窗(画中画)模式显示设置")
+                    Text("Picture-in-Picture Display")
                 },
                 summary = {
                     if (danmakuEnableArr[3]) {
-                        Text("已启用独立设置")
+                        Text("Custom settings enabled")
                     } else {
-                        Text("未启用独立设置，使用默认设置")
+                        Text("Using default settings")
                     }
                 },
                 onClick = viewModel::pipModeDisplayClick

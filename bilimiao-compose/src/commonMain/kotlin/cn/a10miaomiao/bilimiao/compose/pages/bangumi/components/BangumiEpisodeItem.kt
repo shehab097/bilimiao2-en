@@ -97,7 +97,7 @@ fun BangumiEpisodeItem(
                 ) {
                     if (isPlaying) {
                         Text(
-                            text = "正在播放",
+                            text = "Playing",
                             color = MaterialTheme.colorScheme.primary
                         )
                     } else if (!desc.isNullOrBlank()) {
@@ -127,7 +127,7 @@ fun BangumiEpisodeItem(
                                 onCommentClick()
                             },
                             text = {
-                                Text(text = "查看评论")
+                                Text(text = "View Comments")
                             }
                         )
                         DropdownMenuItem(
@@ -136,7 +136,7 @@ fun BangumiEpisodeItem(
                                 onShareClick()
                             },
                             text = {
-                                Text(text = "分享剧集")
+                                Text(text = "Share Episode")
                             }
                         )
                     }

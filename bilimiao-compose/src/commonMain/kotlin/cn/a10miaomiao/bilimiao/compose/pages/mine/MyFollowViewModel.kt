@@ -43,8 +43,8 @@ internal class MyFollowViewModel(
 
     val orderType = MutableStateFlow("attention")
     val orderTypeToNameMap = mapOf(
-        "attention" to "最常访问",
-        "" to "关注顺序",
+        "attention" to "Most Visited",
+        "" to "Recently Followed",
     )
 
     init {
@@ -67,7 +67,7 @@ internal class MyFollowViewModel(
                 tagList.fail.value = res.message
             }
         } catch (e: Exception) {
-            tagList.fail.value = "无法连接到御坂网络"
+            tagList.fail.value = "Unable to connect to the network"
         } finally {
             tagList.loading.value = false
             isRefreshing.value = false
@@ -83,7 +83,7 @@ internal class MyFollowViewModel(
                 .awaitCall()
                 .json<MessageInfo>()
             if (res.isSuccess) {
-                GlobalToaster.show("创建成功")
+                GlobalToaster.show("Created successfully")
                 clearTagEditDialogState()
                 loadData()
                 return true
@@ -92,7 +92,7 @@ internal class MyFollowViewModel(
                 return false
             }
         } catch (e: Exception) {
-            GlobalToaster.show("无法连接到御坂网络")
+            GlobalToaster.show("Unable to connect to the network")
             return false
         }
     }
@@ -107,7 +107,7 @@ internal class MyFollowViewModel(
                 .awaitCall()
                 .json<MessageInfo>()
             if (res.isSuccess) {
-                GlobalToaster.show("修改成功")
+                GlobalToaster.show("Updated successfully")
                 clearTagEditDialogState()
                 loadData()
                 return true
@@ -116,7 +116,7 @@ internal class MyFollowViewModel(
                 return false
             }
         } catch (e: Exception) {
-            GlobalToaster.show("无法连接到御坂网络")
+            GlobalToaster.show("Unable to connect to the network")
             return false
         }
     }
@@ -128,13 +128,13 @@ internal class MyFollowViewModel(
                 .awaitCall()
                 .json<MessageInfo>()
             if (res.isSuccess) {
-                GlobalToaster.show("删除成功")
+                GlobalToaster.show("Deleted successfully")
                 loadData()
             } else {
                 GlobalToaster.show(res.message)
             }
         } catch (e: Exception) {
-            GlobalToaster.show("无法连接到御坂网络")
+            GlobalToaster.show("Unable to connect to the network")
         }
     }
 
@@ -151,7 +151,7 @@ internal class MyFollowViewModel(
                 .awaitCall()
                 .json<MessageInfo>()
             if (res.isSuccess) {
-                GlobalToaster.show("操作成功")
+                GlobalToaster.show("Operation succeeded")
                 // 刷新分组数量
                 loadData()
                 // 分组列表操作
@@ -185,7 +185,7 @@ internal class MyFollowViewModel(
                 GlobalToaster.show(res.message)
             }
         } catch (e: Exception) {
-            GlobalToaster.show("无法连接到御坂网络")
+            GlobalToaster.show("Unable to connect to the network")
         }
     }
 
