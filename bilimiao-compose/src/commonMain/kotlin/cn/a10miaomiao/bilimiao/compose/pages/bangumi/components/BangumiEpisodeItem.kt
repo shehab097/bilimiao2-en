@@ -16,6 +16,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import cn.a10miaomiao.bilimiao.compose.common.translate.rememberTranslatedText
 import com.a10miaomiao.bilimiao.comm.entity.bangumi.EpisodeInfo
 import com.a10miaomiao.bilimiao.comm.store.PlayerStore
 import com.a10miaomiao.bilimiao.comm.utils.UrlUtil
@@ -75,19 +76,36 @@ fun BangumiEpisodeItem(
                 }
             }
         }
+        val fullTitle = item.title + if (item.long_title.isBlank()) "" else " - " + item.long_title
+        val translatedTitle = rememberTranslatedText(fullTitle)
         Column(
             modifier = Modifier
                 .weight(1f)
-                .height(80.dp)
+                .heightIn(min = 84.dp)
                 .padding(start = 10.dp),
+            verticalArrangement = Arrangement.SpaceBetween,
         ) {
-            Text(
-                text = item.title + if (item.long_title.isBlank()) "" else "_" + item.long_title,
-                maxLines = 2,
-                modifier = Modifier.weight(1f),
-                overflow = TextOverflow.Ellipsis,
-                color = MaterialTheme.colorScheme.onBackground,
-            )
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(
+                    text = translatedTitle ?: fullTitle,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    color = MaterialTheme.colorScheme.onBackground,
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                if (translatedTitle != null) {
+                    Text(
+                        text = fullTitle,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.padding(top = 2.dp),
+                    )
+                }
+            }
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,

@@ -65,7 +65,7 @@ fun AppBarNavigationItem(
         modifier = modifier
             .widthIn(min = AppBarConfig.MenuItemMinWidth)
             .fillMaxHeight()
-            .padding(horizontal = 8.dp, vertical = 4.dp)
+            .padding(horizontal = 4.dp, vertical = 3.dp)
             .clip(RoundedCornerShape(8.dp))
             .clickable(onClick = { onClick(data) })
             .appBarMenuItemSemantics(data),
@@ -73,14 +73,14 @@ fun AppBarNavigationItem(
     ) {
         Box(
             modifier = Modifier
-                .width(64.dp)
-                .height(48.dp)
+                .matchParentSize()
                 .scale(containerScale)
                 .graphicsLayer { alpha = containerAlpha }
                 .clip(RoundedCornerShape(8.dp))
                 .background(selectedContainerColor),
         )
         Column(
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {

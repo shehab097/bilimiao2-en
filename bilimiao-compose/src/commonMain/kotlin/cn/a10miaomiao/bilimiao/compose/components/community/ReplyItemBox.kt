@@ -196,9 +196,8 @@ fun ReplyItemBox(
         item.content?.pictures?.map {
             val imgHeight = it.imgHeight.toInt()
             val imgWidth = it.imgWidth.toInt()
-            val imgSize = it.imgSize.toInt()
-            val w = min(600, imgWidth)
-            val h = w * imgWidth / imgHeight
+            val w = if (imgWidth > 0) min(600, imgWidth) else 600
+            val h = if (imgWidth > 0 && imgHeight > 0) w * imgHeight / imgWidth else 600
             val url = UrlUtil.autoHttps(it.imgSrc)
             PreviewImageModel(
                 previewUrl = url + "@${w}w_${h}h",
@@ -277,7 +276,7 @@ fun ReplyItemBox(
         )
         Column(
             modifier = Modifier
-                .padding(start = 5.dp)
+                .padding(start = 8.dp)
                 .weight(1f)
         ) {
             Row(

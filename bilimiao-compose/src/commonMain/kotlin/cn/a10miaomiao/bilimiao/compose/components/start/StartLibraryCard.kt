@@ -31,6 +31,7 @@ import bilimiao.bilimiao_compose.generated.resources.ic_nav_fav
 import bilimiao.bilimiao_compose.generated.resources.ic_nav_bangumi
 import org.jetbrains.compose.resources.DrawableResource
 import cn.a10miaomiao.bilimiao.compose.base.ComposePage
+import cn.a10miaomiao.bilimiao.compose.common.translate.rememberTranslatedText
 import cn.a10miaomiao.bilimiao.compose.components.miao.MiaoOutlinedCard
 import cn.a10miaomiao.bilimiao.compose.pages.mine.HistoryPage
 import cn.a10miaomiao.bilimiao.compose.pages.mine.MyBangumiPage
@@ -233,8 +234,9 @@ private fun LibraryHistoryCard(
         },
     ) {
         userLibraryState.history.forEach {
+            val translatedTitle = rememberTranslatedText(it.title)
             Text(
-                text = it.title,
+                text = translatedTitle ?: it.title,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -289,8 +291,9 @@ private fun LibraryWatchLaterCard(
     ) {
         if (isLogin) {
             userLibraryState.watchLater.forEach {
+                val translatedTitle = rememberTranslatedText(it.title)
                 Text(
-                    text = it.title,
+                    text = translatedTitle ?: it.title,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,

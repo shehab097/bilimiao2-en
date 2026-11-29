@@ -67,6 +67,8 @@ fun VideoUpperBox(
                         text = staff.title,
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.primary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
             }
@@ -88,12 +90,14 @@ fun VideoUpperBox(
                 contentDescription = null,
             )
             Column(
-                modifier = Modifier.padding(start = 4.dp),
+                modifier = Modifier.padding(start = 8.dp),
             ) {
                 Text(
                     text = author.name,
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onBackground,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
                 if (ownerExt != null) {
 //                    Row {

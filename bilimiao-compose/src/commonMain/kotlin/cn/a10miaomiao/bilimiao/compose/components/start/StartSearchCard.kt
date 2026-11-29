@@ -40,13 +40,13 @@ fun StartSearchCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(40.dp),
+                .height(44.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
                 modifier = Modifier
-                    .padding(8.dp)
-                    .size(40.dp),
+                    .padding(horizontal = 10.dp)
+                    .size(22.dp),
                 imageVector = Icons.Filled.Search,
                 tint = MaterialTheme.colorScheme.onSurface,
                 contentDescription = null,
@@ -54,18 +54,18 @@ fun StartSearchCard(
             Text(
                 modifier = Modifier.weight(1f),
                 text = "Enter ID or keyword",
-                color = MaterialTheme.colorScheme.onSurface,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodyMedium,
             )
             if (platformInfo.platform == Platform.ANDROID) {
                 Icon(
                     modifier = Modifier
-                        .padding(8.dp)
-                        .size(40.dp)
-                        .clickable(onClick = onScannerClick),
+                        .clickable(onClick = onScannerClick)
+                        .padding(10.dp)
+                        .size(22.dp),
                     imageVector = Icons.Filled.CameraAlt,
                     tint = MaterialTheme.colorScheme.onSurface,
-                    contentDescription = null
+                    contentDescription = "Scan QR Code"
                 )
             }
         }

@@ -133,7 +133,7 @@ fun MiniVideoItemBox(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 4.dp, vertical = 2.dp)
+                    .padding(horizontal = 6.dp, vertical = 4.dp)
                     .heightIn(min = 58.dp)
                     .zIndex(-1f),
             ) {
@@ -186,7 +186,7 @@ fun MiniVideoItemBox(
         if (upperName != null) {
             Row(
                 modifier = Modifier.fillMaxWidth()
-                    .padding(horizontal = 4.dp, vertical = 2.dp),
+                    .padding(horizontal = 6.dp, vertical = 3.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
@@ -196,8 +196,10 @@ fun MiniVideoItemBox(
                     contentDescription = "Uploader",
                 )
                 Text(
-                    modifier = Modifier.padding(start = 2.dp),
+                    modifier = Modifier.padding(start = 4.dp),
                     text = upperName,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     style = MaterialTheme.typography.bodySmall,
                 )
@@ -206,8 +208,10 @@ fun MiniVideoItemBox(
         if (remark != null) {
             Text(
                 modifier = Modifier.fillMaxWidth()
-                    .padding(horizontal = 4.dp, vertical = 2.dp),
+                    .padding(horizontal = 6.dp, vertical = 3.dp),
                 text = NumberUtil.converString(remark),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodySmall,
             )

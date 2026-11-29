@@ -94,7 +94,7 @@ enum class AppBarPopupPlacement {
 }
 
 /** 网格格子宽度：图标 + 文字统一按此宽度居中，多行多列才能对齐 */
-private val BackMenuCellWidth = 76.dp
+private val BackMenuCellWidth = 84.dp
 
 /** 格子内边距（左右各一份，格子内容宽 = 格子宽 - 2 × 此值 = 64dp） */
 private val BackMenuCellPadding = 6.dp

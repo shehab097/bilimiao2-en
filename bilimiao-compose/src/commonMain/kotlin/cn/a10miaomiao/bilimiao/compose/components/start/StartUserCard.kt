@@ -27,6 +27,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.style.TextOverflow
 import org.jetbrains.compose.resources.painterResource
 import androidx.compose.ui.unit.dp
 import bilimiao.bilimiao_compose.generated.resources.Res
@@ -134,6 +135,8 @@ fun StartUserCard(
                             text = userInfo?.name ?: "bilimiao",
                             color = MaterialTheme.colorScheme.onSurface,
                             style = MaterialTheme.typography.titleLarge,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                         Spacer(modifier = Modifier.height(2.dp))
                         if (userInfo == null) {
@@ -141,20 +144,24 @@ fun StartUserCard(
                                 text = "Tap here to log in",
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 style = MaterialTheme.typography.bodyMedium,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
                             )
                         } else {
                             Row(
-                                horizontalArrangement = Arrangement.spacedBy(20.dp),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
                             ) {
                                 Text(
                                     text = "Coins: ${userInfo.coin}",
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    style = MaterialTheme.typography.bodyMedium,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    maxLines = 1,
                                 )
                                 Text(
                                     text = "B-Coins: ${userInfo.bcoin}",
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    style = MaterialTheme.typography.bodyMedium,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    maxLines = 1,
                                 )
                             }
                         }
@@ -174,8 +181,7 @@ fun StartUserCard(
                         StartUserNumberBox(
                             modifier = Modifier
                                 .weight(1f)
-                                .padding(vertical = 10.dp)
-                                .fillMaxHeight(),
+                                .padding(vertical = 10.dp),
                             number = userInfo.dynamic,
                             numberName = "Feed",
                             onClick = onUserDynamicClick,
@@ -188,8 +194,7 @@ fun StartUserCard(
                         StartUserNumberBox(
                             modifier = Modifier
                                 .weight(1f)
-                                .padding(vertical = 10.dp)
-                                .fillMaxHeight(),
+                                .padding(vertical = 10.dp),
                             number = userInfo.following,
                             numberName = "Following",
                             onClick = onUserFollowingClick,
@@ -202,8 +207,7 @@ fun StartUserCard(
                         StartUserNumberBox(
                             modifier = Modifier
                                 .weight(1f)
-                                .padding(vertical = 10.dp)
-                                .fillMaxHeight(),
+                                .padding(vertical = 10.dp),
                             number = userInfo.follower,
                             numberName = "Followers",
                             onClick = onUserFollowerClick,

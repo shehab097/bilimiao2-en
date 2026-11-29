@@ -71,9 +71,10 @@ fun StartPlayerCard(
             )
             AsyncImage(
                 modifier = Modifier
-                    .size(80.dp)
+                    .align(Alignment.CenterStart)
+                    .size(84.dp)
                     .padding(8.dp)
-                    .clip(RoundedCornerShape(5.dp)),
+                    .clip(RoundedCornerShape(6.dp)),
                 model = UrlUtil.autoHttps(cover),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
@@ -82,9 +83,10 @@ fun StartPlayerCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(
-                        start = 80.dp,
+                        start = 84.dp,
                         end = 8.dp,
                         top = 8.dp,
+                        bottom = 6.dp,
                     ),
                 verticalArrangement = Arrangement.Center,
             ) {

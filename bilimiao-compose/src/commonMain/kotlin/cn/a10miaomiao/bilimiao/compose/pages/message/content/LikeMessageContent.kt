@@ -179,7 +179,7 @@ internal fun LikeMessageContent() {
                         )
                     }
                     MessageItemBox(
-                        avatar = item.users[0]?.avatar ?: "",
+                        avatar = item.users.firstOrNull()?.avatar ?: "",
                         nickname = nickname,
                         actionText = actionText,
                         title = item.item.title,

@@ -2,6 +2,7 @@ package cn.a10miaomiao.bilimiao.compose.pages.video.components
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material.Icon
 import androidx.compose.material.IconButton
@@ -21,6 +22,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import cn.a10miaomiao.bilimiao.compose.components.miao.MiaoTitleBar
 import cn.a10miaomiao.bilimiao.compose.pages.community.MainReplyViewModel
@@ -48,6 +50,7 @@ fun VideoReplyTitleBar(
                 )
                 if (count > 0) {
                     Text(
+                        modifier = Modifier.padding(start = 4.dp),
                         text = "($count)",
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onBackground,

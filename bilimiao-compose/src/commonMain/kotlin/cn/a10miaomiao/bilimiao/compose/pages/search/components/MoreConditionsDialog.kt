@@ -161,10 +161,12 @@ internal fun MoreConditionsDialog(
             text = {
                 val scrollState = rememberScrollState()
                 Column(
-                    modifier = Modifier.verticalScroll(scrollState)
+                    modifier = Modifier.verticalScroll(scrollState),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Text(
                         "Publish Time",
+                        style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     FlowRow(
@@ -181,6 +183,7 @@ internal fun MoreConditionsDialog(
                     }
                     Text(
                         "Duration",
+                        style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     FlowRow(
@@ -197,6 +200,7 @@ internal fun MoreConditionsDialog(
                     }
                     Text(
                         "Category",
+                        style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     FlowRow(

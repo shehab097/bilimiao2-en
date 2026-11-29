@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -168,6 +169,7 @@ private fun AppBarTitle(
                 textAlign = TextAlign.Center,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(horizontal = 12.dp),
             )
         }
     }
@@ -275,6 +277,8 @@ private fun AppBarIconButton(
         contentDescription = contentDescription,
         tint = LocalContentColor.current.copy(alpha = 0.45f),
         modifier = Modifier
+            .padding(horizontal = 8.dp)
+            .size(22.dp)
             .rotate(rotation)
             .clickable(
                 interactionSource = interactionSource,

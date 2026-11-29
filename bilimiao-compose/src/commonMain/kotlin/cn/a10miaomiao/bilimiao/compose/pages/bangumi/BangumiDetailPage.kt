@@ -19,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import cn.a10miaomiao.bilimiao.compose.platform.LocalPlatformContext
 import androidx.lifecycle.ViewModel
@@ -32,6 +33,7 @@ import cn.a10miaomiao.bilimiao.compose.common.mypage.PageConfig
 import cn.a10miaomiao.bilimiao.compose.common.mypage.PageListener
 import cn.a10miaomiao.bilimiao.compose.common.navigation.PageNavigation
 import cn.a10miaomiao.bilimiao.compose.common.toPaddingValues
+import cn.a10miaomiao.bilimiao.compose.common.translate.rememberTranslatedText
 import cn.a10miaomiao.bilimiao.compose.components.layout.DoubleColumnAutofitLayout
 import cn.a10miaomiao.bilimiao.compose.components.layout.chain_scrollable.rememberChainScrollableLayoutState
 import cn.a10miaomiao.bilimiao.compose.components.list.SwipeToRefresh
@@ -540,7 +542,7 @@ private fun BangumiDetailPageContent(
             innerPadding = windowInsets.toPaddingValues(),
             chainScrollableLayoutState = chainScrollableLayoutState,
             twoColumnMinWidth = 600.dp,
-            topContentHeight = 340.dp,
+            topContentHeight = 360.dp,
             leftContent = { _, innerPadding ->
                 Box(
                     modifier = Modifier
@@ -548,8 +550,11 @@ private fun BangumiDetailPageContent(
                         .padding(innerPadding),
                 ) {
                     if (detailInfo != null) {
+                        val translatedSeasonTitle = rememberTranslatedText(detailInfo.season_title)
                         Column(
-                            modifier = Modifier.fillMaxSize(),
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(horizontal = 12.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Center,
                         ) {
@@ -561,12 +566,25 @@ private fun BangumiDetailPageContent(
                                     .clip(RoundedCornerShape(10.dp)),
                             )
                             Text(
-                                modifier = Modifier.padding(vertical = 10.dp),
-                                text = detailInfo.season_title,
+                                modifier = Modifier.padding(top = 8.dp, bottom = if (translatedSeasonTitle != null) 2.dp else 8.dp),
+                                text = translatedSeasonTitle ?: detailInfo.season_title,
                                 style = MaterialTheme.typography.titleLarge,
                                 textAlign = TextAlign.Center,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
+                            if (translatedSeasonTitle != null) {
+                                Text(
+                                    modifier = Modifier.padding(bottom = 6.dp),
+                                    text = detailInfo.season_title,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    textAlign = TextAlign.Center,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
                             Text(
                                 modifier = Modifier.padding(bottom = 5.dp),
                                 text = detailInfo.new_ep.desc,
@@ -654,11 +672,27 @@ private fun BangumiDetailPageContent(
                                 }
                                 Spacer(modifier = Modifier.height(5.dp))
                             }
-                            Text(
-                                text = detailInfo?.evaluate ?: "",
-                                style = MaterialTheme.typography.bodyLarge,
-                                color = MaterialTheme.colorScheme.onSurface,
-                            )
+                            val evaluateText = detailInfo?.evaluate ?: ""
+                            val translatedEvaluate = rememberTranslatedText(evaluateText)
+                            if (translatedEvaluate != null) {
+                                Text(
+                                    text = translatedEvaluate,
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                )
+                                Text(
+                                    modifier = Modifier.padding(top = 4.dp),
+                                    text = evaluateText,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            } else {
+                                Text(
+                                    text = evaluateText,
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                )
+                            }
                         }
                     }
                 }

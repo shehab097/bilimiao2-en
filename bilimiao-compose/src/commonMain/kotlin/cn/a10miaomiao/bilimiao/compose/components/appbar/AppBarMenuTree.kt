@@ -73,7 +73,7 @@ internal data class MenuAnchor(
     val height: Int,
 )
 
-private val VerticalRootPopupWidth = 168.dp
+private val VerticalRootPopupWidth = 188.dp
 
 /**
  * 一级菜单弹层最小高度。

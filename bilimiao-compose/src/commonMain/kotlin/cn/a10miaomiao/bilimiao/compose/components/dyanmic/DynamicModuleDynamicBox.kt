@@ -51,8 +51,8 @@ fun DynDrawBox(
     val items = dynDraw.items
     val imageModels = remember(items) {
         items.map {
-            val w = min(600, it.width)
-            val h = w * it.width / it.height
+            val w = if (it.width > 0) min(600, it.width) else 600
+            val h = if (it.width > 0 && it.height > 0) w * it.height / it.width else 600
             val url = UrlUtil.autoHttps(it.src)
             PreviewImageModel(
                 previewUrl = url + "@${w}w_${h}h",

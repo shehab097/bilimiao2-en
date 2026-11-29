@@ -2,6 +2,7 @@ package cn.a10miaomiao.bilimiao.compose.components.video
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -119,136 +120,154 @@ fun VideoItemBox(
             modifier = Modifier
                 .weight(1f)
                 .heightIn(min = 96.dp)
-                .padding(start = 6.dp)
+                .padding(start = 8.dp)
                 .zIndex(-1f),
+            verticalArrangement = Arrangement.SpaceBetween,
         ) {
             if (title != null) {
                 val translatedTitle = rememberTranslatedText(title, stripHtml = isHtml)
-                if (translatedTitle != null) {
-                    Text(
-                        text = translatedTitle,
-                        maxLines = 2,
-                        modifier = Modifier.fillMaxWidth(),
-                        overflow = TextOverflow.Ellipsis,
-                        color = MaterialTheme.colorScheme.onBackground,
-                        style = MaterialTheme.typography.titleSmall,
-                    )
-                    if (isHtml) {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    if (translatedTitle != null) {
+                        Text(
+                            text = translatedTitle,
+                            maxLines = 2,
+                            modifier = Modifier.fillMaxWidth(),
+                            overflow = TextOverflow.Ellipsis,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            style = MaterialTheme.typography.titleSmall,
+                        )
+                        if (isHtml) {
+                            Text(
+                                text = htmlText(title),
+                                maxLines = 1,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(top = 2.dp),
+                                overflow = TextOverflow.Ellipsis,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                        } else {
+                            Text(
+                                text = title,
+                                maxLines = 1,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(top = 2.dp),
+                                overflow = TextOverflow.Ellipsis,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                        }
+                    } else if (isHtml) {
                         Text(
                             text = htmlText(title),
-                            maxLines = 1,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(top = 2.dp),
+                            maxLines = 2,
+                            modifier = Modifier.fillMaxWidth(),
                             overflow = TextOverflow.Ellipsis,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            style = MaterialTheme.typography.titleSmall,
                         )
                     } else {
                         Text(
                             text = title,
-                            maxLines = 1,
+                            maxLines = 2,
+                            modifier = Modifier.fillMaxWidth(),
+                            overflow = TextOverflow.Ellipsis,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            style = MaterialTheme.typography.titleSmall,
+                        )
+                    }
+                }
+            }
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 4.dp),
+            ) {
+                if (upperName != null) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(
+                            modifier = Modifier.size(16.dp),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            imageVector = BilimiaoIcons.Common.Upper,
+                            contentDescription = null,
+                        )
+                        Text(
                             modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(top = 2.dp),
+                                .padding(start = 4.dp)
+                                .semantics {
+                                    contentDescription = "Uploader: $upperName"
+                                },
+                            text = upperName,
+                            maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             style = MaterialTheme.typography.bodySmall,
                         )
                     }
-                } else if (isHtml) {
-                    Text(
-                        text = htmlText(title),
-                        maxLines = 2,
-                        modifier = Modifier.fillMaxWidth(),
-                        overflow = TextOverflow.Ellipsis,
-                        color = MaterialTheme.colorScheme.onBackground,
-                        style = MaterialTheme.typography.titleSmall,
-                    )
-                } else {
-                    Text(
-                        text = title,
-                        maxLines = 2,
-                        modifier = Modifier.fillMaxWidth(),
-                        overflow = TextOverflow.Ellipsis,
-                        color = MaterialTheme.colorScheme.onBackground,
-                        style = MaterialTheme.typography.titleSmall,
-                    )
                 }
-                Spacer(modifier = Modifier.weight(1f))
-                Spacer(modifier = Modifier.height(4.dp))
-            }
 
-            if (upperName != null) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(
-                        modifier = Modifier.size(16.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        imageVector = BilimiaoIcons.Common.Upper,
-                        contentDescription = null,
-                    )
+                if (remark != null) {
                     Text(
-                        modifier = Modifier.padding(start = 2.dp)
-                            .semantics {
-                                contentDescription = "Uploader: $upperName"
-                            },
-                        text = upperName,
+                        modifier = Modifier.padding(top = 2.dp),
+                        text = NumberUtil.converString(remark),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }
-            }
 
-            if (remark != null) {
-                Text(
-                    modifier = Modifier.padding(top = 2.dp),
-                    text = NumberUtil.converString(remark),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
-
-            if (playNum != null && damukuNum != null) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 2.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(
-                        modifier = Modifier.size(16.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        imageVector = BilimiaoIcons.Common.Playnum,
-                        contentDescription = null,
-                    )
-                    Text(
-                        modifier = Modifier.padding(start = 2.dp)
-                            .semantics {
-                                contentDescription = "Views: $playNum"
-                            },
-                        text = NumberUtil.converString(playNum),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                    Spacer(modifier = Modifier.width(10.dp))
-                    Icon(
-                        modifier = Modifier.size(16.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        imageVector = BilimiaoIcons.Common.Danmukunum,
-                        contentDescription = null,
-                    )
-                    Text(
-                        modifier = Modifier.padding(start = 2.dp)
-                            .semantics {
-                                contentDescription = "Danmaku count: $damukuNum"
-                            },
-                        text = NumberUtil.converString(damukuNum),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        style = MaterialTheme.typography.bodySmall,
-                    )
+                if (playNum != null && damukuNum != null) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 2.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(
+                            modifier = Modifier.size(16.dp),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            imageVector = BilimiaoIcons.Common.Playnum,
+                            contentDescription = null,
+                        )
+                        Text(
+                            modifier = Modifier
+                                .padding(start = 3.dp)
+                                .semantics {
+                                    contentDescription = "Views: $playNum"
+                                },
+                            text = NumberUtil.converString(playNum),
+                            maxLines = 1,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Icon(
+                            modifier = Modifier.size(16.dp),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            imageVector = BilimiaoIcons.Common.Danmukunum,
+                            contentDescription = null,
+                        )
+                        Text(
+                            modifier = Modifier
+                                .padding(start = 3.dp)
+                                .semantics {
+                                    contentDescription = "Danmaku count: $damukuNum"
+                                },
+                            text = NumberUtil.converString(damukuNum),
+                            maxLines = 1,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    }
                 }
             }
         }

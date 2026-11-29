@@ -60,12 +60,17 @@ internal fun MessageItemBox(
             ) {
                 Text(
                     buildAnnotatedString {
-                        withStyle(
-                            style = SpanStyle(
-                                fontWeight = FontWeight.Bold
-                            )
-                        ) {
-                            append(nickname)
+                        if (nickname.isNotBlank()) {
+                            withStyle(
+                                style = SpanStyle(
+                                    fontWeight = FontWeight.Bold
+                                )
+                            ) {
+                                append(nickname)
+                            }
+                            if (actionText.isNotBlank() && !actionText.startsWith(" ")) {
+                                append(" ")
+                            }
                         }
                         append(actionText)
                     },

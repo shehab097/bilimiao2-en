@@ -27,6 +27,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
@@ -110,8 +111,10 @@ internal fun AppBarMenuItemTexts(
             text = data.title,
             color = contentColor,
             fontSize = titleFontSize,
-            lineHeight = titleFontSize,
+            lineHeight = titleFontSize * 1.15f,
             textAlign = textAlign,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 
@@ -124,8 +127,10 @@ internal fun AppBarMenuItemTexts(
             },
             color = subContentColor,
             fontSize = subTitleFontSize,
-            lineHeight = subTitleFontSize * 1.5,
+            lineHeight = subTitleFontSize * 1.35f,
             textAlign = textAlign,
+            maxLines = if (replaceSubTitle) 1 else 2,
+            overflow = TextOverflow.Ellipsis,
             modifier = Modifier
                 .padding(top = AppBarConfig.SubTitleMarginTop),
         )
